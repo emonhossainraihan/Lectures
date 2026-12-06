@@ -16,6 +16,13 @@
 	style=verbose,
 	sorting=ynt
 ]{biblatex}
+
+
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+
+
 \addbibresource{references.bib}
 \usetheme{Madrid}
 \usepackage{float,mathtools,dirtytalk,ulem,csquotes,cancel,hyperref}
@@ -77,6 +84,103 @@ Note that an orthonormal set is an orthogonal set of unit vectors.
         Show that, $S=\{1,\sin(x),\cos(x)\}$ is an orthogonal set where the inner product defined by,
         $$\langle p(x),q(x) \rangle=\int_{-\pi}^\pi p(x)q(x)dx$$
     \end{example}
+\end{frame}
+
+
+\begin{frame}{Projection}
+
+Let $U,V\in\mathbb{R}^n$, with $U\neq 0$. 
+We want to find the component of $V$ along $U$.
+
+\begin{columns}[c]
+
+%----------- Derivation -----------%
+\begin{column}{0.57\textwidth}
+
+Let $P=\operatorname{Proj}_U(V)$.
+
+Since $P$ lies in the direction of $U$,
+there exists $\lambda\in\mathbb{R}$ such that
+\[
+P=\lambda U.
+\]
+
+From the geometric picture, $V-P\perp U$.
+Therefore,
+\begin{align*}
+(V-P)\cdot U &= 0\\
+(V-\lambda U)\cdot U &= 0\\
+V\cdot U-\lambda(U\cdot U)&=0\\
+\lambda&=\frac{V\cdot U}{U\cdot U}.
+\end{align*}
+
+\end{column}
+
+%----------- Geometric Illustration -----------%
+\begin{column}{0.40\textwidth}
+\centering
+
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+
+    \coordinate (O) at (0,0);
+    \coordinate (U) at (1.5,0);
+    \coordinate (P) at (3,0);
+    \coordinate (V) at (3,2.4);
+
+    % Direction of U
+    \draw[gray,dashed] (-0.3,0)--(3.7,0);
+
+    % Projection vector
+    \draw[->,green!60!black,very thick]
+        (O)--(P) node[below] {$P$};
+
+    % Vector U
+    \draw[->,blue,ultra thick]
+        (O)--(U) node[midway,below] {$U$};
+
+    % Vector V
+    \draw[->,red,very thick]
+        (O)--(V) node[above] {$V$};
+
+    % Orthogonal component
+    \draw[->,dashed,thick]
+        (P)--(V) node[midway,right] {$V-P$};
+
+    % Right angle
+    \draw (2.8,0)--(2.8,0.2)--(3,0.2);
+
+    % Angle
+    \draw (0.65,0) arc[start angle=0,
+        end angle=38.66,radius=0.65];
+    \node at (0.9,0.28) {$\theta$};
+
+    \fill (O) circle (1.5pt) node[below left] {$O$};
+
+\end{tikzpicture}
+
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{continued...}
+Hence,
+\[
+\boxed{\operatorname{Proj}_U(V)
+=\frac{V\cdot U}{U\cdot U}U}
+\]
+%----------- Orthogonal Decomposition -----------%
+\begin{block}{Orthogonal Decomposition}
+\[
+\boxed{
+V=
+\underbrace{\frac{V\cdot U}{U\cdot U}U}
+_{\text{Parallel component}}
++
+\underbrace{\left(V-\frac{V\cdot U}{U\cdot U}U\right)}
+_{\text{Perpendicular component}}
+}
+\]
+\end{block}    
 \end{frame}
 
 \begin{frame}{Projection}
