@@ -1,0 +1,911 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\allowdisplaybreaks
+
+\definecolor{defblue}{RGB}{20,82,160}
+\definecolor{defbluebg}{RGB}{232,242,255}
+\definecolor{exgreen}{RGB}{20,120,70}
+\definecolor{exgreenbg}{RGB}{236,250,240}
+
+\newtcolorbox{definitionbox}[1][]{
+  enhanced,breakable,
+  colback=defbluebg,colframe=defblue,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{theorembox}[1][]{
+  enhanced,breakable,
+  colback=defbluebg,colframe=defblue,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,
+  colback=exgreenbg,colframe=exgreen,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{backgroundbox}[1][]{
+  enhanced,breakable,
+  colback=exgreenbg,colframe=exgreen,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+
+\newenvironment{answer}{\par\medskip\noindent\textbf{Answer.}\par\smallskip}{\par\medskip}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\diff}[2]{\dfrac{d#1}{d#2}}
+\newcommand{\difftwo}[2]{\dfrac{d^2#1}{d#2^2}}
+\newcommand{\dn}[3]{\dfrac{d^{#1}#2}{d#3^{#1}}}
+\newcommand{\yn}{y_n}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+
+\title{\bfseries MAT 110 -- Lecture 04\\Chain Rule, Implicit Differentiation, and Leibnitz Theorem}
+\author{\textbf{Emon Hossain}\\Lecturer, MPS.\\BRAC University}
+\date{}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\pagenumbering{roman}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.5cm}
+
+{\Large\bfseries MAT 110: Differential Calculus and Coordinate Geometry.\\[0.35cm]}
+{\Huge\bfseries Lecture 05\\[0.45cm]}
+{\LARGE\bfseries Chain Rule, Technique of Differentiation\par}
+\vspace{30pt}
+\vfill
+\begin{tcolorbox}[enhanced,width=0.72\textwidth,colback=white,colframe=defblue,arc=2mm,boxrule=0.9pt]
+\centering
+{\Large\bfseries Emon Hossain}\\[2mm]
+{\large Lecturer, MPS.}\\[2mm]
+{\large BRAC University}
+\end{tcolorbox}
+
+\vspace*{2.5cm}
+\end{titlepage}
+
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Chain Rule of Differential Calculus}
+
+\begin{theorembox}[Chain Rule]
+If
+\[
+y=f(u),\qquad u=g(x),
+\]
+then
+\[
+\diff{y}{u}=f'(u),\qquad \diff{u}{x}=g'(x),
+\]
+and
+\[
+\boxed{\diff{y}{x}=\diff{y}{u}\cdot\diff{u}{x}}.
+\]
+More generally, if
+\[
+y=f(u),\qquad u=g(v),\qquad v=h(x),
+\]
+then
+\[
+\boxed{\diff{y}{x}=\diff{y}{u}\cdot\diff{u}{v}\cdot\diff{v}{x}}.
+\]
+\end{theorembox}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.8cm]
+\node[draw,rounded corners,fill=defbluebg,minimum width=1.0cm] (x) {$x$};
+\node[draw,rounded corners,fill=defbluebg,right=of x,minimum width=1.0cm] (v) {$v=h(x)$};
+\node[draw,rounded corners,fill=defbluebg,right=of v,minimum width=1.0cm] (u) {$u=g(v)$};
+\node[draw,rounded corners,fill=defbluebg,right=of u,minimum width=1.0cm] (y) {$y=f(u)$};
+\draw[->,thick] (x)--(v);
+\draw[->,thick] (v)--(u);
+\draw[->,thick] (u)--(y);
+\end{tikzpicture}
+
+\small Chain of dependency: $x\to v\to u\to y$.
+\end{center}
+
+\begin{examplebox}[Example 1: Derivative using chain rule]
+Evaluate
+\[
+\diff{y}{x}\quad\text{where}\quad y=\ln\bigl(\cos(x^3)\bigr).
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=\ln\bigl(\cos(x^3)\bigr).
+\]
+Let
+\[
+y=\ln u,\qquad u=\cos v,\qquad v=x^3.
+\]
+Then
+\[
+\diff{y}{u}=\frac{1}{u},\qquad \diff{u}{v}=-\sin v,
+\qquad \diff{v}{x}=3x^2.
+\]
+Using the chain rule,
+\[
+\diff{y}{x}=\diff{y}{u}\cdot\diff{u}{v}\cdot\diff{v}{x}
+=\frac{1}{u}(-\sin v)(3x^2).
+\]
+Now substitute
+\[
+u=\cos(x^3),\qquad v=x^3.
+\]
+Hence
+\[
+\diff{y}{x}=\frac{1}{\cos(x^3)}\{-\sin(x^3)\}\,3x^2
+=-3x^2\frac{\sin(x^3)}{\cos(x^3)}.
+\]
+Therefore
+\[
+\boxed{\diff{y}{x}=-3x^2\tan(x^3)}.
+\]
+\end{answer}
+
+\begin{examplebox}[Example 2: Derivative of $\tan^2x$]
+Evaluate
+\[
+\diff{y}{x}\quad\text{where}\quad y=\tan^2x.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=\tan^2x=(\tan x)^2.
+\]
+Let
+\[
+u=\tan x.
+\]
+Then
+\[
+y=u^2,\qquad u=\tan x.
+\]
+Now
+\[
+\diff{y}{u}=2u,
+\qquad
+\diff{u}{x}=\sec^2x.
+\]
+Therefore
+\[
+\diff{y}{x}=\diff{y}{u}\cdot\diff{u}{x}
+=2u\sec^2x.
+\]
+Putting $u=\tan x$, we get
+\[
+\boxed{\diff{y}{x}=2\tan x\sec^2x}.
+\]
+
+In short form,
+\[
+\frac{d}{dx}(\tan x)^2
+=2(\tan x)\cdot\frac{d}{dx}(\tan x)
+=2\tan x\sec^2x.
+\]
+\end{answer}
+
+\begin{examplebox}[Example 3: Derivative of logarithmic functions]
+Evaluate the following derivatives:
+\[
+\frac{d}{dx}(\ln x),
+\qquad
+\frac{d}{dx}\bigl[\ln(x^2+1)\bigr].
+\]
+\end{examplebox}
+
+\begin{answer}
+First,
+\[
+\boxed{\frac{d}{dx}(\ln x)=\frac1x},\qquad x>0.
+\]
+For the second derivative, let
+\[
+u=x^2+1.
+\]
+Then
+\[
+\frac{d}{dx}\ln(x^2+1)
+=\frac{d}{du}(\ln u)\cdot\frac{du}{dx}
+=\frac1u\cdot 2x.
+\]
+Substituting $u=x^2+1$, we get
+\[
+\boxed{\frac{d}{dx}\ln(x^2+1)=\frac{2x}{x^2+1}}.
+\]
+\end{answer}
+
+\begin{examplebox}[Example 4: Composite function with power and trigonometric functions]
+If
+\[
+y=\left(1+\cos(x^2-1)\right)^{3/2},
+\]
+evaluate $\diff{y}{x}$.
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=\left(1+\cos(x^2-1)\right)^{3/2}.
+\]
+We differentiate step by step:
+\[
+\diff{y}{x}
+=\frac{d}{dx}\left(1+\cos(x^2-1)\right)^{3/2}.
+\]
+By the chain rule,
+\[
+\diff{y}{x}
+=\frac{3}{2}\left(1+\cos(x^2-1)\right)^{1/2}
+\cdot \frac{d}{dx}\left(1+\cos(x^2-1)\right).
+\]
+Now
+\[
+\frac{d}{dx}\left(1+\cos(x^2-1)\right)
+=0-\sin(x^2-1)\cdot\frac{d}{dx}(x^2-1).
+\]
+Since
+\[
+\frac{d}{dx}(x^2-1)=2x,
+\]
+we get
+\[
+\frac{d}{dx}\left(1+\cos(x^2-1)\right)
+=-2x\sin(x^2-1).
+\]
+Therefore
+\[
+\diff{y}{x}
+=\frac{3}{2}\left(1+\cos(x^2-1)\right)^{1/2}(-2x\sin(x^2-1)).
+\]
+Hence
+\[
+\boxed{\diff{y}{x}=-3x\sin(x^2-1)\left(1+\cos(x^2-1)\right)^{1/2}}.
+\]
+\end{answer}
+
+\section{Explicit and Implicit Functions}
+
+\begin{definitionbox}[Explicit function]
+An equation of the form
+\[
+y=f(x)
+\]
+is said to define $y$ explicitly as a function of $x$, because $y$ appears alone on one side of the equation and does not appear on the other side.
+
+Examples:
+\[
+y=\frac{x-1}{x+1},
+\qquad
+ y=\sin x.
+\]
+\end{definitionbox}
+
+\begin{definitionbox}[Implicit function]
+An \textbf{implicit function} is a function in which $x$ and $y$ are related by an equation, but $y$ is not isolated as a single explicit function of $x$.
+
+Example:
+\[
+5y^2+\sin y=x^2.
+\]
+Here both $x$ and $y$ occur in the same equation, and $y$ is not written alone in the form $y=f(x)$.
+\end{definitionbox}
+
+\section{Implicit Differentiation}
+
+\begin{backgroundbox}[Idea of implicit differentiation]
+When $y$ is a function of $x$, every occurrence of $y$ must be treated as $y(x)$. Therefore, when differentiating terms involving $y$, we must use the chain rule. For example,
+\[
+\frac{d}{dx}(y^2)=2y\diff{y}{x},
+\qquad
+\frac{d}{dx}(\sin y)=\cos y\diff{y}{x}.
+\]
+\end{backgroundbox}
+
+\begin{examplebox}[Example 5: Implicit differentiation]
+Find $\diff{y}{x}$ if
+\[
+5y^2+\sin y=x^2.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+5y^2+\sin y=x^2.
+\]
+Differentiate both sides with respect to $x$:
+\[
+\frac{d}{dx}(5y^2+\sin y)=\frac{d}{dx}(x^2).
+\]
+Then
+\[
+5\frac{d}{dx}(y^2)+\frac{d}{dx}(\sin y)=2x.
+\]
+Using the chain rule,
+\[
+5\cdot 2y\diff{y}{x}+\cos y\diff{y}{x}=2x.
+\]
+So
+\[
+10y\diff{y}{x}+\cos y\diff{y}{x}=2x.
+\]
+Factor out $\diff{y}{x}$:
+\[
+\diff{y}{x}(10y+\cos y)=2x.
+\]
+Therefore
+\[
+\boxed{\diff{y}{x}=\frac{2x}{10y+\cos y}}.
+\]
+\end{answer}
+
+%------------------------------------------------
+\section{Logarithmic Differentiation}
+
+\begin{definitionbox}[Logarithmic differentiation]
+Logarithmic differentiation is a useful technique for differentiating functions where the variable appears both in the base and in the exponent.
+
+If
+\[
+y=\bigl(f(x)\bigr)^{g(x)},
+\]
+then we first take logarithm on both sides:
+\[
+\ln y=g(x)\ln(f(x)).
+\]
+Then we differentiate both sides with respect to $x$ and finally multiply by $y$.
+\end{definitionbox}
+
+\begin{backgroundbox}[Important formula]
+If
+\[
+y=\bigl(f(x)\bigr)^{g(x)},
+\]
+then
+\[
+\ln y=g(x)\ln(f(x)).
+\]
+Differentiating,
+\[
+\frac{1}{y}\diff{y}{x}
+=g'(x)\ln(f(x))+g(x)\frac{f'(x)}{f(x)}.
+\]
+Therefore,
+\[
+\boxed{
+\diff{y}{x}
+=
+\bigl(f(x)\bigr)^{g(x)}
+\left[
+g'(x)\ln(f(x))+g(x)\frac{f'(x)}{f(x)}
+\right]
+}.
+\]
+\end{backgroundbox}
+
+\begin{examplebox}[Example 1: Differential coefficient of $(\sin x)^{\ln x}$]
+Find the differential coefficient of
+\[
+y=(\sin x)^{\ln x}.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=(\sin x)^{\ln x}.
+\]
+Taking logarithm on both sides,
+\[
+\ln y=\ln x\cdot \ln(\sin x).
+\]
+Differentiating both sides with respect to $x$,
+\[
+\diff{}{x}(\ln y)
+=
+\diff{}{x}\{\ln x\cdot \ln(\sin x)\}.
+\]
+So,
+\[
+\frac{1}{y}\diff{y}{x}
+=
+\ln x\cdot \frac{1}{\sin x}\cos x
++
+\ln(\sin x)\cdot \frac{1}{x}.
+\]
+Hence,
+\[
+\frac{1}{y}\diff{y}{x}
+=
+\ln x\cot x+\frac{1}{x}\ln(\sin x).
+\]
+Therefore,
+\[
+\diff{y}{x}
+=
+y\left\{\ln x\cot x+\frac{1}{x}\ln(\sin x)\right\}.
+\]
+Since
+\[
+y=(\sin x)^{\ln x},
+\]
+we get
+\[
+\boxed{
+\diff{}{x}(\sin x)^{\ln x}
+=
+(\sin x)^{\ln x}
+\left\{
+\ln x\cot x+\frac{1}{x}\ln(\sin x)
+\right\}
+}.
+\]
+\end{answer}
+
+\begin{examplebox}[Example 2: Sum of two variable-base variable-exponent functions]
+Let
+\[
+y=(\sin x)^{\cos x}+(\cos x)^{\sin x}.
+\]
+Find
+\[
+\diff{y}{x}.
+\]
+\end{examplebox}
+
+\begin{answer}
+Let
+\[
+y=u+v,
+\]
+where
+\[
+u=(\sin x)^{\cos x}
+\qquad \text{and} \qquad
+v=(\cos x)^{\sin x}.
+\]
+Then
+\[
+\diff{y}{x}=\diff{u}{x}+\diff{v}{x}. \tag{1}
+\]
+
+First,
+\[
+u=(\sin x)^{\cos x}.
+\]
+Taking logarithm,
+\[
+\ln u=\cos x\ln(\sin x).
+\]
+Differentiating both sides,
+\[
+\frac{1}{u}\diff{u}{x}
+=
+\cos x\cdot \frac{\cos x}{\sin x}
++
+\ln(\sin x)(-\sin x).
+\]
+So,
+\[
+\frac{1}{u}\diff{u}{x}
+=
+\cos x\cot x-\sin x\ln(\sin x).
+\]
+Therefore,
+\[
+\diff{u}{x}
+=
+(\sin x)^{\cos x}
+\left\{
+\cos x\cot x-\sin x\ln(\sin x)
+\right\}. \tag{2}
+\]
+
+Again,
+\[
+v=(\cos x)^{\sin x}.
+\]
+Taking logarithm,
+\[
+\ln v=\sin x\ln(\cos x).
+\]
+Differentiating both sides,
+\[
+\frac{1}{v}\diff{v}{x}
+=
+\sin x\cdot \frac{-\sin x}{\cos x}
++
+\ln(\cos x)\cos x.
+\]
+So,
+\[
+\frac{1}{v}\diff{v}{x}
+=
+-\sin x\tan x+\cos x\ln(\cos x).
+\]
+Therefore,
+\[
+\diff{v}{x}
+=
+(\cos x)^{\sin x}
+\left\{
+\cos x\ln(\cos x)-\sin x\tan x
+\right\}. \tag{3}
+\]
+
+From (1), (2), and (3),
+\[
+\boxed{
+\diff{y}{x}
+=
+(\sin x)^{\cos x}
+\left\{
+\cos x\cot x-\sin x\ln(\sin x)
+\right\}
++
+(\cos x)^{\sin x}
+\left\{
+\cos x\ln(\cos x)-\sin x\tan x
+\right\}
+}.
+\]
+\end{answer}
+
+%------------------------------------------------
+\section{Parametric Differentiation}
+
+\begin{definitionbox}[Parametric equation]
+If $x$ and $y$ are both expressed in terms of a third variable, say $\theta$ or $t$, then the equations are called parametric equations.
+
+For example,
+\[
+x=f(\theta),
+\qquad
+y=g(\theta).
+\]
+Here $\theta$ is called a parameter.
+\end{definitionbox}
+
+\begin{backgroundbox}[Derivative for parametric equations]
+If
+\[
+x=f(\theta),
+\qquad
+y=g(\theta),
+\]
+then
+\[
+\boxed{
+\diff{y}{x}
+=
+\frac{\diff{y}{\theta}}{\diff{x}{\theta}}
+}
+\]
+provided that
+\[
+\diff{x}{\theta}\neq 0.
+\]
+\end{backgroundbox}
+
+\begin{examplebox}[Example 3: Parametric differentiation]
+Find
+\[
+\diff{y}{x}
+\]
+where
+\[
+x=a\cos^3\theta,
+\qquad
+y=a\sin^3\theta.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+x=a\cos^3\theta,
+\qquad
+y=a\sin^3\theta.
+\]
+Now,
+\[
+\diff{x}{\theta}
+=
+a\cdot 3\cos^2\theta(-\sin\theta)
+=
+-3a\cos^2\theta\sin\theta.
+\]
+Also,
+\[
+\diff{y}{\theta}
+=
+a\cdot 3\sin^2\theta\cos\theta
+=
+3a\sin^2\theta\cos\theta.
+\]
+Therefore,
+\[
+\diff{y}{x}
+=
+\frac{\diff{y}{\theta}}{\diff{x}{\theta}}
+=
+\frac{3a\sin^2\theta\cos\theta}
+{-3a\cos^2\theta\sin\theta}.
+\]
+So,
+\[
+\diff{y}{x}
+=
+-\frac{\sin\theta}{\cos\theta}.
+\]
+Hence,
+\[
+\boxed{\diff{y}{x}=-\tan\theta}.
+\]
+\end{answer}
+
+%------------------------------------------------
+\section{Differentiation with Respect to Another Function}
+
+\begin{definitionbox}[Differentiation with respect to another function]
+If $y$ and $z$ are both functions of $x$, then the derivative of $y$ with respect to $z$ is
+\[
+\boxed{
+\diff{y}{z}
+=
+\frac{\diff{y}{x}}{\diff{z}{x}}
+}
+\]
+provided that
+\[
+\diff{z}{x}\neq 0.
+\]
+\end{definitionbox}
+
+\begin{examplebox}[Example 4: Differentiation with respect to another function]
+Differentiate
+\[
+\cos^{-1}\left(\frac{1-x^2}{1+x^2}\right)
+\]
+with respect to
+\[
+\tan^{-1}\left(\frac{2x}{1-x^2}\right).
+\]
+\end{examplebox}
+
+\begin{answer}
+Let
+\[
+y=\cos^{-1}\left(\frac{1-x^2}{1+x^2}\right)
+\]
+and
+\[
+z=\tan^{-1}\left(\frac{2x}{1-x^2}\right).
+\]
+
+Using the standard identities,
+\[
+\cos(2\tan^{-1}x)=\frac{1-x^2}{1+x^2}
+\]
+and
+\[
+\tan(2\tan^{-1}x)=\frac{2x}{1-x^2},
+\]
+we get
+\[
+\cos^{-1}\left(\frac{1-x^2}{1+x^2}\right)=2\tan^{-1}x
+\]
+and
+\[
+\tan^{-1}\left(\frac{2x}{1-x^2}\right)=2\tan^{-1}x.
+\]
+Thus,
+\[
+y=2\tan^{-1}x,
+\qquad
+z=2\tan^{-1}x.
+\]
+Therefore,
+\[
+\diff{y}{z}
+=
+\frac{\diff{y}{x}}{\diff{z}{x}}
+=
+\frac{\diff{}{x}(2\tan^{-1}x)}
+{\diff{}{x}(2\tan^{-1}x)}
+=
+1.
+\]
+Hence,
+\[
+\boxed{
+\diff{}{z}
+\left[
+\cos^{-1}\left(\frac{1-x^2}{1+x^2}\right)
+\right]
+=
+1
+}.
+\]
+\end{answer}
+
+%------------------------------------------------
+\section{Using Trigonometric Identities Before Differentiation}
+
+\begin{backgroundbox}[Important idea]
+Sometimes a given inverse trigonometric expression can be simplified before differentiating.
+
+For example,
+\[
+\tan^{-1}\left(\frac{1-\tan x}{1+\tan x}\right)
+=
+\tan^{-1}\{\tan(\tfrac{\pi}{4}-x)\}.
+\]
+So, under the usual principal-value assumption,
+\[
+\tan^{-1}\{\tan(\tfrac{\pi}{4}-x)\}
+=
+\frac{\pi}{4}-x.
+\]
+\end{backgroundbox}
+
+\begin{examplebox}[Example 5: Simplification before differentiation]
+If
+\[
+y=\tan^{-1}\left(\frac{\cos x-\sin x}{\cos x+\sin x}\right),
+\]
+then find
+\[
+\diff{y}{x}.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=\tan^{-1}\left(\frac{\cos x-\sin x}{\cos x+\sin x}\right).
+\]
+Divide numerator and denominator by $\cos x$:
+\[
+y=
+\tan^{-1}
+\left(
+\frac{1-\tan x}{1+\tan x}
+\right).
+\]
+Now,
+\[
+\tan\left(\frac{\pi}{4}-x\right)
+=
+\frac{1-\tan x}{1+\tan x}.
+\]
+Therefore,
+\[
+y=
+\tan^{-1}
+\left[
+\tan\left(\frac{\pi}{4}-x\right)
+\right].
+\]
+Hence,
+\[
+y=\frac{\pi}{4}-x.
+\]
+Differentiating with respect to $x$,
+\[
+\diff{y}{x}
+=
+\diff{}{x}\left(\frac{\pi}{4}-x\right)
+=
+-1.
+\]
+Therefore,
+\[
+\boxed{\diff{y}{x}=-1}.
+\]
+\end{answer}
+
+\section{Practice Problems: Techniques of Differentiation}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=16pt]
+
+\item Find the differential coefficients of the following functions with respect to $x$ 
+(i.e. $\dfrac{dy}{dx}$).
+\[
+\begin{aligned}
+&(i)\; y=\sin x\sin 2x\sin 3x, 
+&& (ii)\; y=\sec^{3}x, 
+&& (iii)\; y=\cos 2x\cos 3x, \\[6pt]
+&(iv)\; y=\sin^{-1}(x^{2}),
+&& (v)\; y=\tan(\sin^{-1}x),
+&& (vi)\; y=\cot^{-1}\left(\frac{1+x}{1-x}\right), \\[6pt]
+&(vii)\; y=\cos^{-1}\left(\frac{1-x^{2}}{1+x^{2}}\right),
+&& (viii)\; y=\sin^{-1}\left(\frac{2x}{1+x^{2}}\right),
+&& (ix)\; y=\tan^{-1}\left(\frac{2x}{1-x^{2}}\right), \\[6pt]
+&(x)\; y=\tan^{-1}\left(\frac{x}{\sqrt{1-x^{2}}}\right).
+\end{aligned}
+\]
+\item Find the differential coefficients of:
+\[
+\begin{aligned}
+&(i)\; (\sin x)^{\ln x}, 
+&& (ii)\; (\sin x)^{\cos x}+(\cos x)^{\sin x}.
+\end{aligned}
+\]
+\item Find the differential coefficient of
+$\sqrt{\frac{1+x}{1-x}}.$
+\item Find $\dfrac{dy}{dx}$ in the following cases:
+\[
+\begin{aligned}
+&(i)\; 3x^{4}-x^{2}y+2y^{3}=0, 
+&& (ii)\; x^{3}+y^{3}+4x^{2}y-25=0, \\[6pt]
+&(iii)\; x^{y}=y^{x}.
+\end{aligned}
+\]
+\item Find $\dfrac{dy}{dx}$ when
+\[
+\begin{aligned}
+&(i)\; x=a\cos^{3}\theta,\quad y=a\sin^{3}\theta, \\[6pt]
+&(ii)\; x=\sin^{2}\theta,\quad y=\tan\theta, \\[6pt]
+&(iii)\; x=a\sec^{2}\theta,\quad y=a\tan^{2}\theta.
+\end{aligned}
+\]
+
+\item Differentiate the left-side functions with respect to the right-side ones:
+\[
+\begin{aligned}
+&(i)\; 
+\cos^{-1}\left(\frac{1-x^{2}}{1+x^{2}}\right)
+\quad \text{with respect to} \quad
+\tan^{-1}\left(\frac{2x}{1-x^{2}}\right), \\[8pt]
+&(ii)\;
+x^{\sin^{-1}x}
+\quad \text{with respect to} \quad
+\sin^{-1}x.
+\end{aligned}
+\]
+
+\item Find the differential coefficients of:
+\[
+\begin{aligned}
+&(i)\; \ln\sqrt{\frac{1+\sin x}{1-\sin x}},
+&& (ii)\; \ln\sqrt{\frac{1-\cos x}{1+\cos x}}, \\[8pt]
+&(iii)\; \tan^{-1}\sqrt{\frac{1-\cos x}{1+\cos x}},
+&& (iv)\; \tan^{-1}\left(\frac{\cos x-\sin x}{\cos x+\sin x}\right), \\[8pt]
+&(v)\; \sin\left(2\tan^{-1}\sqrt{\frac{1-x}{1+x}}\right).
+\end{aligned}
+\]
+
+\end{enumerate}
+
+\end{document}

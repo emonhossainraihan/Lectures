@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+\subsection{What does a projection actually do?}
+An orthogonal set has $\langle u_i,u_j\rangle=0$ for $i\ne j$. An orthonormal set also has $\norm{u_i}=1$, so we can write both conditions together as $\langle u_i,u_j\rangle=\delta_{ij}$, where $\delta_{ij}$ is $1$ if $i=j$ and $0$ otherwise. If the set spans our space, we have an orthonormal basis.
+
+\begin{example}
+    At the five points $-2,-1,0,1,2$, give two functions the inner product $\langle p,q\rangle=\sum_i p(x_i)q(x_i)$. We can work with their five sampled values as vectors. The vectors for $x$ and $x^2$ are orthogonal, since the products add to $-8-1+0+1+8=0$.
+    With $\langle p,q\rangle=\int_{-\pi}^{\pi}p(x)q(x)\,dx$, the functions $1,\sin x,\cos x$ are orthogonal too. The pairs involving $\sin x$ give odd integrands. For the other pair, $\int_{-\pi}^{\pi}\cos x\,dx=0$.
+\end{example}
+
+Given $u\ne0$, we want the part $p$ of $v$ that lies along $u$. So $p=\lambda u$. The part left over is perpendicular to $u$, giving $\langle v-\lambda u,u\rangle=0$. Solving for $\lambda$ we get
+\[
+p=\operatorname{proj}_{u}v=\frac{\langle v,u\rangle}{\langle u,u\rangle}u,\qquad
+v=\underbrace{p}_{\text{parallel}}+\underbrace{(v-p)}_{\text{perpendicular}}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[gray,dashed] (-0.3,0)--(4.1,0);
+    \draw[->,green!55!black,thick] (0,0)--(3.4,0) node[below] {$p$};
+    \draw[->,blue,thick] (0,0)--(1.4,0) node[midway,below] {$u$};
+    \draw[->,red,thick] (0,0)--(3.4,2) node[above] {$v$};
+    \draw[->,dashed,thick] (3.4,0)--(3.4,2) node[midway,right] {$v-p$};
+    \draw (3.15,0)--(3.15,0.25)--(3.4,0.25);
+\end{tikzpicture}
+\end{center}
+If $u_1,\ldots,u_k$ is an orthogonal basis of a subspace $S$, add the projections onto the separate basis vectors. The residual is orthogonal to every $u_i$, hence to all of $S$. If $p=\operatorname{proj}_S v$ and $w\in S$, Pythagoras gives $\norm{v-w}^2=\norm{v-p}^2+\norm{p-w}^2$. This is why $p$ is the closest vector in $S$.
+
+\begin{example}
+    Project $(3,2,1)$ onto $(1,2,3)$. We get $\frac{10}{14}(1,2,3)=(5,10,15)/7$. Check the leftover: $(16,4,-8)\cdot(1,2,3)=0$. With the orthogonal basis $\{(1,1),(1,-1)\}$, we similarly get $(3,4)=\frac72(1,1)-\frac12(1,-1)$.
+
+    Now take $S=\operatorname{span}\{(1,2,3),(3,0,-1)\}$. Its two given vectors are orthogonal, so
+    \[
+    \operatorname{proj}_S(2,1,0)
+    =\frac{2}{7}(1,2,3)+\frac{3}{5}(3,0,-1)
+    =\left(\frac{73}{35},\frac47,\frac9{35}\right).
+    \]
+\end{example}
+
+\begin{example}
+    Let's do Gram--Schmidt on $v_1=(1,1,1,1)$, $v_2=(1,1,-1,-1)$ and $v_3=(0,-1,2,1)$. The first two are already perpendicular, so $u_1=v_1$ and $u_2=v_2$. Both have squared norm $4$. The dot products of $v_3$ with $u_1,u_2$ are $2,-4$, respectively. Hence
+    \[
+    u_3=v_3-\tfrac12u_1+u_2=\tfrac12(1,-1,1,-1).
+    \]
+    Since $\norm{u_1}=\norm{u_2}=2$ and $\norm{u_3}=1$, the orthonormal basis of the span is $\{u_1/2,u_2/2,u_3\}$.
+\end{example}

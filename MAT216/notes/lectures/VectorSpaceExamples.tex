@@ -1,0 +1,21 @@
+% !TeX root = ../main.tex
+\subsection{What moves are allowed?}
+Before we check all ten axioms, let's get used to the operations. A set is \emph{closed} under a rule $*$ if $a*b$ belongs to the set whenever $a$ and $b$ do. Addition works on $\mathbb N$, $\mathbb Z$, and $\mathbb R$, but subtraction can take us out of $\mathbb N$. We can also add two $3\times3$ matrices or multiply two $2\times2$ matrices and stay in the same space of matrices.
+
+An operation is \emph{commutative} if $a*b=b*a$, and \emph{associative} if $(a*b)*c=a*(b*c)$. Matrix addition has both properties. Matrix multiplication is associative, but the order can change the answer. Subtraction and division generally have neither property. If $e*a=a*e=a$ for every $a$, $e$ is the \emph{identity}. An \emph{inverse} of $a$ is an element $a'$ with $a*a'=a'*a=e$.
+
+\begin{example}
+    For $a*b=a+b-1$, try solving $a*e=a$. This gives $e=1$, and then $a*a'=1$ gives $a'=2-a$. For $(a,b)\oplus(c,d)=(a+c+2,b+d-1)$ the same trick gives the identity $(-2,1)$.
+\end{example}
+
+\begin{example}
+    In the following examples the vectors are pairs of real numbers. What happens when we check the indicated axiom?
+    \begin{enumerate}
+        \item If $(x_1,y_1)\oplus(x_2,y_2)=(x_1+x_2,y_1y_2)$ and scaling is usual, then M5 still holds: $1\odot(x,y)=(x,y)$. But the additive identity is $(0,1)$, and a pair with second coordinate zero has no additive inverse.
+        \item With usual addition and $k\odot(x,y)=(kx,y)$, try $k=\ell=1$ and $v=(0,1)$. Then $(k+\ell)\odot v=(0,1)$, while $k\odot v+\ell\odot v=(0,2)$. So M3 fails.
+        \item With $(x_1,y_1)\oplus(x_2,y_2)=(x_1+x_2+1,y_1+y_2+1)$ and usual scaling, try $k=\ell=1$, $v=(0,0)$. The left-hand side of M3 is $(0,0)$ and the right-hand side is $(1,1)$.
+        \item With usual addition and $k\odot v=k^2v$, try $k=\ell=1$ and any $v\ne0$. The two sides of M3 are $4v$ and $2v$.
+        \item If every scalar sends $v$ to $(0,0)$, M5 fails as soon as $v\ne(0,0)$.
+    \end{enumerate}
+    Did you notice that passing one check is not enough? In contrast, $\{(0,0,0)\}$ passes all ten checks with the usual operations, while $\{(1,1,1)\}$ fails closure under multiplication by $0$.
+\end{example}

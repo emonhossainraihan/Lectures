@@ -1,0 +1,47 @@
+% !TeX root = ../main.tex
+\section{Periodicity and real Fourier series}
+A function is periodic if $f(x+P)=f(x)$ for some $P>0$. The smallest such $P$, if it exists, is the fundamental period. If $a,c\ne0$ and $b$ is a positive integer, $a\sin^b(cx+d)+e$ has fundamental period $\pi/|c|$ for even $b$ and $2\pi/|c|$ for odd $b$. Can you see what the power did? After half a sine period, the sine changes sign. An even power hides that sign change, while an odd power keeps it.
+
+Think of a square wave as $-1$ on $(-\pi,0)$ and $1$ on $(0,\pi)$, repeated every $2\pi$. For a sawtooth use $f(x)=x$ on $(-\pi,\pi)$ and repeat the interval. At a jump, the Fourier series of a piecewise smooth periodic function converges to the average of its left and right limits. At a continuity point it converges to $f(x)$.
+
+\begin{example}
+    Can we tell parity without plotting? $x^2$, $\cos x$ and $3|\sin x|$ are even, while $x^3$ and $\sin x$ are odd. The function $1+\sin x$ is neither. Here are a few more from class:
+    \begin{itemize}
+        \item $-x$ to the left of zero and $x$ to the right gives $|x|$. Reversing both signs gives $-|x|$. Both are even.
+        \item The step equal to $2$ for $-\pi<x<0$ and $-2$ for $0\le x<\pi$ has opposite values at $x$ and $-x$ whenever $x\ne0$. As written it is neither even nor odd, because the value at zero is $-2$. Setting that one value to zero makes it odd and does not change the Fourier coefficients.
+        \item The indicator of $[-1,1]$ is even. The function equal to $2\sin x$ on $(0,\pi)$ and zero elsewhere is neither, since it is positive at $\pi/2$ and zero at $-\pi/2$.
+    \end{itemize}
+\end{example}
+
+Why does the real Fourier basis work? For positive integers $m,n$, use
+\begin{align*}
+2\cos(mx)\cos(nx)&=\cos((m-n)x)+\cos((m+n)x),\\
+2\sin(mx)\sin(nx)&=\cos((m-n)x)-\cos((m+n)x).
+\end{align*}
+The integral of $\cos(kx)$ over $[-\pi,\pi]$ is zero for every nonzero integer $k$. So either product integrates to zero when $m\ne n$, and to $\pi$ when $m=n$. The sine--cosine products integrate to zero by oddness. The squared norm of the constant $1$ is $2\pi$, twice the squared norm of a sine or cosine. This gives the $A_0/2$ term in \eqref{normal_FS}. For a period $2L$, substitute $\theta=\pi x/L$: the frequencies in both the series and the coefficient integrals become $k\pi/L$.
+
+\begin{example}
+    For the square wave on $(-\pi,\pi)$, oddness gives $A_k=0$ (including $A_0$). For $k\ge1$,
+    \[
+    B_k=\frac2\pi\int_0^\pi\sin(kx)\,dx=\frac{2(1-(-1)^k)}{\pi k}.
+    \]
+    Hence the series is $\frac4\pi\bigl(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots\bigr)$. In the slide example on $(0,2\pi)$ the wave is $-1$ on $(0,\pi)$ and $1$ on $(\pi,2\pi)$. It is the negative of the first periodic wave, so all the sine coefficients change sign. Both series give zero at the jumps.
+\end{example}
+
+\begin{example}
+    For $f(x)=x^2$ on $(-1,1)$, $L=1$ and $f$ is even. Thus $A_0=2/3$ and $B_k=0$. Integrating twice by parts gives
+    \[
+    A_k=2\int_0^1 x^2\cos(k\pi x)\,dx=\frac{4(-1)^k}{k^2\pi^2},\qquad
+    x^2=\frac13+\frac4{\pi^2}\sum_{k=1}^\infty\frac{(-1)^k}{k^2}\cos(k\pi x).
+    \]
+\end{example}
+
+\begin{example}
+    The sawtooth $f(x)=\tfrac12(\pi-x)$ on $(0,2\pi)$ has $A_0=A_k=0$, since its periodic extension is odd. For $k\ge1$, integration by parts gives
+    \[
+    B_k=\frac{1}{2\pi}\int_0^{2\pi}(\pi-x)\sin(kx)\,dx
+    =\left[\frac{(x-\pi)\cos(kx)}{2\pi k}\right]_0^{2\pi}
+    =\frac1k.
+    \]
+    The remaining cosine integral over a full period vanishes. At $x=\pi/2$, the series $\sum_{k\ge1}\sin(kx)/k$ becomes $1-\frac13+\frac15-\frac17+\cdots=\pi/4$.
+\end{example}

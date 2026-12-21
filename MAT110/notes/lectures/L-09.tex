@@ -1,0 +1,667 @@
+% !TEX program = pdflatex
+\documentclass[12pt,a4paper]{article}
+
+%-------------------- Packages --------------------%
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+%-------------------- Colors --------------------%
+\definecolor{headingblue}{RGB}{0,73,135}
+\definecolor{softblue}{RGB}{232,244,255}
+\definecolor{darkgreen}{RGB}{0,110,70}
+\definecolor{softgreen}{RGB}{232,248,239}
+\definecolor{softyellow}{RGB}{255,248,220}
+\definecolor{warningred}{RGB}{180,40,40}
+\definecolor{softred}{RGB}{255,238,238}
+\definecolor{darkgraytext}{RGB}{40,40,40}
+
+%-------------------- Page Style --------------------%
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MAT110}}
+\chead{\textbf{Lecture 09}}
+\rhead{\textbf{Emon Hossain}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%-------------------- Commands --------------------%
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\diff}{\dfrac{d}{dx}}
+\newcommand{\difftwo}{\dfrac{d^2}{dx^2}}
+\newcommand{\lectureheading}[1]{%
+\begin{tcolorbox}[
+    colback=headingblue,
+    colframe=headingblue,
+    boxrule=0pt,
+    arc=2mm,
+    left=2mm,right=2mm,top=1.2mm,bottom=1.2mm]
+    \color{white}\Large\bfseries #1
+\end{tcolorbox}}
+
+%-------------------- Box Environments --------------------%
+\newtcolorbox{keybox}[1][]{
+    enhanced,breakable,
+    colback=softblue,
+    colframe=headingblue,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=2mm,
+    boxrule=0.7pt
+}
+
+\newtcolorbox{theorembox}[1][]{
+    enhanced,breakable,
+    colback=softblue,
+    colframe=headingblue,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=2mm,
+    boxrule=0.8pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+    enhanced,breakable,
+    colback=softgreen,
+    colframe=darkgreen,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=2mm,
+    boxrule=0.8pt
+}
+
+\newtcolorbox{remarkbox}[1][]{
+    enhanced,breakable,
+    colback=softyellow,
+    colframe=orange!70!black,
+    coltitle=black,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=2mm,
+    boxrule=0.7pt
+}
+
+\newtcolorbox{warningbox}[1][]{
+    enhanced,breakable,
+    colback=softred,
+    colframe=warningred,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=2mm,
+    boxrule=0.7pt
+}
+
+\newtcolorbox{answerbox}[1][]{
+    enhanced,breakable,
+    colback=white,
+    colframe=black!45,
+    coltitle=black,
+    fonttitle=\bfseries,
+    title={#1},
+    arc=1mm,
+    boxrule=0.5pt
+}
+
+%-------------------- Document --------------------%
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\color{darkgraytext}
+
+%-------------------- First Page --------------------%
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.5cm}
+
+{\Huge\bfseries MAT110}
+\vspace{1.2cm}
+
+\begin{tcolorbox}[
+    width=0.86\textwidth,
+    colback=softblue,
+    colframe=headingblue,
+    arc=3mm,
+    boxrule=1pt,
+    left=6mm,right=6mm,top=5mm,bottom=5mm]
+    \begin{center}
+    {\LARGE\bfseries Lecture 09}\\[3mm]
+    {\Large\bfseries Relative Maximum, Relative Minimum, and Curve Sketching}
+    \end{center}
+\end{tcolorbox}
+
+\vspace{2.2cm}
+\vspace{3mm}
+{\Large Emon Hossain}\par
+\vspace{2mm}
+{\large Lecturer, MPS}\par
+\vspace{2mm}
+{\large BRAC University}\par
+
+\vfill
+
+\begin{tcolorbox}[
+    width=0.82\textwidth,
+    colback=softgreen,
+    colframe=darkgreen,
+    arc=2mm,
+    boxrule=0.8pt]
+    \centering
+    \textbf{Main focus:} First derivative test, second derivative test, higher derivative test, and a systematic guideline for sketching graphs of functions.
+\end{tcolorbox}
+
+\end{center}
+\end{titlepage}
+
+%-------------------- Contents Page --------------------%
+\newpage
+\thispagestyle{empty}
+\begin{center}
+{\Huge\bfseries Contents}
+\end{center}
+\vspace{5mm}
+\tableofcontents
+\newpage
+
+%-------------------- Main Lecture --------------------%
+\setcounter{page}{1}
+
+% \lectureheading{Lecture Objectives}
+
+% After completing this lecture, students should be able to:
+% \begin{enumerate}[label=\arabic*.]
+%     \item identify critical points of a function;
+%     \item determine relative maximum and relative minimum using the first derivative test;
+%     \item use the second derivative test for stationary points;
+%     \item understand when the second derivative test is inconclusive;
+%     \item apply the higher derivative test;
+%     \item organize the information required to sketch the graph of a function.
+% \end{enumerate}
+
+\section{Relative Maximum and Relative Minimum}
+
+% \begin{keybox}[Basic Idea]
+% A relative maximum or relative minimum describes the behavior of a function near a point. It is a local idea. That means we compare the value of the function only with nearby values, not necessarily with all values in the whole domain.
+% \end{keybox}
+
+\begin{theorembox}[Definition: Relative Maximum]
+Let $f$ be defined on an interval containing $x_0$. The function $f$ has a \textbf{relative maximum} at $x=x_0$ if there exists a small open interval around $x_0$ such that
+\[
+    f(x)\leq f(x_0)
+\]
+for every $x$ in that interval and in the domain of $f$.
+\end{theorembox}
+
+\begin{theorembox}[Definition: Relative Minimum]
+Let $f$ be defined on an interval containing $x_0$. The function $f$ has a \textbf{relative minimum} at $x=x_0$ if there exists a small open interval around $x_0$ such that
+\[
+    f(x)\geq f(x_0)
+\]
+for every $x$ in that interval and in the domain of $f$.
+\end{theorembox}
+
+\begin{remarkbox}[Geometrical Meaning]
+A relative maximum point is a point where the graph changes direction from increasing to decreasing. A relative minimum point is a point where the graph changes direction from decreasing to increasing.
+\end{remarkbox}
+
+\section{Critical Points}
+
+\begin{theorembox}[Critical Point]
+A point $x=x_0$ in the domain of $f$ is called a \textbf{critical point} if
+\[
+    f'(x_0)=0
+\]
+or if $f'(x_0)$ does not exist.
+\end{theorembox}
+
+\begin{remarkbox}[Important Note]
+Every relative maximum or relative minimum can occur at a critical point. So, to search for relative extrema, first find the points where $f'(x)=0$ or where $f'(x)$ does not exist.
+\end{remarkbox}
+
+\section{First Derivative Test}
+
+\begin{theorembox}[First Derivative Test]
+Let $f$ be continuous at a critical point $x_0$ and differentiable on the left and right of $x_0$.
+\begin{enumerate}[label=(\alph*)]
+    \item If $f'(x)>0$ on an open interval to the left of $x_0$ and $f'(x)<0$ on an open interval to the right of $x_0$, then $f$ has a \textbf{relative maximum} at $x_0$.
+    \item If $f'(x)<0$ on an open interval to the left of $x_0$ and $f'(x)>0$ on an open interval to the right of $x_0$, then $f$ has a \textbf{relative minimum} at $x_0$.
+    \item If $f'(x)$ has the same sign on both sides of $x_0$, then $f$ has neither a relative maximum nor a relative minimum at $x_0$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\centering\arraybackslash}m{4cm} >{\centering\arraybackslash}m{4cm} >{\centering\arraybackslash}m{4cm}}
+\toprule
+Sign of $f'$ before $x_0$ & Sign of $f'$ after $x_0$ & Conclusion \\
+\midrule
+$+$ & $-$ & Relative maximum \\
+$-$ & $+$ & Relative minimum \\
+$+$ & $+$ & Neither maximum nor minimum \\
+$-$ & $-$ & Neither maximum nor minimum \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (-4,0)--(4,0) node[right] {$x$};
+\draw[very thick,blue!70!black,domain=-3.5:3.5,samples=100] plot (\x,{2.3-0.35*\x*\x});
+\draw[dashed] (0,0)--(0,2.3);
+\filldraw[black] (0,2.3) circle (2pt);
+\node[above] at (0,2.3) {$x_0$};
+\node[above] at (-2.2,1.0) {$f'(x)>0$};
+\node[above] at (2.2,1.0) {$f'(x)<0$};
+\node[below] at (0,-0.2) {Relative maximum};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (-4,0)--(4,0) node[right] {$x$};
+\draw[very thick,blue!70!black,domain=-3.5:3.5,samples=100] plot (\x,{0.35*\x*\x-2.3});
+\draw[dashed] (0,0)--(0,-2.3);
+\filldraw[black] (0,-2.3) circle (2pt);
+\node[below] at (0,-2.3) {$x_0$};
+\node[below] at (-2.2,-1.0) {$f'(x)<0$};
+\node[below] at (2.2,-1.0) {$f'(x)>0$};
+\node[above] at (0,0.2) {Relative minimum};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8cm,height=5cm,
+    axis lines=middle,
+    xmin=-2.2,xmax=2.2,
+    ymin=-8,ymax=8,
+    xlabel={$x$},ylabel={$y$},
+    samples=120,
+    grid=both,
+    minor tick num=1,
+    xtick={-2,-1,0,1,2},
+    ytick={-8,-4,0,4,8}
+]
+\addplot[very thick,blue!70!black,domain=-2:2]{x^3};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0,0)};
+\node[font=\small,above left] at (axis cs:0,0) {same sign};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure: For $y=x^3$, $f'(x)=3x^2\geq 0$ on both sides of $0$, so there is no relative extremum at $0$.
+\end{center}
+
+\section{Example Using the First Derivative Test}
+
+\begin{examplebox}[Example]
+The function
+\[
+    f(x)=3x^{5/3}-15x^{2/3}
+\]
+has a relative maximum at $x=0$ and a relative minimum at $x=2$. Confirm this using the first derivative test.
+\end{examplebox}
+
+\begin{answerbox}[Solution]
+Given
+\[
+    f(x)=3x^{5/3}-15x^{2/3}.
+\]
+Differentiating with respect to $x$, we get
+\begin{align*}
+    f'(x)
+    &=3\cdot \frac{5}{3}x^{2/3}-15\cdot \frac{2}{3}x^{-1/3}\\
+    &=5x^{2/3}-10x^{-1/3}\\
+    &=\frac{5x-10}{x^{1/3}}\\
+    &=\frac{5(x-2)}{x^{1/3}}.
+\end{align*}
+
+Critical points occur when $f'(x)=0$ or $f'(x)$ does not exist.
+\[
+    f'(x)=0 \Rightarrow \frac{5(x-2)}{x^{1/3}}=0 \Rightarrow x=2.
+\]
+Also, $f'(x)$ does not exist at $x=0$, but $f(0)$ exists. Therefore the critical points are
+\[
+    x=0,\qquad x=2.
+\]
+
+Now we examine the sign of $f'(x)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\centering\arraybackslash}m{3cm} >{\centering\arraybackslash}m{4cm} >{\centering\arraybackslash}m{3cm}}
+\toprule
+Interval & Sign of $f'(x)=\dfrac{5(x-2)}{x^{1/3}}$ & Behavior of $f$ \\
+\midrule
+$(-\infty,0)$ & $+$ & Increasing \\
+$(0,2)$ & $-$ & Decreasing \\
+$(2,\infty)$ & $+$ & Increasing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Since the sign of $f'$ changes from $+$ to $-$ at $x=0$, the function has a relative maximum at $x=0$.
+
+Since the sign of $f'$ changes from $-$ to $+$ at $x=2$, the function has a relative minimum at $x=2$.
+
+The corresponding function values are
+\[
+    f(0)=0,
+\]
+and
+\[
+    f(2)=3\cdot 2^{5/3}-15\cdot 2^{2/3}
+    =-9\cdot 2^{2/3}
+    =-9\sqrt[3]{4}.
+\]
+Hence the relative maximum point is
+\[
+    (0,0),
+\]
+and the relative minimum point is
+\[
+    \left(2,-9\sqrt[3]{4}\right).
+\]
+\end{answerbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,height=6cm,
+    axis lines=middle,
+    xmin=-3.2,xmax=5.5,
+    ymin=-55,ymax=20,
+    xlabel={$x$},ylabel={$y$},
+    samples=250,
+    grid=both,
+    minor tick num=1,
+    xtick={-3,-2,-1,0,1,2,3,4,5},
+    ytick={-50,-40,-30,-20,-10,0,10,20}
+]
+\addplot[very thick,blue!70!black,domain=-3:0]
+{-3*pow(-x,1.6666667)-15*pow(-x,0.6666667)};
+\addplot[very thick,blue!70!black,domain=0:5.2]
+{3*pow(x,1.6666667)-15*pow(x,0.6666667)};
+\addplot[only marks,mark=*,mark size=2.2pt,black]
+coordinates {(0,0) (2,-14.287)};
+\node[fill=white,draw=gray!30,rounded corners,font=\small] at (axis cs:-0.7,8) {$(0,0)$};
+\node[fill=white,draw=gray!30,rounded corners,font=\small] at (axis cs:2.9,-17) {$\left(2,-9\sqrt[3]{4}\right)$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure: Graph of $f(x)=3x^{5/3}-15x^{2/3}$.
+\end{center}
+
+\section{Second Derivative Test}
+
+\begin{keybox}[Motivation]
+The first derivative test uses the sign of $f'(x)$ before and after a critical point. The second derivative test uses the value of $f''(x)$ at a stationary point.
+\end{keybox}
+
+\begin{theorembox}[Second Derivative Test]
+Let $f$ be twice differentiable near $x_0$, and suppose that
+\[
+    f'(x_0)=0.
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item If $f''(x_0)>0$, then $f$ has a \textbf{relative minimum} at $x_0$.
+    \item If $f''(x_0)<0$, then $f$ has a \textbf{relative maximum} at $x_0$.
+    \item If $f''(x_0)=0$, then the test is \textbf{inconclusive}. That means $f$ may have a relative maximum, a relative minimum, or neither at $x_0$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\centering\arraybackslash}m{4cm} >{\centering\arraybackslash}m{6cm}}
+\toprule
+Condition & Conclusion \\
+\midrule
+$f'(x_0)=0$ and $f''(x_0)>0$ & Relative minimum at $x_0$ \\
+$f'(x_0)=0$ and $f''(x_0)<0$ & Relative maximum at $x_0$ \\
+$f'(x_0)=0$ and $f''(x_0)=0$ & Test is inconclusive \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remarkbox}[How to Remember]
+If $f''(x_0)>0$, the graph is concave upward near $x_0$, so the point behaves like the bottom of a bowl. Hence it gives a relative minimum.
+
+If $f''(x_0)<0$, the graph is concave downward near $x_0$, so the point behaves like the top of a hill. Hence it gives a relative maximum.
+\end{remarkbox}
+
+\section{Example Using the Second Derivative Test}
+
+\begin{examplebox}[Example]
+Find the relative extrema of
+\[
+    f(x)=3x^5-5x^3.
+\]
+\end{examplebox}
+
+\begin{answerbox}[Solution]
+Given
+\[
+    f(x)=3x^5-5x^3.
+\]
+First derivative:
+\begin{align*}
+    f'(x)&=15x^4-15x^2\\
+    &=15x^2(x^2-1).
+\end{align*}
+
+For stationary points, put $f'(x)=0$.
+\begin{align*}
+    15x^2(x^2-1)&=0\\
+    x^2(x-1)(x+1)&=0.
+\end{align*}
+Therefore
+\[
+    x=0,\qquad x=-1,\qquad x=1.
+\]
+
+Second derivative:
+\begin{align*}
+    f''(x)&=60x^3-30x\\
+    &=30x(2x^2-1).
+\end{align*}
+
+Now evaluate $f''(x)$ at the stationary points.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\centering\arraybackslash}m{2.5cm} >{\centering\arraybackslash}m{3cm} >{\centering\arraybackslash}m{4cm}}
+\toprule
+Stationary point & $f''(x)$ & Conclusion \\
+\midrule
+$x=-1$ & $f''(-1)=-30<0$ & Relative maximum \\
+$x=0$ & $f''(0)=0$ & Inconclusive \\
+$x=1$ & $f''(1)=30>0$ & Relative minimum \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Therefore, by the second derivative test, $f$ has a relative maximum at $x=-1$ and a relative minimum at $x=1$. The point $x=0$ needs further checking because the test is inconclusive there.
+
+The corresponding function values are
+\[
+    f(-1)=3(-1)^5-5(-1)^3=2,
+\]
+\[
+    f(1)=3(1)^5-5(1)^3=-2,
+\]
+and
+\[
+    f(0)=0.
+\]
+Hence the relative maximum point is
+\[
+    (-1,2),
+\]
+and the relative minimum point is
+\[
+    (1,-2).
+\]
+\end{answerbox}
+
+\begin{answerbox}[Checking the Inconclusive Point $x=0$]
+Since $f''(0)=0$, the second derivative test gives no conclusion at $x=0$. We use the first derivative sign around $0$.
+
+Since
+\[
+    f'(x)=15x^2(x^2-1),
+\]
+we see that $f'(x)<0$ on both intervals $(-1,0)$ and $(0,1)$. Therefore there is no sign change in $f'$ at $x=0$.
+
+So there is neither a relative maximum nor a relative minimum at $x=0$.
+\end{answerbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,height=6cm,
+    axis lines=middle,
+    xmin=-1.8,xmax=1.8,
+    ymin=-4,ymax=4,
+    xlabel={$x$},ylabel={$y$},
+    samples=250,
+    grid=both,
+    minor tick num=1,
+    xtick={-1,0,1},
+    ytick={-4,-2,0,2,4}
+]
+\addplot[very thick,blue!70!black,domain=-1.55:1.55]
+{3*x^5 - 5*x^3};
+\addplot[only marks,mark=*,mark size=2.2pt,black]
+coordinates {(-1,2) (0,0) (1,-2)};
+\node[fill=white,draw=gray!30,rounded corners,font=\small] at (axis cs:-1.18,2.75) {$(-1,2)$};
+\node[fill=white,draw=gray!30,rounded corners,font=\small] at (axis cs:0.36,0.7) {$(0,0)$};
+\node[fill=white,draw=gray!30,rounded corners,font=\small] at (axis cs:1.15,-2.75) {$(1,-2)$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure: Graph of $f(x)=3x^5-5x^3$.
+\end{center}
+
+\section{Higher Derivative Test}
+
+\begin{theorembox}[Higher Derivative Test]
+Suppose that $f$ is sufficiently differentiable near $x_0$ and
+\[
+    f'(x_0)=f''(x_0)=\cdots=f^{(k-1)}(x_0)=0,
+\]
+but
+\[
+    f^{(k)}(x_0)\neq 0,
+\]
+where $k\geq 2$.
+
+Then:
+\begin{enumerate}[label=(\alph*)]
+    \item If $k$ is even and $f^{(k)}(x_0)>0$, then $f$ has a relative minimum at $x_0$.
+    \item If $k$ is even and $f^{(k)}(x_0)<0$, then $f$ has a relative maximum at $x_0$.
+    \item If $k$ is odd, then $f$ has neither a relative maximum nor a relative minimum at $x_0$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{remarkbox}[Connection with Familiar Graphs]
+For $f(x)=x^4$, the first nonzero derivative at $0$ is the fourth derivative, and it is positive. So $x=0$ gives a relative minimum.
+
+For $f(x)=-x^4$, the first nonzero derivative at $0$ is the fourth derivative, and it is negative. So $x=0$ gives a relative maximum.
+
+For $f(x)=x^3$, the first nonzero derivative at $0$ is the third derivative. Since $3$ is odd, there is neither a relative maximum nor a relative minimum at $0$.
+\end{remarkbox}
+
+\section{General Guidelines for Sketching the Graph of a Function}
+
+\begin{keybox}[Curve Sketching Checklist]
+To sketch the graph of a function, collect the following information step by step.
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Domain:} Find all values of $x$ for which the function is defined.
+    \item \textbf{Intercepts:} Find the $x$-intercepts and $y$-intercept, if they exist.
+    \item \textbf{Symmetry Test:} Check whether the function is even, odd, or neither.
+    \item \textbf{Asymptotes:} Find vertical, horizontal, or oblique asymptotes, if any.
+    \item \textbf{Intervals of Increase and Decrease:} Use the sign of $f'(x)$.
+    \item \textbf{Local Maximum and Minimum:} Use the first derivative test or the second derivative test.
+    \item \textbf{Concavity and Points of Inflection:} Use the sign of $f''(x)$.
+    \item \textbf{Sketch the Curve:} Combine all information and draw the graph carefully.
+\end{enumerate}
+\end{keybox}
+
+\begin{theorembox}[Symmetry Tests]
+Let $f$ be a function.
+\begin{enumerate}[label=(\alph*)]
+    \item If $f(-x)=f(x)$, then $f$ is an even function. Its graph is symmetric about the $y$-axis.
+    \item If $f(-x)=-f(x)$, then $f$ is an odd function. Its graph is symmetric about the origin.
+\end{enumerate}
+\end{theorembox}
+
+\begin{theorembox}[Concavity and Inflection]
+Let $f$ be twice differentiable on an interval $I$.
+\begin{enumerate}[label=(\alph*)]
+    \item If $f''(x)>0$ on $I$, then the graph of $f$ is concave upward on $I$.
+    \item If $f''(x)<0$ on $I$, then the graph of $f$ is concave downward on $I$.
+    \item A point where the concavity changes is called a point of inflection.
+\end{enumerate}
+\end{theorembox}
+
+\section{Summary}
+
+\begin{keybox}[Key Takeaways]
+\begin{enumerate}[label=\arabic*.]
+    \item A relative maximum occurs when the function changes from increasing to decreasing.
+    \item A relative minimum occurs when the function changes from decreasing to increasing.
+    \item The first derivative test checks the sign change of $f'(x)$.
+    \item The second derivative test checks the value of $f''(x)$ at a stationary point.
+    \item If $f''(x_0)=0$, then the second derivative test is inconclusive.
+    \item Curve sketching requires domain, intercepts, symmetry, asymptotes, increasing/decreasing intervals, extrema, concavity, and inflection points.
+\end{enumerate}
+\end{keybox}
+
+\section{Practice Problems}
+
+\begin{examplebox}[Try Yourself]
+\begin{enumerate}[label=\arabic*.]
+    \item Find the relative maximum and relative minimum of $f(x)=x^3-3x^2+2$ using the first derivative test.
+    \item Find the relative extrema of $f(x)=x^4-4x^2$ using the second derivative test.
+    \item Determine whether $x=0$ gives a relative maximum, relative minimum, or neither for $f(x)=x^5$.
+    \item Sketch the graph of $f(x)=x^3-3x$ by finding its critical points and intervals of increase and decrease.
+    \item Use the curve sketching checklist to sketch $f(x)=\dfrac{x}{x^2+1}$.
+\end{enumerate}
+\end{examplebox}
+
+\section{Practice Problems}
+
+\begin{center}
+\end{center}
+\begin{enumerate}
+\item Find the relative extrema (maxima/ minima) using both the first and second derivative tests.
+
+\begin{center}
+\begin{tabular}{ll}
+$(i)\; f(x)=2x^3-9x^2+12x$ & $(ii)\; f(x)=\dfrac{x}{2}-\sin x,\quad 0<x<2\pi.$
+\end{tabular}
+\end{center}
+
+\item Use the given derivative to find all critical numbers of $f$ and determine whether a relative maximum, relative minimum, or neither occurs there.
+
+\begin{center}
+\begin{tabular}{ll}
+$(i)\; f'(x)=x^3(x^2-5)$ & $(ii)\; f'(x)=\dfrac{x^2-1}{x^2+1}.$
+\end{tabular}
+\end{center}
+\end{enumerate}
+
+\end{document}

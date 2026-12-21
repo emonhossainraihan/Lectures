@@ -1,0 +1,825 @@
+% MAT110: Calculus and Analytical Geometry
+% Lecture 16: Polar Coordinates and Coordinate Transformations
+% Faithfully transcribed from MAT_110_L-16.pdf.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,top=19mm,bottom=19mm,left=19mm,right=19mm]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning,decorations.pathreplacing}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{needspace}
+
+\definecolor{matblue}{HTML}{1557A0}
+\definecolor{paleblue}{HTML}{EDF5FF}
+\definecolor{matgreen}{HTML}{20814A}
+\definecolor{palegreen}{HTML}{EDF8F0}
+\definecolor{matgold}{HTML}{D89B18}
+\definecolor{ink}{HTML}{17304B}
+\definecolor{axisred}{HTML}{C62828}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=matblue,
+  urlcolor=matblue,
+  pdftitle={MAT110 Lecture 15: Polar Coordinates and Coordinate Transformations},
+  pdfauthor={Emon Hossain}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks
+\setlist[enumerate]{itemsep=3pt,topsep=4pt,leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{MAT110:Differential Calculus and Coordinate Geometry.}}
+\fancyhead[R]{\small\textbf{Lecture 15}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\small\textbf{MAT110: Differential Calculus and COordinate Geometry}}
+  \fancyhead[R]{\small\textbf{Lecture 15}}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\titleformat{\section}
+  {\large\bfseries\color{matblue}}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{ink}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+
+\newtcolorbox{definitionbox}[1]{
+  enhanced,
+  breakable,
+  colback=paleblue,
+  colframe=matblue,
+  colbacktitle=blue!16,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.8pt,
+  arc=2mm,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  before skip=7pt,after skip=7pt
+}
+
+\newtcolorbox{examplebox}[1]{
+  enhanced,
+  breakable,
+  colback=palegreen,
+  colframe=matgreen,
+  colbacktitle=green!17,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.8pt,
+  arc=2mm,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  before skip=7pt,after skip=7pt
+}
+
+\newcommand{\answer}{\par\smallskip\textbf{Answer.}\ }
+
+\begin{document}
+
+% --------------------------------------------------------------------------
+% Cover page
+% --------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{2.1cm}
+{\Large\bfseries BRAC UNIVERSITY\par}
+\vspace{0.45cm}
+{\large Department of Mathematics and Physical Sciences\par}
+\vspace{2.0cm}
+{\LARGE\bfseries\color{matblue}
+  MAT110: Differential Calculus and Coordinate Geometry\par}
+\vspace{0.7cm}
+{\huge\bfseries Lecture 15\par}
+\vspace{0.35cm}
+{\LARGE\bfseries Polar Coordinates and Coordinate Transformations\par}
+\vspace{1.5cm}
+\begin{tcolorbox}[
+  width=0.84\textwidth,
+  colback=paleblue,
+  colframe=matblue,
+  boxrule=0.8pt,
+  arc=2mm
+]
+\centering
+\large
+Polar coordinates; relation between polar and rectangular coordinates;
+translation and rotation of axes; and the effect of translation on a general
+equation of second degree.
+\end{tcolorbox}
+\vfill
+{\Large\bfseries Emon Hossain\par}
+\vspace{0.25cm}
+{\large Lecturer, MPS, BRAC University\par}
+\vspace{1.1cm}
+\end{titlepage}
+% Some automatically broken display/box pages use the empty page style.
+% From this point onward, keep the lecture header on those pages as well.
+\fancypagestyle{empty}{
+  \fancyhf{}
+  \fancyhead[L]{\small\textbf{MAT110: Differential Calculus and Coordinate Geometry}}
+  \fancyhead[R]{\small\textbf{Lecture 16}}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+\setcounter{page}{2}
+
+% --------------------------------------------------------------------------
+% Contents
+% --------------------------------------------------------------------------
+\thispagestyle{fancy}
+\tableofcontents
+\newpage
+
+% --------------------------------------------------------------------------
+\section{Polar Coordinates}
+
+\begin{definitionbox}{Polar Coordinates}
+In the polar coordinate system, a point is represented by an ordered pair
+$(r,\theta)$, where $r$ is the directed distance of the point from the
+\textbf{pole} and $\theta$ is the directed angle measured from the
+\textbf{initial line}.
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (4.3,2.9);
+  \draw[-{Stealth[length=3mm]},thick] (O)--(5.4,0)
+    node[below=3pt] {Initial line};
+  \draw[very thick,matblue,-{Stealth[length=2.5mm]}] (O)--(P)
+    node[midway,above left] {$r$};
+  \fill[matblue] (P) circle (2pt) node[above right] {$(r,\theta)$};
+  \fill (O) circle (1.7pt) node[below left] {Pole};
+  \draw[axisred,very thick,-{Stealth[length=2mm]}]
+    (1.15,0) arc[start angle=0,end angle=34,radius=1.15];
+  \node[axisred] at (1.42,0.43) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{Example 01}
+Represent the polar coordinate $(r,\theta)=\left(5,\dfrac{\pi}{4}\right)$
+and give coterminal representations of the same point.
+\end{examplebox}
+
+\answer
+The point lies five units from the pole on the ray $\theta=\pi/4$. Since
+adding or subtracting $2\pi$ does not change the terminal ray,
+\[
+\left(5,\frac{\pi}{4}\right)
+=\left(5,2\pi+\frac{\pi}{4}\right)
+=\left(5,\frac{9\pi}{4}\right)
+=\left(5,-\frac{7\pi}{4}\right).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (4,4);
+  \draw[-{Stealth[length=3mm]},thick] (O)--(5.7,0)
+    node[below] {Initial line};
+  \draw[very thick,matblue] (O)--(P);
+  \fill[matblue] (P) circle (2pt)
+    node[above right,align=left] {$\left(5,\frac{\pi}{4}\right)$\\[-1pt]
+      $=\left(5,\frac{9\pi}{4}\right)$\\[-1pt]
+      $=\left(5,-\frac{7\pi}{4}\right)$};
+  \draw[axisred,thick,-{Stealth[length=2mm]}]
+    (1.15,0) arc[start angle=0,end angle=45,radius=1.15];
+  \node[axisred] at (1.38,0.46) {$\frac{\pi}{4}$};
+  \node[matblue,above left] at ($(O)!0.58!(P)$) {$r=5$};
+  \fill (O) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+
+% --------------------------------------------------------------------------
+\section{Relation Between Polar and Rectangular Coordinates}
+
+\subsection{Polar to Rectangular Coordinates}
+
+\begin{definitionbox}{Conversion from $(r,\theta)$ to $(x,y)$}
+For a point $P$ with polar coordinates $(r,\theta)$ and rectangular
+coordinates $(x,y)$,
+\[
+\boxed{x=r\cos\theta},
+\qquad
+\boxed{y=r\sin\theta}.
+\]
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (4.4,3.0);
+  \coordinate (Q) at (4.4,0);
+  \draw[-{Stealth[length=3mm]}] (-0.7,0)--(5.5,0) node[right] {$x$};
+  \draw[-{Stealth[length=3mm]}] (0,-0.7)--(0,4.0) node[above] {$y$};
+  \draw[very thick,matblue] (O)--(P) node[midway,above left] {$r$};
+  \draw[very thick,matgreen] (Q)--(P) node[midway,right] {$y$};
+  \draw[very thick,matgreen] (O)--(Q) node[midway,below] {$x$};
+  \draw (4.08,0)--(4.08,0.32)--(4.4,0.32);
+  \draw[axisred,thick,-{Stealth[length=2mm]}]
+    (1.0,0) arc[start angle=0,end angle=34.3,radius=1.0];
+  \node[axisred] at (1.23,0.38) {$\theta$};
+  \fill[matblue] (P) circle (2pt)
+    node[above right,align=left] {$(r,\theta)$\\[-2pt]$(x,y)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Rectangular to Polar Coordinates}
+
+\begin{definitionbox}{Conversion from $(x,y)$ to $(r,\theta)$}
+The distance from the pole is
+\[
+\boxed{r=\sqrt{x^2+y^2}}.
+\]
+For the standard range $-\pi<\theta\leq\pi$, the angle is selected according
+to the quadrant of $(x,y)$.
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.83,>=Stealth]
+  \draw[-{Stealth[length=2.5mm]}] (-4.7,0)--(4.9,0) node[right] {$x$};
+  \draw[-{Stealth[length=2.5mm]}] (0,-3.7)--(0,3.9) node[above] {$y$};
+  \foreach \P/\lab in {(3.2,2.3)/{(x,y)},(-3.2,2.3)/{(x,y)},(-3.2,-2.3)/{(x,y)},(3.2,-2.3)/{(x,y)}}{
+    \draw[matblue,thick] (0,0)--\P;
+    \fill[matblue] \P circle (1.8pt) node[above right] {$\lab$};
+  }
+  \node[matgreen,align=center] at (2.99,0.7) {\\$\theta=\tan^{-1}(y/x)$};
+  \node[red,align=center] at (-3.3,.7) {\\$\theta=\pi-\tan^{-1}|y/x|$};
+  \node[blue,align=center] at (-3.3,-.4) {\\$\theta=-\pi+\tan^{-1}|y/x|$};
+  \node[black,align=center] at (3,-.4) {\\$\theta=-\tan^{-1}|y/x|$};
+  %--------------------------------------------------
+  \draw[matgreen,thick,-{Stealth[length=1.8mm]}]
+    (1.2,0) arc[start angle=0,end angle=45.7,radius=0.85];
+ % \node[matgreen] at (1.8,0.33) {$\theta$};
+ \draw[red,thick,-{Stealth[length=1.8mm]}]
+    (0.85,0) arc[start angle=0,end angle=140.7,radius=.85];
+  \node[axisred] at (-.3,1.1) {$\theta$};
+   \draw[blue,thick,-{Stealth[length=1.8mm]}]
+    (0.5,0) arc[start angle=0,end angle=-140.7,radius=.5];
+  \node[blue] at (-.3,-.8) {$\theta$};
+   \draw[black,thick,-{Stealth[length=1.8mm]}]
+    (0.99,0) arc[start angle=0,end angle=-70.7,radius=.5];
+% \node[black] at (1.3,-.5) {$\theta$};
+  
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{Example 02}
+Convert the point $(x,y)=(2\sqrt{3},-2)$ to polar coordinates $(r,\theta)$.
+\end{examplebox}
+
+\answer
+The point is in the fourth quadrant. Therefore,
+\begin{align*}
+r&=\sqrt{(2\sqrt{3})^2+(-2)^2}
+   =\sqrt{12+4}=4,\\
+\theta&=-\tan^{-1}\left|\frac{-2}{2\sqrt{3}}\right|
+       =-\tan^{-1}\left(\frac{1}{\sqrt{3}}\right)
+       =-\frac{\pi}{6}.
+\end{align*}
+Hence,
+\[
+\boxed{(r,\theta)=\left(4,-\frac{\pi}{6}\right)}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  \draw[-{Stealth[length=2.5mm]}] (-1.1,0)--(5.3,0) node[right] {$x$};
+  \draw[-{Stealth[length=2.5mm]}] (0,-3.1)--(0,2.1) node[above] {$y$};
+  \coordinate (P) at (4.33,-2.5);
+  \draw[very thick,matblue] (0,0)--(P) node[midway,below left] {$r=4$};
+  \draw[dashed] (P)--(4.33,0);
+  \fill[matblue] (P) circle (2pt) node[below right] {$(2\sqrt{3},-2)$};
+  \draw[axisred,thick,-{Stealth[length=1.8mm]}]
+    (1.0,0) arc[start angle=0,end angle=-30,radius=1.0];
+  \node[axisred] at (1.25,-0.31) {$-\pi/6$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{Example 03}
+Write $9x^2+8y^2=25$ in polar coordinates.
+\end{examplebox}
+
+\answer
+Using $x=r\cos\theta$ and $y=r\sin\theta$,
+\begin{align*}
+9x^2+8y^2&=25,\\
+9r^2\cos^2\theta+8r^2\sin^2\theta&=25,\\
+8r^2(\cos^2\theta+\sin^2\theta)+r^2\cos^2\theta&=25,\\
+8r^2+r^2\cos^2\theta&=25,\\
+r^2(8+\cos^2\theta)&=25.
+\end{align*}
+Thus,
+\[
+\boxed{r^2=\frac{25}{8+\cos^2\theta}}.
+\]
+
+% --------------------------------------------------------------------------
+\section{Transformation of Coordinates}
+
+\subsection{Translation Transformation}
+
+\begin{definitionbox}{Translation of Axes}
+Suppose the origin is translated from $O(0,0)$ to $O'(\alpha,\beta)$ while
+the new axes remain parallel to the old axes. If a point has coordinates
+$(x,y)$ in the old system and $(x',y')$ in the new system, then
+\[
+\boxed{x=\alpha+x'},
+\qquad
+\boxed{y=\beta+y'}.
+\]
+Equivalently, $x'=x-\alpha$ and $y'=y-\beta$.
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.94,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (Op) at (2.35,1.55);
+  \coordinate (P) at (6.15,4.25);
+  \coordinate (X) at (6.15,0);
+  \coordinate (Y) at (0,4.25);
+  \coordinate (Xp) at (6.15,1.55);
+  \coordinate (Yp) at (2.35,4.25);
+
+  % Old and translated coordinate axes.  The two pairs are exactly parallel.
+  \draw[-{Stealth[length=2.7mm]},thick] (-0.8,0)--(7.05,0)
+    node[right] {$x$};
+  \draw[-{Stealth[length=2.7mm]},thick] (0,-0.65)--(0,5.15)
+    node[above] {$y$};
+  \draw[-{Stealth[length=2.7mm]},matblue,very thick]
+    ($(Op)+(-0.95,0)$)--($(Op)+(4.75,0)$) node[right] {$x'$};
+  \draw[-{Stealth[length=2.7mm]},matblue,very thick]
+    ($(Op)+(0,-0.95)$)--($(Op)+(0,3.55)$) node[above] {$y'$};
+
+  % Rectangular projections in the old and new frames.
+  \draw[densely dashed,gray!80] (P)--(X);
+  \draw[densely dashed,gray!80] (P)--(Y);
+  \draw[densely dashed,matblue!70] (P)--(Xp);
+  \draw[densely dashed,matblue!70] (P)--(Yp);
+
+  % New-coordinate vector decomposition O'P=x'e_{x'}+y'e_{y'}.
+  \draw[matgreen,very thick,-{Stealth[length=2.2mm]}] (Op)--(Xp);
+  \draw[matgreen,very thick,-{Stealth[length=2.2mm]}] (Xp)--(P);
+
+  \fill (O) circle (1.8pt) node[below left] {$O(0,0)$};
+  \fill[matblue] (Op) circle (2.1pt)
+    node[above left=2pt] {$O'(\alpha,\beta)$};
+  \fill[red] (P) circle (2.3pt)
+    node[above right,align=left] {$P:(x,y)$\\[-1pt]$P:(x',y')$};
+
+  % Directed distances that define the translation.
+  \draw[<->,thin] (0,-0.43)--node[fill=white,inner sep=1pt] {$\alpha$}
+    (2.35,-0.43);
+  \draw[<->,thin] (2.4,0)--node[fill=white,inner sep=1pt] {$\beta$}
+    (2.4,1.55);
+  \draw[<->,matgreen,thin] (2.35,1.52)--
+    node[fill=white,inner sep=1pt,text=matgreen] {$x'$} (6.15,1.52);
+    \draw[<->,red,thin] (0,0)--
+    node[fill=white,inner sep=1pt,text=red] {$x$} (6.15,0);
+  \draw[<->,matgreen,thin] (6.58,1.55)--
+    node[fill=white,inner sep=1pt,text=matgreen] {$y'$} (6.58,4.25);
+     \draw[<->,red,thin] (6.15,0)--
+    node[fill=white,inner sep=1pt,text=red] {$y$} (6.15,4.25);
+
+   \node[black,align=center] at (10.99,2.5) {\\$x=\alpha+x'$};
+    \node[black,align=center] at (10.99,2.) {\\$y=\beta+y'$};
+  \draw (5.91,0)--(5.91,0.24)--(6.15,0.24);
+  \draw[matblue] (5.91,1.55)--(5.91,1.79)--(6.15,1.79);
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{Example 04}
+Transform
+\[
+(x-2)^2+(y-3)^2=5^2
+\]
+to a new frame of reference whose origin is at $(2,3)$ and whose new axes are
+parallel to the old axes.
+\end{examplebox}
+
+\answer
+Here $\alpha=2$ and $\beta=3$, so
+\[
+x=2+x',\qquad y=3+y'.
+\]
+Substituting into the given equation,
+\begin{align*}
+(2+x'-2)^2+(3+y'-3)^2&=5^2,\\
+x'^2+y'^2&=5^2.
+\end{align*}
+Therefore, in the new frame of reference,
+\[
+\boxed{x'^2+y'^2=25}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.64,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (2,3);
+  \coordinate (R) at (6.096,5.868);
+
+  \draw[-{Stealth[length=2.7mm]},thick] (-4.2,0)--(8.4,0)
+    node[right] {$x$};
+  \draw[-{Stealth[length=2.7mm]},thick] (0,-3.2)--(0,9.1)
+    node[above] {$y$};
+  \draw[-{Stealth[length=2.7mm]},matblue,very thick]
+    (-3.7,3)--(8.55,3) node[right] {$x'$};
+  \draw[-{Stealth[length=2.7mm]},matblue,very thick]
+    (2,-2.9)--(2,9.15) node[above] {$y'$};
+
+  \draw[very thick,matgreen] (C) circle (5);
+  \draw[axisred,very thick,-{Stealth[length=2.2mm]}] (C)--(R)
+    node[midway,above left] {$5$};
+  \fill[axisred] (R) circle (2.2pt);
+
+  \draw[densely dashed,gray!80] (C)--(2,0);
+  \draw[densely dashed,gray!80] (C)--(0,3);
+  \draw[<->,thin] (0,0)--node[fill=white,inner sep=1pt] {$2$}
+    (2,0);
+  \draw[<->,thin] (2,0)--node[fill=white,inner sep=1pt] {$3$}
+    (2,3);
+
+  \fill (O) circle (1.8pt) node[below left] {$O$};
+  \fill[axisred] (C) circle (2.4pt)
+    node[below right] {$O'(2,3)$};
+  \node[blue,fill=white,inner sep=2pt] at (7.3,7.15)
+    {$x'^2+y'^2=25$};
+     \node[black,fill=white,inner sep=2pt] at (9.3,-.9)
+    {$(x-2)^2+(y-3^2=25$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Rotational Transformation}
+
+\begin{definitionbox}{Rotation of Axes}
+Suppose the $x'$-axis is obtained by rotating the positive $x$-axis through
+an angle $\theta$ while the origin remains fixed. Then
+\[
+\boxed{x=x'\cos\theta-y'\sin\theta},
+\qquad
+\boxed{y=x'\sin\theta+y'\cos\theta}.
+\]
+In matrix form,
+\[
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{pmatrix}
+\begin{pmatrix}x'\\y'\end{pmatrix}.
+\]
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,>=Stealth]
+  \coordinate (O) at (0,0);
+  % The construction uses theta=30 degrees, x'=4.2 and y'=1.6.
+  \coordinate (A) at (3.637,2.100);
+  \coordinate (B) at (-0.800,1.386);
+  \coordinate (P) at (2.837,3.486);
+  \coordinate (X) at (2.837,0);
+  \coordinate (Y) at (0,3.486);
+
+  \draw[-{Stealth[length=2.7mm]},thick] (-1.55,0)--(5.75,0)
+    node[right] {$x$};
+  \draw[-{Stealth[length=2.7mm]},thick] (0,-1.05)--(0,4.85)
+    node[above] {$y$};
+  \draw[-{Stealth[length=2.7mm]},matblue,very thick]
+    (-1.05,-0.606)--(5.30,3.060) node[above right] {$x'$};
+  \draw[-{Stealth[length=2.7mm]},matblue,very thick]
+    (0.60,-1.039)--(-2.55,4.417) node[above] {$y'$};
+
+  % Old-coordinate rectangle: OP=xe_x+ye_y.
+  \draw[densely dashed,gray!80] (X)--(P)--cycle;
+  \node[below] at ($(O)!0.5!(X)$) {$x$};
+  \node[right] at ($(X)!0.5!(P)$) {$y$};
+
+  % New-coordinate parallelogram: OP=x'e_{x'}+y'e_{y'}.
+  \draw[matgreen,very thick,-{Stealth[length=2.mm]}] (O)--(A)
+    node[midway,below right] {$x'$};
+  \draw[matgreen,very thick,-{Stealth[length=2.2mm]}] (A)--(P)
+    node[midway,right] {$y'$};
+ % \draw[densely dashed,matgreen!85] (O)--(B)--(P);
+
+ % \draw[axisred,very thick,-{Stealth[length=2.2mm]}] (O)--(P);
+  \fill[axisred] (P) circle (2.3pt)
+    node[above right,align=left] {$P:(x,y)$\\[-1pt]$P:(x',y')$};
+
+ \draw[axisred,thick,-{Stealth[length=1.8mm]}]
+    (1.05,0) arc[start angle=0,end angle=30,radius=1.05];
+  \node[axisred] at (1.30,0.30) {$\theta$};
+
+  % Right-angle marker: the rotated axes remain perpendicular.
+  \draw[matblue,thin]
+    (0.433,0.250)--(0.183,0.683)--(-0.250,0.433);
+  \node[matblue] at (-0.18,0.77) {$90^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{Example 05}
+Transform the equation
+\[
+x^2-y^2=a^2
+\]
+to axes inclined at $\pi/4$ to the original axes.
+\end{examplebox}
+
+\answer
+For $\theta=\pi/4$,
+\begin{align*}
+x&=x'\cos\frac{\pi}{4}-y'\sin\frac{\pi}{4}
+  =\frac{x'}{\sqrt{2}}-\frac{y'}{\sqrt{2}},\\
+y&=x'\sin\frac{\pi}{4}+y'\cos\frac{\pi}{4}
+  =\frac{x'}{\sqrt{2}}+\frac{y'}{\sqrt{2}}.
+\end{align*}
+Therefore,
+\begin{align*}
+x^2-y^2&=a^2,\\
+\left(\frac{x'}{\sqrt{2}}-\frac{y'}{\sqrt{2}}\right)^2
+-\left(\frac{x'}{\sqrt{2}}+\frac{y'}{\sqrt{2}}\right)^2&=a^2,\\
+2x'y'&=a^2.
+\end{align*}
+Hence the transformed equation is
+\[
+\boxed{y'=\frac{a^2}{2x'}}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.91,>=Stealth]
+  \draw[-{Stealth[length=2.7mm]},thick] (-4.6,0)--(4.75,0)
+    node[right] {$x$};
+  \draw[-{Stealth[length=2.7mm]},thick] (0,-4.05)--(0,4.25)
+    node[above] {$y$};
+
+  % For theta=pi/4, the new axes coincide with the two asymptotes.
+  \draw[-{Stealth[length=2.7mm]},axisred,very thick]
+    (-3.65,-3.65)--(3.75,3.75) node[above right] {$x'$};
+  \draw[-{Stealth[length=2.7mm]},axisred,very thick]
+    (3.65,-3.65)--(-3.75,3.75) node[above left] {$y'$};
+
+  % Exact graph of x^2-y^2=a^2, drawn here with a=1.2.
+  \draw[matblue,very thick,domain=-3.2:3.2,samples=160,smooth,variable=\t]
+    plot ({sqrt(1.44+\t*\t)},{\t});
+  \draw[matblue,very thick,domain=-3.2:3.2,samples=160,smooth,variable=\t]
+    plot ({-sqrt(1.44+\t*\t)},{\t});
+
+  \draw[axisred,thick,-{Stealth[length=1.8mm]}]
+    (0.95,0) arc[start angle=0,end angle=45,radius=0.95];
+  \node[axisred] at (1.18,0.45) {$\pi/4$};
+  \draw[axisred,thin]
+    (0.354,0.354)--(0,0.707)--(-0.354,0.354);
+
+  \node[matblue,fill=white,inner sep=2pt] at (3.15,2.05)
+    {$x^2-y^2=a^2$};
+\end{tikzpicture}
+\end{center}
+
+% --------------------------------------------------------------------------
+\section{Effect of Translation on the General Equation of Second Degree}
+
+Consider the general equation of second degree
+\begin{equation*}
+ax^2+2hxy+by^2+2gx+2fy+c=0.
+\tag{1}
+\end{equation*}
+Let $(\alpha,\beta)$ be the new origin and let the new $x'$- and $y'$-axes be
+parallel to the old $x$- and $y$-axes. Then
+\[
+x=\alpha+x',\qquad y=\beta+y'.
+\]
+Substituting these expressions into (1),
+\begin{align*}
+&a(\alpha+x')^2+2h(\alpha+x')(\beta+y')+b(\beta+y')^2 \notag\\
+&\hspace{2.0cm}+2g(\alpha+x')+2f(\beta+y')+c=0.
+\tag{2}
+\end{align*}
+After expansion and collection of like terms,
+\begin{align*}
+ax'^2+2hx'y'+by'^2
+&+2(a\alpha+h\beta+g)x'
++2(h\alpha+b\beta+f)y'\\
+&+a\alpha^2+2h\alpha\beta+b\beta^2
++2g\alpha+2f\beta+c=0.
+\end{align*}
+
+Write the transformed equation as
+\begin{equation*}
+a'x'^2+2h'x'y'+b'y'^2+2g'x'+2f'y'+c'=0.
+\tag{3}
+\end{equation*}
+Comparing coefficients gives
+\begin{align*}
+a'&=a,& h'&=h,& b'&=b,\\
+g'&=a\alpha+h\beta+g,
+&f'&=h\alpha+b\beta+f,\\
+c'&=a\alpha^2+2h\alpha\beta+b\beta^2
+     +2g\alpha+2f\beta+c.
+\end{align*}
+
+Let
+\[
+F(x,y)=ax^2+2hxy+by^2+2gx+2fy+c.
+\]
+Then
+\begin{align*}
+F(\alpha,\beta)
+&=a\alpha^2+2h\alpha\beta+b\beta^2
+  +2g\alpha+2f\beta+c=c',\\
+\frac{\partial F}{\partial\alpha}
+&=2a\alpha+2h\beta+2g
+ =2(a\alpha+h\beta+g)=2g',\\
+\frac{\partial F}{\partial\beta}
+&=2h\alpha+2b\beta+2f
+ =2(h\alpha+b\beta+f)=2f'.
+\end{align*}
+Thus,
+\[
+g'=\frac12\frac{\partial F}{\partial\alpha},
+\qquad
+f'=\frac12\frac{\partial F}{\partial\beta}.
+\]
+
+\begin{definitionbox}{Transformed Equation under Translation}
+After translating the origin to $(\alpha,\beta)$, the transformed equation is
+\[
+\boxed{
+ax'^2+2hx'y'+by'^2
++\frac{\partial F}{\partial\alpha}x'
++\frac{\partial F}{\partial\beta}y'
++F(\alpha,\beta)=0.}
+\]
+\end{definitionbox}
+
+\Needspace{11\baselineskip}
+The following quantities are invariant under translation:
+\begin{enumerate}[label=(\roman*)]
+\item $a'+b'=a+b$,
+\item $a'b'-h'^2=ab-h^2$,
+\item $\Delta'=\Delta$, where
+\[
+\Delta=
+\begin{vmatrix}
+a&h&g\\
+h&b&f\\
+g&f&c
+\end{vmatrix}.
+\]
+\end{enumerate}
+
+From the transformed equation, the $x'$- and $y'$-terms will be absent if
+\[
+\boxed{\frac{\partial F}{\partial\alpha}=0,
+\qquad
+\frac{\partial F}{\partial\beta}=0.}
+\]
+
+\begin{examplebox}{Example 06}
+Transform the equation
+\[
+9x^2+15xy+y^2+12x-11y-5=0
+\]
+so as to remove the $x$- and $y$-terms.
+\end{examplebox}
+
+\answer
+Let
+\[
+F(x,y)=9x^2+15xy+y^2+12x-11y-5.
+\]
+Let $(\alpha,\beta)$ be the new origin. To remove the linear terms, require
+\begin{align*}
+\frac{\partial F}{\partial\alpha}
+  &=18\alpha+15\beta+12=0,\\
+\frac{\partial F}{\partial\beta}
+  &=15\alpha+2\beta-11=0.
+\end{align*}
+Solving these simultaneous equations gives
+\[
+\alpha=1,\qquad \beta=-2.
+\]
+Also,
+\begin{align*}
+c'=F(1,-2)
+ &=9(1)^2+15(1)(-2)+(-2)^2+12(1)-11(-2)-5\\
+ &=9-30+4+12+22-5=12.
+\end{align*}
+After translating the origin to $(1,-2)$, the transformed equation is
+\[
+\boxed{9x'^2+15x'y'+y'^2+12=0}.
+\]
+
+\clearpage
+\section{Problem Set}
+
+\begin{enumerate}[
+  label=\textbf{\arabic*.},
+  leftmargin=2.4em,
+  itemsep=0.8em,
+  topsep=0.6em
+]
+  \item Find the polar co-ordinates of the points
+  $(2\sqrt{3},-2),\qquad (0,-2),\qquad (1,1).$
+
+  \item Find the rectangular co-ordinates of the points
+  $
+    \left(7,\frac{2\pi}{3}\right),\qquad
+    \left(8,\frac{9\pi}{4}\right),\qquad
+    (0,\pi).
+  $
+
+  \item Change to Cartesian coordinates the equations
+  $
+    \text{(i) } r=a\sin\theta,
+    \qquad
+    \text{(ii) } \sqrt{r}=\sqrt{a}\cos\left(\frac{\theta}{2}\right).
+  $
+
+  \item Transform to polar coordinates the equations
+  $
+    \text{(i) } 9x^2+4y^2=36,
+    \qquad
+    \text{(ii) } x^3=y^2(2a-x).
+  $
+
+  \item Transform to parallel axes through the new origin $(1,-2)$ the equation
+  $
+    2x^2+y^2-4x+4y=0.
+  $
+
+  \item Transform the equation
+  $
+    x^2+y^2-8x+14y+5=0
+  $
+  to parallel axes through $(4,-7)$.
+
+  \item Transform the equation
+  $
+    7x^2-2xy+y^2+1=0
+  $
+  to axes turned through the angle $\tan^{-1}\!\left(\dfrac12\right)$.
+
+  \item Transform the equation
+  $
+    11x^2+24xy+4y^2-20x-40y-5=0
+  $
+  to rectangular axes through the point $(2,-1)$ and inclined at an angle
+  $\tan^{-1}\!\left(\dfrac43\right)$.
+
+    \item Transform the equation
+  $
+    9x^2+15xy+y^2+12x-11y-5=0
+  $
+  so as to remove the terms in $x$ and $y$.
+
+  \item Transform the equation
+  $
+    11x^2+3xy+7y^2+19=0
+  $
+  so as to remove the term $xy$.
+
+  \item Determine the equation of the curve
+  $
+    2x^2+4xy+5y^2-4x-22y+7=0
+  $
+  when the origin is transferred to the point $(-2,3)$.
+
+  \item Remove the $xy$-term from the equation
+  $
+    9x^2+24xy+2y^2+54=0.
+  $
+
+  \item Determine the equation
+  $
+    x^2+2\sqrt{3}\,xy-y^2=2a^2
+  $
+  after rotating the axes through $30^\circ$.
+
+  \item Transform the equation
+  $
+    9x^2+24xy+2y^2-6x+20y+41=0
+  $
+  so as to remove the terms in $x$ and $y$.
+\end{enumerate}
+
+\end{document}

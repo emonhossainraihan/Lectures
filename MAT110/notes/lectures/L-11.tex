@@ -1,0 +1,416 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=0.65in,bottom=0.75in,left=0.7in,right=0.7in]{geometry}
+\usepackage{mathptmx,amsmath,amssymb,amsfonts,mathtools}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{fancyhdr,lastpage}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue}
+
+\definecolor{matblue}{RGB}{0,85,150}
+\definecolor{matgreen}{RGB}{28,120,75}
+\definecolor{softblue}{RGB}{239,247,255}
+\definecolor{softgreen}{RGB}{240,250,244}
+
+\newtcolorbox{definitionbox}[1][]{enhanced,breakable,colback=softblue,
+  colframe=matblue,boxrule=0.9pt,arc=2pt,fonttitle=\bfseries,
+  title={#1},before skip=8pt,after skip=8pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=softgreen,
+  colframe=matgreen,boxrule=0.9pt,arc=2pt,fonttitle=\bfseries,
+  title={#1},before skip=8pt,after skip=8pt}
+\newtcolorbox{solutionbox}[1][Solution]{enhanced,breakable,colback=white,
+  colframe=black!55,boxrule=0.7pt,arc=2pt,fonttitle=\bfseries,
+  title={#1},before skip=7pt,after skip=7pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{MAT110: Differential Calculus and Coordinate Geometry}
+\rhead{Lecture 11}
+\rfoot{Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\tikzset{
+ dep/.style={circle,draw=matblue,fill=softblue,minimum size=8mm,inner sep=1pt},
+ link/.style={-{Stealth[length=2.5mm]},thick,matblue}
+}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.1in}
+{\Huge\bfseries MAT110\par}
+\vspace{0.25in}
+{\LARGE Differential Calculus and Coordinate Geometry\par}
+\vspace{0.65in}
+{\color{matblue}\rule{0.82\textwidth}{1.3pt}\par}
+\vspace{0.35in}
+{\Huge\bfseries Lecture 11\par}
+\vspace{0.2in}
+{\LARGE Chain Rule for Partial Derivatives and Extrema\par}
+\vspace{0.35in}
+{\color{matblue}\rule{0.82\textwidth}{1.3pt}\par}
+\vfill
+{\Large\bfseries Emon Hossain\par}
+\vspace{0.1in}
+{\large Lecturer, MPS, BRAC University\par}
+\vspace{0.55in}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\newpage
+
+\section{Chain Rule for Partial Derivatives}
+\textit{Reference: H. Anton, Calculus, Section 13.5.}
+
+\begin{definitionbox}[Chain Rule: Two Dependent Variables]
+If $x=x(t)$ and $y=y(t)$ are differentiable at $t$, and if $z=f(x,y)$ is
+differentiable at the point $(x,y)=(x(t),y(t))$, then
+$z=f(x(t),y(t))$ is differentiable at $t$ and
+\begin{equation*}
+\frac{dz}{dt}
+=\frac{\partial z}{\partial x}\frac{dx}{dt}
+ +\frac{\partial z}{\partial y}\frac{dy}{dt}.
+\end{equation*}
+The ordinary derivatives are evaluated at $t$, and the partial derivatives are
+evaluated at $(x,y)$.
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[node distance=12mm and 24mm]
+  \node[dep] (z) {$z$};
+  \node[dep,below left=of z] (x) {$x$};
+  \node[dep,below right=of z] (y) {$y$};
+  \node[dep,below=of x] (tx) {$t$};
+  \node[dep,below=of y] (ty) {$t$};
+  \draw[link] (z)--node[left]{$\partial z/\partial x$}(x);
+  \draw[link] (z)--node[right]{$\partial z/\partial y$}(y);
+  \draw[link] (x)--node[left]{$dx/dt$}(tx);
+  \draw[link] (y)--node[right]{$dy/dt$}(ty);
+\end{tikzpicture}
+\end{center}
+
+\begin{definitionbox}[Chain Rule: Three Dependent Variables]
+Let $w=f(x,y,z)$, where $x=x(t)$, $y=y(t)$, and $z=z(t)$ are differentiable at
+$t$. Then
+\begin{equation*}
+\frac{dw}{dt}
+=\frac{\partial w}{\partial x}\frac{dx}{dt}
+ +\frac{\partial w}{\partial y}\frac{dy}{dt}
+ +\frac{\partial w}{\partial z}\frac{dz}{dt}.
+\end{equation*}
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[node distance=11mm and 18mm]
+  \node[dep] (w) {$w$};
+  \node[dep,below left=of w,xshift=-12mm] (x) {$x$};
+  \node[dep,below=of w] (y) {$y$};
+  \node[dep,below right=of w,xshift=12mm] (z) {$z$};
+  \node[dep,below=of x] (tx) {$t$};
+  \node[dep,below=of y] (ty) {$t$};
+  \node[dep,below=of z] (tz) {$t$};
+  \draw[link] (w)--node[left]{$w_x$}(x);
+  \draw[link] (w)--node[right]{$w_y$}(y);
+  \draw[link] (w)--node[right]{$w_z$}(z);
+  \draw[link] (x)--node[left]{$x'$}(tx);
+  \draw[link] (y)--node[right]{$y'$}(ty);
+  \draw[link] (z)--node[right]{$z'$}(tz);
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[Example 01]
+If
+\begin{equation*}
+z=3x^2y^3,\qquad x=t^4,\qquad y=t^2,
+\end{equation*}
+evaluate $dz/dt$ using chain rule.
+\end{examplebox}
+
+\begin{solutionbox}
+By the chain rule,
+\begin{align*}
+\frac{dz}{dt}
+ &=\frac{\partial z}{\partial x}\frac{dx}{dt}
+  +\frac{\partial z}{\partial y}\frac{dy}{dt}\\
+ &=(6xy^3)(4t^3)+(9x^2y^2)(2t)\\
+ &=6(t^4)(t^2)^3(4t^3)+9(t^4)^2(t^2)^2(2t)\\
+ &=24t^{13}+18t^{13}=42t^{13}.
+\end{align*}
+Thus,
+\begin{equation*}
+\boxed{\dfrac{dz}{dt}=42t^{13}}.
+\end{equation*}
+\end{solutionbox}
+
+\begin{examplebox}[Example 02]
+If
+\begin{equation*}
+z=3\cos x-\sin(xy),\qquad x=\frac1t,\qquad y=3t,
+\end{equation*}
+evaluate $dz/dt$ using chain rule.
+\end{examplebox}
+
+\begin{solutionbox}
+Here $z$ is a function of the two independent variables $x$ and $y$, while
+$x$ and $y$ are functions of the one independent variable $t$. Hence,
+\begin{align*}
+\frac{dz}{dt}
+ &=\frac{\partial z}{\partial x}\frac{dx}{dt}
+  +\frac{\partial z}{\partial y}\frac{dy}{dt}\\
+ &=(-3\sin x-y\cos xy)\left(-\frac1{t^2}\right)
+  +(-x\cos xy)(3)\\
+ &=\frac{3\sin(1/t)-3t\cos(3)+3t\cos(3)}{t^2}.
+\end{align*}
+Therefore,
+\begin{equation*}
+\boxed{\dfrac{dz}{dt}=\dfrac{3\sin(1/t)}{t^2}}.
+\end{equation*}
+\end{solutionbox}
+
+\begin{examplebox}[Problem 03]
+\begin{enumerate}[label=(\roman*)]
+\item If $z=xye^y$, $x=e^{t^2}$, and $y=5t$, evaluate $dz/dt$.
+\item If $z=x^2y+xy^2$, $x=3t$, and $y=t^2$, evaluate $dz/dt$.
+\end{enumerate}
+\end{examplebox}
+
+\begin{examplebox}[Practice]
+H. Anton, Section 13.5: Problem 8 (1--10).
+\end{examplebox}
+
+\subsection{Chain Rule with Two Independent Variables}
+Suppose that $z=f(x,y)$ is differentiable, where $x=x(s,t)$ and $y=y(s,t)$ are
+differentiable functions of $s$ and $t$. Then
+\begin{align*}
+\frac{\partial z}{\partial t}
+ &=\frac{\partial z}{\partial x}\frac{\partial x}{\partial t}
+  +\frac{\partial z}{\partial y}\frac{\partial y}{\partial t},\\
+\frac{\partial z}{\partial s}
+ &=\frac{\partial z}{\partial x}\frac{\partial x}{\partial s}
+  +\frac{\partial z}{\partial y}\frac{\partial y}{\partial s}.
+\end{align*}
+
+\begin{center}
+\begin{tikzpicture}[node distance=11mm and 21mm]
+  \node[dep] (z) {$z$};
+  \node[dep,below left=of z] (x) {$x$};
+  \node[dep,below right=of z] (y) {$y$};
+  \node[dep,below left=of x] (sx) {$s$};
+  \node[dep,below right=of x] (tx) {$t$};
+  \node[dep,below left=of y] (sy) {$s$};
+  \node[dep,below right=of y] (ty) {$t$};
+  \draw[link] (z)--(x); \draw[link] (z)--(y);
+  \draw[link] (x)--(sx); \draw[link] (x)--(tx);
+  \draw[link] (y)--(sy); \draw[link] (y)--(ty);
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[Example 03]
+If
+\begin{equation*}
+z=e^x\sin y,\qquad x=st^2,\qquad y=s^2t,
+\end{equation*}
+find $\partial z/\partial s$ and $\partial z/\partial t$ using chain rule.
+\end{examplebox}
+
+\begin{solutionbox}
+Using the dependency paths from $z$ to $s$,
+\begin{align*}
+\frac{\partial z}{\partial s}
+ &=\frac{\partial z}{\partial x}\frac{\partial x}{\partial s}
+  +\frac{\partial z}{\partial y}\frac{\partial y}{\partial s}\\
+ &=e^x\sin y\cdot t^2+e^x\cos y\cdot 2st\\
+ &=t^2e^{st^2}\sin(s^2t)+2st\,e^{st^2}\cos(s^2t).
+\end{align*}
+Similarly,
+\begin{align*}
+\frac{\partial z}{\partial t}
+ &=\frac{\partial z}{\partial x}\frac{\partial x}{\partial t}
+  +\frac{\partial z}{\partial y}\frac{\partial y}{\partial t}\\
+ &=e^x\sin y\cdot 2st+e^x\cos y\cdot s^2\\
+ &=2st\,e^{st^2}\sin(s^2t)+s^2e^{st^2}\cos(s^2t).
+\end{align*}
+[N.B. To find $\partial z/\partial s$ or $\partial z/\partial t$, form the product
+of the partial derivatives along each path from $z$ to the required variable,
+and then add those products.]
+\end{solutionbox}
+
+
+
+\newpage
+\section{Maxima and Minima of Functions of Two Variables}
+\textit{Reference: H. Anton, Calculus, Section 13.8.}
+
+\begin{definitionbox}[Relative and Absolute Maximum (Definition 13.8.1)]
+A function $f$ of two variables is said to have a \emph{relative maximum} at
+$(x_0,y_0)$ if there is a disk centered at $(x_0,y_0)$ such that
+\begin{equation*}
+f(x_0,y_0)\geq f(x,y)
+\end{equation*}
+for all points $(x,y)$ that lie inside the disk.
+
+The function $f$ is said to have an \emph{absolute maximum} at $(x_0,y_0)$ if
+\begin{equation*}
+f(x_0,y_0)\geq f(x,y)
+\end{equation*}
+for all points $(x,y)$ in the domain of $f$.
+\end{definitionbox}
+
+\begin{definitionbox}[Relative and Absolute Minimum (Definition 13.8.2)]
+A function $f$ of two variables is said to have a \emph{relative minimum} at
+$(x_0,y_0)$ if there is a disk $D$ centered at $(x_0,y_0)$ such that
+\begin{equation*}
+f(x_0,y_0)\leq f(x,y),\qquad (x,y)\in D.
+\end{equation*}
+The function has an \emph{absolute minimum} at $(x_0,y_0)$ if
+\begin{equation*}
+f(x_0,y_0)\leq f(x,y)
+\end{equation*}
+for every $(x,y)$ in the domain of $f$.
+\end{definitionbox}
+
+\begin{definitionbox}[Necessary Condition for a Relative Extremum (Theorem 13.8.4)]
+If $f$ has a relative extremum at a point $(x_0,y_0)$ and the first-order
+partial derivatives of $f$ exist at this point, then
+\begin{equation*}
+f_x(x_0,y_0)=0
+\qquad\text{and}\qquad
+f_y(x_0,y_0)=0.
+\end{equation*}
+\end{definitionbox}
+
+\begin{definitionbox}[Critical Point (Definition 13.8.5)]
+A point $(x_0,y_0)$ in the domain of a function $f(x,y)$ is called a critical
+point of the function if
+\begin{equation*}
+f_x(x_0,y_0)=0\quad\text{and}\quad f_y(x_0,y_0)=0,
+\end{equation*}
+or if one or both partial derivatives do not exist at $(x_0,y_0)$.
+\end{definitionbox}
+
+\begin{definitionbox}[Saddle Point]
+A saddle point of a function is a point in the domain of the function where it
+neither attains a maximum value nor attains a minimum value.
+\end{definitionbox}
+
+\begin{examplebox}[Example 04: Critical Points]
+Find all the critical points of
+\begin{equation*}
+f(x,y)=\frac{x^2}{2}-x+xy^2.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+We have
+\begin{equation*}
+f_x=x-1+y^2,
+\qquad
+f_y=2xy.
+\end{equation*}
+At a critical point,
+\begin{equation*}
+x-1+y^2=0,
+\qquad
+2xy=0.
+\end{equation*}
+The second equation gives either $x=0$ or $y=0$.
+
+If $x=0$, then $-1+y^2=0$, so $y=\pm1$, giving $(0,1)$ and $(0,-1)$.
+
+If $y=0$, then $x-1=0$, so $x=1$, giving $(1,0)$.
+
+Therefore, the critical points are
+\begin{equation*}
+\boxed{(0,1),\ (0,-1),\ (1,0)}.
+\end{equation*}
+\end{solutionbox}
+
+\begin{definitionbox}[Second-Partial Test (Theorem 13.8.6)]
+Let $f$ be a function of two variables with continuous second-order partial
+derivatives in some disk centered at a critical point $(x_0,y_0)$, and let
+\begin{equation*}
+D=f_{xx}(x_0,y_0)f_{yy}(x_0,y_0)-\bigl(f_{xy}(x_0,y_0)\bigr)^2.
+\end{equation*}
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item If $D>0$ and $f_{xx}(x_0,y_0)>0$, then $f$ has a relative minimum at
+      $(x_0,y_0)$.
+\item If $D>0$ and $f_{xx}(x_0,y_0)<0$, then $f$ has a relative maximum at
+      $(x_0,y_0)$.
+\item If $D<0$, then $f$ has a saddle point at $(x_0,y_0)$.
+\item If $D=0$, then no conclusion can be drawn.
+\end{enumerate}
+\end{definitionbox}
+
+\begin{examplebox}[Example 05: Relative Extrema and Saddle Points]
+Locate all relative extrema and saddle points of
+\begin{equation*}
+f(x,y)=4xy-x^4-y^4.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+The first-order partial derivatives are
+\begin{equation*}
+f_x=4y-4x^3,
+\qquad
+f_y=4x-4y^3.
+\end{equation*}
+Setting both equal to zero gives
+\begin{equation*}
+y=x^3,\qquad x=y^3.
+\end{equation*}
+Therefore,
+\begin{align*}
+x&=y^3=(x^3)^3=x^9,\\
+x^9-x&=0,\\
+x(x^8-1)&=0.
+\end{align*}
+Hence $x=0$ or $x^8=1$, so $x=0,1,-1$. Since $y=x^3$, the critical points are
+\begin{equation*}
+(0,0),\qquad(1,1),\qquad(-1,-1).
+\end{equation*}
+
+The second-order partial derivatives are
+\begin{equation*}
+f_{xx}=-12x^2,
+\qquad
+f_{yy}=-12y^2,
+\qquad
+f_{xy}=4.
+\end{equation*}
+Thus,
+\begin{equation*}
+D=f_{xx}f_{yy}-f_{xy}^{,2}=144x^2y^2-16.
+\end{equation*}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c c c c p{4.1cm}}
+\toprule
+No. & Critical point & $D$ & $f_{xx}$ & Conclusion\\
+\midrule
+1 & $(0,0)$   & $-16<0$ & ---     & Saddle point at $(0,0)$\\
+2 & $(1,1)$   & $128>0$ & $-12<0$ & Relative maximum\\
+3 & $(-1,-1)$ & $128>0$ & $-12<0$ & Relative maximum\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Therefore, $(0,0)$ is a saddle point, and there are relative maxima at
+$(1,1)$ and $(-1,-1)$. Now, we need to evaluate $f(1,1)$ and $f(-1,-1)$.
+\end{solutionbox}
+
+\end{document}

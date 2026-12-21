@@ -1,0 +1,637 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage{enumitem}
+\usepackage{array,booktabs,multicol}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\allowdisplaybreaks
+
+\definecolor{defblue}{RGB}{20,82,160}
+\definecolor{defbluebg}{RGB}{232,242,255}
+\definecolor{exgreen}{RGB}{20,120,70}
+\definecolor{exgreenbg}{RGB}{236,250,240}
+
+\newtcolorbox{definitionbox}[1][]{
+  enhanced,breakable,
+  colback=defbluebg,colframe=defblue,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+
+\newtcolorbox{theorembox}[1][]{
+  enhanced,breakable,
+  colback=defbluebg,colframe=defblue,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,
+  colback=exgreenbg,colframe=exgreen,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+
+\newtcolorbox{backgroundbox}[1][]{
+  enhanced,breakable,
+  colback=exgreenbg,colframe=exgreen,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\Ans}{\par\medskip\noindent\textbf{Answer.}\par\smallskip}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+
+%------------------------- First page -------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.2cm}
+
+{\Large\bfseries MAT 110}\\[0.4cm]
+{\Huge\bfseries Lecture 07}\\[0.55cm]
+{\LARGE\bfseries Increasing and Decreasing Functions}\\[0.25cm]
+{\Large\bfseries Critical Points, Relative extrema values}\\[1.5cm]
+\vfill
+\begin{tcolorbox}[enhanced,width=0.72\textwidth,colback=white,colframe=defblue,arc=2mm,boxrule=0.9pt]
+\centering
+{\Large\bfseries Emon Hossain}\\[2mm]
+{\large Lecturer, MPS.}\\[2mm]
+{\large BRAC University}
+\end{tcolorbox}
+
+\vfill
+{\large}
+\end{titlepage}
+
+%------------------------- Contents page -------------------------
+\pagenumbering{roman}
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+%------------------------- Main lecture starts page 3 -------------------------
+\pagenumbering{arabic}
+
+\section{Increasing, Decreasing and Constant Functions}
+
+\begin{definitionbox}[\Large {Definition: Increasing, decreasing and constant functions}]
+\Large {Let $f$ be defined on an interval $I$, and let $x_1,x_2\in I$ with $x_1<x_2$.
+\begin{enumerate}[label=(\alph*)]
+    \item The function $f$ is called \textbf{increasing} on $I$ if
+    \[
+        f(x_1)<f(x_2)\quad\text{whenever}\quad x_1<x_2.
+    \]
+    \item The function $f$ is called \textbf{decreasing} on $I$ if
+    \[
+        f(x_1)>f(x_2)\quad\text{whenever}\quad x_1<x_2.
+    \]
+    \item The function $f$ is called \textbf{constant} on $I$ if
+    \[
+        f(x_1)=f(x_2)\quad\text{whenever}\quad x_1<x_2.
+    \]
+\end{enumerate}}
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=Latex]
+% Increasing
+\begin{scope}[xshift=0cm]
+\draw[->] (-0.2,0)--(3.4,0) node[right] {$x$};
+\draw[->] (0,-0.2)--(0,2.9) node[above] {$f(x)$};
+\draw[very thick,blue!70!black] (0.4,0.5).. controls (1.3,1.2) and (2.2,1.8).. (3.0,2.3);
+\draw[dashed] (1.2,0)--(1.2,1.15)--(0,1.15);
+\draw[dashed] (2.4,0)--(2.4,1.95)--(0,1.95);
+\node[below] at (1.2,0) {$x_1$};
+\node[below] at (2.4,0) {$x_2$};
+\node[left] at (0,1.15) {$f(x_1)$};
+\node[left] at (0,1.95) {$f(x_2)$};
+\node at (1.7,-0.65) {Increasing};
+\end{scope}
+% Decreasing
+\begin{scope}[xshift=5.1cm]
+\draw[->] (-0.2,0)--(3.4,0) node[right] {$x$};
+\draw[->] (0,-0.2)--(0,2.9) node[above] {$f(x)$};
+\draw[very thick,red!70!black] (0.4,2.4).. controls (1.2,1.7) and (2.3,1.0).. (3.0,0.55);
+\draw[dashed] (1.1,0)--(1.1,1.75)--(0,1.75);
+\draw[dashed] (2.4,0)--(2.4,0.9)--(0,0.9);
+\node[below] at (1.1,0) {$x_1$};
+\node[below] at (2.4,0) {$x_2$};
+\node[left] at (0,1.75) {$f(x_1)$};
+\node[left] at (0,0.9) {$f(x_2)$};
+\node at (1.7,-0.65) {Decreasing};
+\end{scope}
+% Constant
+\begin{scope}[xshift=10.2cm]
+\draw[->] (-0.2,0)--(3.4,0) node[right] {$x$};
+\draw[->] (0,-0.2)--(0,2.9) node[above] {$f(x)$};
+\draw[very thick,green!50!black] (0.45,1.55)--(3.0,1.55);
+\draw[dashed] (1.1,0)--(1.1,1.55);
+\draw[dashed] (2.3,0)--(2.3,1.55);
+\node[below] at (1.1,0) {$x_1$};
+\node[below] at (2.3,0) {$x_2$};
+\node[left] at (0,1.55) {$f(x_1)=f(x_2)$};
+\node at (1.7,-0.65) {Constant};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{backgroundbox}[Graphical idea]
+When a graph rises as we move from left to right, the function is increasing. When it falls from left to right, the function is decreasing. If the graph stays horizontal, the function is constant.
+\end{backgroundbox}
+\newpage
+\section{Derivative Test for Increasing and Decreasing Functions}
+
+    \begin{theorembox}[\Large {Theorem: First derivative test for monotonicity}]
+\Large {Let $f$ be continuous on the closed interval $[a,b]$ and differentiable on the open interval $(a,b)$.
+\begin{enumerate}[label=(\alph*)]
+    \item If $f'(x)>0$ for every $x\in(a,b)$, then $f$ is increasing on $[a,b]$.
+    \item If $f'(x)<0$ for every $x\in(a,b)$, then $f$ is decreasing on $[a,b]$.
+    \item If $f'(x)=0$ for every $x\in(a,b)$, then $f$ is constant on $[a,b]$.
+\end{enumerate}}
+\end{theorembox}
+\begin{theorembox}[Increasing and Decreasing Intervals]
+Let $f$ be differentiable on an interval $I$.
+\begin{enumerate}[label=(\alph*)]
+    \item If $f'(x)>0$ for all $x\in I$, then $f$ is increasing on $I$.
+    \item If $f'(x)<0$ for all $x\in I$, then $f$ is decreasing on $I$.
+\end{enumerate}
+\end{theorembox}
+
+% \begin{backgroundbox}[Background of the theorem]
+% The theorem follows from the Mean Value Theorem. If $x_1<x_2$, then there exists $c\in(x_1,x_2)$ such that
+% \[
+%     \frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(c).
+% \]
+% Since $x_2-x_1>0$, the sign of $f'(c)$ determines whether $f(x_2)-f(x_1)$ is positive, negative, or zero.
+% \end{backgroundbox}
+
+\section{Finding Intervals of Increase and Decrease}
+
+\begin{backgroundbox}[Standard procedure]
+To find the intervals on which a differentiable function is increasing or decreasing:
+\begin{enumerate}[label=\arabic*.]
+    \item Find $f'(x)$.
+    \item Solve $f'(x)=0$ and also note where $f'(x)$ is undefined.
+    \item Use these points to split the domain into intervals.
+    \item Test the sign of $f'(x)$ on each interval.
+    \item If $f'(x)>0$, the function is increasing; if $f'(x)<0$, the function is decreasing.
+\end{enumerate}
+\end{backgroundbox}
+
+\begin{examplebox}[Example 1: Intervals for $y=x^3$]
+Find the intervals on which
+\[
+    y=x^3
+\]
+is increasing or decreasing.
+\end{examplebox}
+
+\Ans
+Given
+\[
+    f(x)=x^3.
+\]
+Differentiate:
+\[
+    f'(x)=3x^2.
+\]
+Now examine the sign of $f'(x)$:
+\[
+    3x^2>0 \quad\text{for}\quad x<0,
+\]
+\[
+    3x^2=0 \quad\text{at}\quad x=0,
+\]
+\[
+    3x^2>0 \quad\text{for}\quad x>0.
+\]
+Thus $f'(x)$ is positive on $(-\infty,0)$ and $(0,\infty)$, and it is zero only at $x=0$.
+Therefore, $f(x)=x^3$ is increasing on
+\[
+    (-\infty,0]\quad\text{and}\quad[0,\infty).
+\]
+Since the function is continuous everywhere and there is no interval where $f'(x)<0$, the function is increasing on the whole real line:
+\[
+    \boxed{(-\infty,\infty)}.
+\]
+There is no decreasing interval.
+
+%---------------------------------------------------------------
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm,
+    height=5.2cm,
+    axis lines=middle,
+    xmin=-2.2,
+    xmax=2.2,
+    ymin=-8,
+    ymax=8,
+    xlabel={$x$},
+    ylabel={$y$},
+    samples=120,
+    grid=both,
+    minor tick num=1,
+    xtick={-2,-1,0,1,2},
+    ytick={-8,-4,0,4,8}
+]
+\addplot[
+    very thick,
+    blue!70!black,
+    domain=-2:2
+]{x^3};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure: The graph of $y=x^3$ is increasing from left to right.
+\end{center}
+
+\begin{examplebox}[Example 2: Intervals for a polynomial]
+Find the intervals on which
+\[
+    f(x)=3x^4+4x^3-12x^2+2
+\]
+is increasing or decreasing.
+\end{examplebox}
+
+\Ans
+Given$ f(x)=3x^4+4x^3-12x^2+2.$
+Differentiate:
+\[
+\begin{aligned}
+    f'(x)
+    &=12x^3+12x^2-24x\\
+    &=12x(x^2+x-2)\\
+    &=12x(x+2)(x-1).
+\end{aligned}
+\]
+The critical numbers obtained from $f'(x)=0$ are
+\[
+    12x(x+2)(x-1)=0
+    \quad\Longrightarrow\quad
+    x=-2,\ 0,\ 1.
+\]
+These numbers divide the real line into four intervals:
+\[
+    (-\infty,-2),\quad (-2,0),\quad (0,1),\quad (1,\infty).
+\]
+Now check the sign of
+\[
+    f'(x)=12x(x+2)(x-1).
+\]
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\toprule
+Interval & Sign of $x(x+2)(x-1)$ & Sign of $f'(x)$ & Conclusion\\
+\midrule
+$x<-2$ & $(-)(-)(-)=-$ & $-$ & Decreasing on $(-\infty,-2)$\\
+$-2<x<0$ & $(-)(+)(-)=+$ & $+$ & Increasing on $(-2,0)$\\
+$0<x<1$ & $(+)(+)(-)=-$ & $-$ & Decreasing on $(0,1)$\\
+$x>1$ & $(+)(+)(+)=+$ & $+$ & Increasing on $(1,\infty)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Therefore,
+\[
+    \boxed{\text{$f$ is increasing on }(-2,0)\cup(1,\infty)}
+\]
+and
+\[
+    \boxed{\text{$f$ is decreasing on }(-\infty,-2)\cup(0,1)}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.95]
+\draw[->] (-4.0,0)--(4.0,0) node[right] {$x$};
+\foreach \x/\lab in {-2/-2,0/0,1/1}
+  \draw (\x,0.12)--(\x,-0.12) node[below] {$\lab$};
+\draw[very thick,red!70!black] (-3.6,0.55)--(-2.15,0.55);
+\draw[very thick,blue!70!black] (-1.85,0.55)--(-0.15,0.55);
+\draw[very thick,red!70!black] (0.15,0.55)--(0.85,0.55);
+\draw[very thick,blue!70!black] (1.15,0.55)--(3.6,0.55);
+\node[above] at (-2.9,0.65) {$f'<0$};
+\node[above] at (-1,0.65) {$f'>0$};
+\node[above] at (0.5,0.65) {$f'<0$};
+\node[above] at (2.3,0.65) {$f'>0$};
+\end{tikzpicture}
+
+\small Sign chart for $f'(x)=12x(x+2)(x-1)$.
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm,
+    height=6cm,
+    axis lines=middle,
+    xmin=-3.1,
+    xmax=2.1,
+    ymin=-35,
+    ymax=35,
+    xlabel={$x$},
+    ylabel={$y$},
+    samples=200,
+    grid=both,
+    minor tick num=1,
+    xtick={-3,-2,-1,0,1,2},
+    ytick={-20,0,20},
+    ticklabel style={font=\small},
+    xlabel style={font=\small},
+    ylabel style={font=\small}
+]
+
+\addplot[
+    very thick,
+    blue!70!black,
+    domain=-3:2
+]
+{3*x^4 + 4*x^3 - 12*x^2 + 2};
+
+% Important points
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.2pt,
+    black
+]
+coordinates {(-2,-30) (0,2) (1,-3)};
+
+% Labels
+\node[
+    fill=white,
+    draw=gray!30,
+    rounded corners,
+    font=\small
+] at (axis cs:-2,-34) {$(-2,-30)$};
+
+\node[
+    fill=white,
+    draw=gray!30,
+    rounded corners,
+    font=\small
+] at (axis cs:-0.4,8) {$(0,2)$};
+
+\node[
+    fill=white,
+    draw=gray!30,
+    rounded corners,
+    font=\small
+] at (axis cs:0.55,-10) {$(1,-3)$};
+
+\end{axis}
+\end{tikzpicture}
+
+\small Figure: The graph of $y=3x^4+4x^3-12x^2+2$.
+\end{center}
+
+\small The graph confirms decreasing, increasing, decreasing and increasing behaviour in the four intervals.
+
+\section{Critical Points}
+
+\begin{definitionbox}[\Large {Definition: Critical point}]
+\Large {A point $x_0$ in the domain of $f$ is called a \textbf{critical point} or \textbf{critical number} of $f$ if\\
+  (i) $ f'(x_0)=0$  or\\
+  (ii) $f'(x_0)$ does not exist.
+
+If $f'(x_0)=0$, then $x_0$ is also called a \textbf{stationary point}. Graphically, this means the graph has a horizontal tangent at $x=x_0$.}
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Latex]
+\begin{scope}
+\draw[->] (-2.2,0)--(2.2,0) node[right] {$x$};
+\draw[->] (0,-0.4)--(0,2.2) node[above] {$y$};
+\draw[very thick,blue!70!black] (-1.7,0.4).. controls (-0.8,1.8) and (0.8,1.8).. (1.7,0.4);
+\draw[very thick,red!70!black] (-0.75,1.45)--(0.75,1.45);
+\node at (0,-0.75) {Horizontal tangent: $f'(x_0)=0$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[->] (-2.2,0)--(2.2,0) node[right] {$x$};
+\draw[->] (0,-0.4)--(0,2.2) node[above] {$y$};
+\draw[very thick,blue!70!black] (-1.7,0.5)--(0,1.7)--(1.7,0.5);
+\node at (0,-0.75) {Corner: derivative does not exist};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[Example 3: Critical points]
+Find the critical points of
+\[
+    f(x)=x^3-3x+1.
+\]
+\end{examplebox}
+
+\Ans
+Given
+\[
+    f(x)=x^3-3x+1.
+\]
+Differentiate:
+\[
+    f'(x)=3x^2-3.
+\]
+For critical points, solve
+\[
+    f'(x)=0.
+\]
+Thus
+\[
+\begin{aligned}
+    3x^2-3&=0\\
+    3(x^2-1)&=0\\
+    x^2-1&=0\\
+    (x-1)(x+1)&=0.
+\end{aligned}
+\]
+Therefore,
+\[
+    x=1\quad\text{or}\quad x=-1.
+\]
+So the critical numbers are
+\[
+    \boxed{x=-1,\ 1}.
+\]
+The corresponding points are
+\[
+    f(-1)=(-1)^3-3(-1)+1=-1+3+1=3,
+\]
+\[
+    f(1)=1^3-3(1)+1=1-3+1=-1.
+\]
+Hence the critical points on the graph are
+\[
+    \boxed{(-1,3)\quad\text{and}\quad (1,-1)}.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9.5cm,height=5.8cm,
+    axis lines=middle,
+    xmin=-2.5,xmax=2.5,
+    ymin=-4,ymax=5,
+    xlabel={$x$},ylabel={$f(x)$},
+    samples=160,
+    grid=both,
+    xtick={-2,-1,0,1,2},
+    ytick={-4,-2,0,2,4}
+]
+\addplot[very thick,blue!70!black,domain=-2.3:2.3]{x^3 - 3*x + 1};
+\addplot[only marks,mark=*,red!70!black] coordinates {(-1,3) (1,-1)};
+\node[above] at (axis cs:-1,3) {$(-1,3)$};
+\node[below] at (axis cs:1,-1) {$(1,-1)$};
+\end{axis}
+\end{tikzpicture}
+
+\small The graph has horizontal tangents at the two critical points.
+\end{center}
+%----------------------------------------------------------------
+
+\begin{examplebox}[Example 04:]
+Find the critical points of 
+   $ f(x)=3x^{5/3}-15x^{2/3}.$
+\end{examplebox}
+Given
+\[
+    f(x)=3x^{5/3}-15x^{2/3}.
+\]
+Differentiating with respect to $x$, we get
+\begin{align*}
+    f'(x)
+    &=3\cdot \frac{5}{3}x^{2/3}-15\cdot \frac{2}{3}x^{-1/3}\\
+    &=5x^{2/3}-10x^{-1/3}\\
+    &=\frac{5x-10}{x^{1/3}}\\
+    &=\frac{5(x-2)}{x^{1/3}}.
+\end{align*}
+
+Critical points occur when $f'(x)=0$ or $f'(x)$ does not exist.
+\[
+    f'(x)=0 \Rightarrow \frac{5(x-2)}{x^{1/3}}=0 \Rightarrow x=2.
+\]
+Also, $f'(x)$ does not exist at $x=0$, but $f(0)$ exists. Therefore the critical points are
+\[
+    x=0,\qquad x=2.
+\]
+
+Now we examine the sign of $f'(x)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\centering\arraybackslash}m{3cm} >{\centering\arraybackslash}m{4cm} >{\centering\arraybackslash}m{3cm}}
+\toprule
+Interval & Sign of $f'(x)=\dfrac{5(x-2)}{x^{1/3}}$ & Behavior of $f$ \\
+\midrule
+$(-\infty,0)$ & $+$ & Increasing \\
+$(0,2)$ & $-$ & Decreasing \\
+$(2,\infty)$ & $+$ & Increasing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,height=6cm,
+    axis lines=middle,
+    xmin=-3.2,xmax=5.5,
+    ymin=-55,ymax=20,
+    xlabel={$x$},ylabel={$y$},
+    samples=250,
+    grid=both,
+    minor tick num=1,
+    xtick={-3,-2,-1,0,1,2,3,4,5},
+    ytick={-50,-40,-30,-20,-10,0,10,20}
+]
+\addplot[very thick,blue!70!black,domain=-3:0]
+{-3*pow(-x,1.6666667)-15*pow(-x,0.6666667)};
+\addplot[very thick,blue!70!black,domain=0:5.2]
+{3*pow(x,1.6666667)-15*pow(x,0.6666667)};
+\addplot[only marks,mark=*,mark size=2.2pt,black]
+coordinates {(0,0) (2,-14.287)};
+\node[fill=white,draw=gray!30,rounded corners,font=\small] at (axis cs:-0.7,8) {$(0,0)$};
+\node[fill=white,draw=gray!30,rounded corners,font=\small] at (axis cs:2.9,-17) {$\left(2,-9\sqrt[3]{4}\right)$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure: Graph of $f(x)=3x^{5/3}-15x^{2/3}$.
+\end{center}
+
+\newpage
+
+\section{Practice Problems}
+
+\begin{backgroundbox}[Practice problems from the lecture]
+Solve the following exercises for more practice:
+\begin{itemize}
+    \item Exercise 3.5: Problems 5--10 and 11--16.
+    \item Exercise 10.1: Problems 53, 54 and 45--52.
+    \item Exercise 4.1: Problems 15--32 (a,b).
+    \item Exercise 4.2: Problems 7--14, 25--32 and 33--38.
+\end{itemize}
+\end{backgroundbox}
+
+\section{Practice Problems}
+
+\begin{center}
+\end{center}
+
+\begin{enumerate}
+\item Find $(a)$ the open intervals on which $f$ is increasing, $(b)$ the open intervals on which $f$ is decreasing, $(c)$ the open intervals on which $f$ is concave up, $(d)$ the open intervals on which $f$ is concave down and $(e)$ the $x$-coordinate of all inflection points.
+
+\begin{center}
+\begin{tabular}{lll}
+$(i)\; f(x)=x^2-5x+6$ & $(ii)\; f(x)=5+12x-x^3$ & \\[2mm]
+$(iii)\; f(x)=x^4-8x^2+16$ & $(iv)\; f(x)=\dfrac{x^2}{x^2+2}$ & $(v)\; f(x)=\sqrt[3]{x+2}.$
+\end{tabular}
+\end{center}
+
+\item Locate the critical numbers and identify which critical numbers correspond to stationary points.
+
+\begin{center}
+\begin{tabular}{ll}
+$(i)\; f(x)=x^3+3x^2-9x+1$ & $(ii)\; f(x)=x^4-6x^2-3$ \\[2mm]
+$(iii)\; f(x)=\dfrac{x}{x^2+2}$ & $(iv)\; f(x)=x^{2/3}$ \\[2mm]
+$(v)\; f(x)=x^{1/3}(x+4)$ & $(vi)\; f(x)=\cos 3x.$
+\end{tabular}
+\end{center}
+
+% \item Find the relative extrema (maxima/ minima) using both the first and second derivative tests.
+
+% \begin{center}
+% \begin{tabular}{ll}
+% $(i)\; f(x)=2x^3-9x^2+12x$ & $(ii)\; f(x)=\dfrac{x}{2}-\sin x,\quad 0<x<2\pi.$
+% \end{tabular}
+% \end{center}
+
+% \item Use the given derivative to find all critical numbers of $f$ and determine whether a relative maximum, relative minimum, or neither occurs there.
+
+% \begin{center}
+% \begin{tabular}{ll}
+% $(i)\; f'(x)=x^3(x^2-5)$ & $(ii)\; f'(x)=\dfrac{x^2-1}{x^2+1}.$
+% \end{tabular}
+% \end{center}
+\end{enumerate}
+
+\end{document}

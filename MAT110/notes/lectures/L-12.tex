@@ -1,0 +1,320 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=0.65in,bottom=0.75in,left=0.7in,right=0.7in]{geometry}
+\usepackage{mathptmx,amsmath,amssymb,amsfonts,mathtools}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr,lastpage}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue}
+
+\definecolor{matblue}{RGB}{0,85,150}
+\definecolor{matgreen}{RGB}{28,120,75}
+\definecolor{softblue}{RGB}{239,247,255}
+\definecolor{softgreen}{RGB}{240,250,244}
+
+\newtcolorbox{definitionbox}[1][]{enhanced,breakable,colback=softblue,
+  colframe=matblue,boxrule=0.9pt,arc=2pt,fonttitle=\bfseries,
+  title={#1},before skip=8pt,after skip=8pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=softgreen,
+  colframe=matgreen,boxrule=0.9pt,arc=2pt,fonttitle=\bfseries,
+  title={#1},before skip=8pt,after skip=8pt}
+\newtcolorbox{solutionbox}[1][Solution]{enhanced,breakable,colback=white,
+  colframe=black!55,boxrule=0.7pt,arc=2pt,fonttitle=\bfseries,
+  title={#1},before skip=7pt,after skip=7pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{MAT110: Calculus and Analytical Geometry}
+\rhead{Lecture 12}
+\rfoot{Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\tikzset{
+ treeitem/.style={rounded corners=2pt,draw=matblue,fill=softblue,
+   inner xsep=5pt,inner ysep=3pt},
+ treelink/.style={-{Stealth[length=2.4mm]},thick,matblue}
+}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.1in}
+{\Huge\bfseries MAT110\par}
+\vspace{0.25in}
+{\LARGE Differential Calculus and Coordinate Geometry\par}
+\vspace{0.65in}
+{\color{matblue}\rule{0.82\textwidth}{1.3pt}\par}
+\vspace{0.35in}
+{\Huge\bfseries Lecture 12\par}
+\vspace{0.2in}
+{\LARGE Clairaut's Theorem and Taylor Series for Two Variables\par}
+\vspace{0.35in}
+{\color{matblue}\rule{0.82\textwidth}{1.3pt}\par}
+\vfill
+{\Large\bfseries Emon Hossain\par}
+\vspace{0.1in}
+{\large Lecturer, MPS, BRAC University\par}
+\vspace{0.55in}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\newpage
+
+\section{Clairaut's Theorem}
+
+\begin{definitionbox}[Clairaut's Theorem]
+Suppose that $f$ is defined on a disk $D$ that contains the point $(a,b)$. If
+the functions $f_{xy}$ and $f_{yx}$ are continuous on the disk, then
+\begin{equation*}
+\boxed{f_{xy}(a,b)=f_{yx}(a,b)}.
+\end{equation*}
+\end{definitionbox}
+
+Similarly, when the required higher-order partial derivatives are continuous,
+their order can be interchanged. For example,
+\begin{equation*}
+f_{xyx}=f_{yxx}.
+\end{equation*}
+
+For the second-order derivatives of $f(x,y)$,
+\begin{equation*}
+f_{xy}=f_{yx},
+\end{equation*}
+so the distinct terms are $f_{xx}$, $2f_{xy}$, and $f_{yy}$. For the third-order
+derivatives,
+\begin{equation*}
+f_{xxy}=f_{xyx}=f_{yxx},
+\qquad
+f_{xyy}=f_{yxy}=f_{yyx},
+\end{equation*}
+so the corresponding terms are
+\begin{equation*}
+f_{xxx},\qquad 3f_{xxy},\qquad 3f_{xyy},\qquad f_{yyy}.
+\end{equation*}
+
+Let $f(s,r,t)$ be a function of $s$, $r$, and $t$. According to Clairaut's
+theorem,
+\begin{equation*}
+f_{ssrtsrr}=f_{trsrssr},
+\end{equation*}
+because in each case the differentiation is performed with respect to $t$ once,
+$s$ three times, and $r$ three times.
+
+\section{Derivative Tree for \texorpdfstring{$f(x,y)$}{f(x,y)}}
+The coefficient pattern needed for the Taylor expansion is displayed in the
+following tree.
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1.2cm,scale=0.86,transform shape]
+\node[treeitem] (f) at (0,3) {$1f$};
+\node[treeitem] (fx) at (-2,2) {$1f_x$};
+\node[treeitem] (fy) at (2,2) {$1f_y$};
+\node[treeitem] (fxx) at (-3,1) {$1f_{xx}$};
+\node[treeitem] (fxy) at (0,1) {$2f_{xy}$};
+\node[treeitem] (fyy) at (3,1) {$1f_{yy}$};
+\node[treeitem] (fxxx) at (-4,0) {$1f_{xxx}$};
+\node[treeitem] (fxxy) at (-1.35,0) {$3f_{xxy}$};
+\node[treeitem] (fxyy) at (1.35,0) {$3f_{xyy}$};
+\node[treeitem] (fyyy) at (4,0) {$1f_{yyy}$};
+\draw[treelink] (f)--(fx); \draw[treelink] (f)--(fy);
+\draw[treelink] (fx)--(fxx); \draw[treelink] (fx)--(fxy);
+\draw[treelink] (fy)--(fxy); \draw[treelink] (fy)--(fyy);
+\draw[treelink] (fxx)--(fxxx); \draw[treelink] (fxx)--(fxxy);
+\draw[treelink] (fxy)--(fxxy); \draw[treelink] (fxy)--(fxyy);
+\draw[treelink] (fyy)--(fxyy); \draw[treelink] (fyy)--(fyyy);
+\node[anchor=east] at (-4.8,3) {Order $0$};
+\node[anchor=east] at (-4.8,2) {Order $1$};
+\node[anchor=east] at (-4.8,1) {Order $2$};
+\node[anchor=east] at (-4.8,0) {Order $3$};
+\end{tikzpicture}
+\end{center}
+
+\section{Taylor Series Expansion for Two Variables}
+
+The Taylor series of a real or complex function $f(x)$ that is infinitely
+differentiable in a neighborhood of a real or complex number $a$ is the power
+series
+\begin{align*}
+f(x)
+ &=f(a)+\frac{f'(a)}{1!}(x-a)
+  +\frac{f''(a)}{2!}(x-a)^2
+  +\frac{f'''(a)}{3!}(x-a)^3\\
+ &\quad+\frac{f^{(4)}(a)}{4!}(x-a)^4+\cdots.
+\end{align*}
+
+\begin{definitionbox}[Taylor Series of $f(x,y)$ at $(a,b)$]
+The Taylor series for a function $f(x,y)$ at $(a,b)$ is
+\begin{align*}
+f(x,y)
+ &=f(a,b)
+ +\frac{f_x(a,b)}{1!\,0!}(x-a)(y-b)^0
+ +\frac{f_y(a,b)}{0!\,1!}(x-a)^0(y-b)\\
+ &\quad+\frac{f_{xx}(a,b)}{2!}(x-a)^2
+ +\frac{2f_{xy}(a,b)}{2!}(x-a)(y-b)
+ +\frac{f_{yy}(a,b)}{2!}(y-b)^2\\
+ &\quad+\frac{f_{xxx}(a,b)}{3!}(x-a)^3
+ +\frac{3f_{xxy}(a,b)}{3!}(x-a)^2(y-b)\\
+ &\quad+\frac{3f_{xyy}(a,b)}{3!}(x-a)(y-b)^2
+ +\frac{f_{yyy}(a,b)}{3!}(y-b)^3+\cdots.
+\end{align*}
+Equivalently,
+\begin{align*}
+f(x,y)
+ &=f(a,b)
+ +\frac1{1!}\Bigl[f_x(a,b)(x-a)+f_y(a,b)(y-b)\Bigr]\\
+ &\quad+\frac1{2!}\Bigl[f_{xx}(a,b)(x-a)^2
+ +2f_{xy}(a,b)(x-a)(y-b)+f_{yy}(a,b)(y-b)^2\Bigr]\\
+ &\quad+\frac1{3!}\Bigl[f_{xxx}(a,b)(x-a)^3
+ +3f_{xxy}(a,b)(x-a)^2(y-b)\\
+ &\hspace{37mm}+3f_{xyy}(a,b)(x-a)(y-b)^2
+ +f_{yyy}(a,b)(y-b)^3\Bigr]+\cdots.
+\end{align*}
+\end{definitionbox}
+
+\begin{examplebox}[Important Note]
+When you are asked to calculate a Taylor polynomial, do not include the dots
+($\cdots$). The dots are used to indicate the continuing series expansion.
+\end{examplebox}
+
+\section{Taylor Polynomials}
+
+\subsection{First-Degree Taylor Polynomial}
+The first-degree Taylor polynomial of $f(x,y)$ near $(a,b)$ is
+\begin{equation*}
+P_1(x,y)=L(x,y)
+=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).
+\end{equation*}
+Here $L(x,y)$ is called the linear (or tangent-plane) approximation of $f$ for
+$(x,y)$ near $(a,b)$.
+
+\subsection{Second-Degree Taylor Polynomial}
+The second-degree Taylor polynomial is
+\begin{align*}
+P_2(x,y)=Q(x,y)
+ &=P_1(x,y)+\frac1{2!}\Bigl[f_{xx}(a,b)(x-a)^2\\
+ &\qquad+2f_{xy}(a,b)(x-a)(y-b)+f_{yy}(a,b)(y-b)^2\Bigr].
+\end{align*}
+
+\subsection{Third-Degree Taylor Polynomial}
+The third-degree Taylor polynomial is
+\begin{align*}
+P_3(x,y)=C(x,y)
+ &=Q(x,y)+\frac1{3!}\Bigl[f_{xxx}(a,b)(x-a)^3\\
+ &\quad+3f_{xxy}(a,b)(x-a)^2(y-b)
+ +3f_{xyy}(a,b)(x-a)(y-b)^2\\
+ &\quad+f_{yyy}(a,b)(y-b)^3\Bigr].
+\end{align*}
+
+\section{Examples}
+
+\begin{examplebox}[Example 01]
+Calculate the second-degree Taylor polynomial of
+\begin{equation*}
+f(x,y)=\sin 2x+\cos y
+\end{equation*}
+near $(0,0)$.
+\end{examplebox}
+
+\begin{solutionbox}
+Given
+\begin{equation*}
+f(x,y)=\sin 2x+\cos y,
+\qquad
+f(0,0)=1.
+\end{equation*}
+The first-order partial derivatives are
+\begin{align*}
+f_x(x,y)&=2\cos2x, & f_x(0,0)&=2,\\
+f_y(x,y)&=-\sin y, & f_y(0,0)&=0.
+\end{align*}
+The second-order partial derivatives are
+\begin{align*}
+f_{xx}(x,y)&=-4\sin2x, & f_{xx}(0,0)&=0,\\
+f_{xy}(x,y)&=0=f_{yx}(x,y), & f_{xy}(0,0)&=0,\\
+f_{yy}(x,y)&=-\cos y, & f_{yy}(0,0)&=-1.
+\end{align*}
+Therefore,
+\begin{align*}
+Q(x,y)
+ &=1+\frac1{1!}\bigl[2(x-0)+0(y-0)\bigr]\\
+ &\quad+\frac1{2!}\bigl[0(x-0)^2+0(x-0)(y-0)-1(y-0)^2\bigr]\\
+ &=1+2x-\frac{y^2}{2}.
+\end{align*}
+Thus,
+\begin{equation*}
+\boxed{f(x,y)\approx 1+2x-\frac{y^2}{2}}.
+\end{equation*}
+\end{solutionbox}
+
+\begin{examplebox}[Example 02]
+Expand
+\begin{equation*}
+x^2y+3y-2
+\end{equation*}
+in powers of $(x-1)$ and $(y+2)$.
+\end{examplebox}
+
+\begin{solutionbox}
+Use Taylor's expansion with $a=1$ and $b=-2$, that is, near $(1,-2)$. Let
+\begin{equation*}
+f(x,y)=x^2y+3y-2.
+\end{equation*}
+Then
+\begin{equation*}
+f(1,-2)=-10.
+\end{equation*}
+The first-order partial derivatives are
+\begin{align*}
+f_x(x,y)&=2xy, & f_x(1,-2)&=-4,\\
+f_y(x,y)&=x^2+3, & f_y(1,-2)&=4.
+\end{align*}
+The second-order partial derivatives are
+\begin{align*}
+f_{xx}(x,y)&=2y, & f_{xx}(1,-2)&=-4,\\
+f_{xy}(x,y)&=2x, & f_{xy}(1,-2)&=2,\\
+f_{yy}(x,y)&=0, & f_{yy}(1,-2)&=0.
+\end{align*}
+The third-order partial derivatives are
+\begin{align*}
+f_{xxx}&=0, & f_{xxx}(1,-2)&=0,\\
+f_{xxy}&=2, & f_{xxy}(1,-2)&=2,\\
+f_{xyy}&=0, & f_{xyy}(1,-2)&=0,\\
+f_{yyy}&=0, & f_{yyy}(1,-2)&=0.
+\end{align*}
+All higher derivatives are zero. Hence,
+\begin{align*}
+f(x,y)
+ &=-10-4(x-1)+4(y+2)\\
+ &\quad+\frac1{2!}\Bigl[-4(x-1)^2+2(2)(x-1)(y+2)+0(y+2)^2\Bigr]\\
+ &\quad+\frac1{3!}\Bigl[0+3(2)(x-1)^2(y+2)+0+0\Bigr]\\
+ &=-10-4(x-1)+4(y+2)-2(x-1)^2\\
+ &\qquad+2(x-1)(y+2)+(x-1)^2(y+2).
+\end{align*}
+Therefore,
+\begin{equation*}
+\boxed{f(x,y)=-10-4(x-1)+4(y+2)-2(x-1)^2
+ +2(x-1)(y+2)+(x-1)^2(y+2)}.
+\end{equation*}
+\end{solutionbox}
+
+\newpage
+\begin{examplebox}[Problem]
+Expand the function
+\begin{equation*}
+f(x,y)=x^3+3x^2y^2+4xy^2+y^3
+\end{equation*}
+by Taylor's theorem in powers of $(x-1)$ and $(y-1)$.
+\end{examplebox}
+
+\end{document}

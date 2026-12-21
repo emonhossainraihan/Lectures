@@ -1,0 +1,116 @@
+\documentclass[12pt,letterpaper, onecolumn]{exam}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[lmargin=1in, tmargin=1in]{geometry}  %For centering solution box
+\usepackage{graphicx}
+\graphicspath{{../images/}}
+\lhead{MAT216\\}
+\rhead{Quiz-01: Linear Algebra\\}
+% \chead{\hline} % Un-comment to draw line below header
+\thispagestyle{empty}   %For removing header/footer from page 1
+
+\begin{document}
+\begingroup
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=50px]{brac-university-logo.png}
+\end{figure}
+\LARGE MAT092: Remedial Course in Mathematics\\
+\LARGE Assessment\\
+\large \today\\
+\large Total - 20 Marks\\.\\% , Due date: \textcolor{red}{Thursday, June 27, Please submit hard copy}\\
+\endgroup
+\hrule
+\pointsdroppedatright   %Self-explanatory
+\printanswers
+\renewcommand{\solutiontitle}{\noindent\textbf{Ans:}\enspace}   %Replace "Ans:" with starting keyword in solution box
+\textcolor{white}{text} \\
+\textbf{\large Name:}\\ \\
+\textbf{\large ID:}\\ \\
+\textbf{\large Section:}\\
+\hrule
+\vspace{10pt} 
+\section{Sets}
+%======================
+
+%=== CUSTOM COMMAND FOR ANSWER SPACE ===%
+\newcommand{\answerspace}[1][1.5cm]{%
+    \vspace{#1}
+    \rule{\linewidth}{0.3pt}\vspace{0.2cm}
+}
+
+%======================%
+\begin{questions}
+
+\question[10 Marks]
+Let 
+\[
+f : \mathbb{R} \longrightarrow \mathbb{R}, \qquad f(x) = x^2 - 4x + 3.
+\]
+
+\begin{itemize}
+\item 
+Is $f$ \textbf{onto} (surjective) as a function from $\mathbb{R}$ to $\mathbb{R}$? 
+If not, justify your answer and find the \textbf{range} of $f$.
+
+\vspace{1cm}
+
+\item 
+Find a restriction of the \textbf{codomain} (say $B \subset \mathbb{R}$) such that 
+\[
+f : \mathbb{R} \to B
+\]
+becomes \textbf{onto}. 
+Explain why your chosen $B$ works.
+
+\vspace{1cm}
+
+\item 
+Now restrict both the \textbf{domain and codomain} so that $f$ becomes a \textbf{bijection}. 
+Find such subsets $A \subset \mathbb{R}$ and $B \subset \mathbb{R}$ and justify your answer with reasoning or a sketch.
+
+\vspace{1cm}
+
+\end{itemize}
+\droppoints
+\clearpage
+\question[10 Points]
+Let 
+\[
+A = \{1,2,3\}, \qquad 
+R = \{(1,2), (2,3)\}.
+\]
+\begin{itemize}
+\item 
+List all ordered pairs that must be \textbf{added} to $R$ to make it \textbf{reflexive} on $A$.
+\vspace{1cm}
+
+\item 
+List all ordered pairs that must be \textbf{added} to $R$ to make it \textbf{symmetric}.
+
+\vspace{1cm}
+
+\item 
+List all ordered pairs that must be \textbf{added} to $R$ to make it \textbf{transitive}.
+
+\vspace{1cm}
+
+\item 
+Find the \textbf{smallest relation} on $A$ that is simultaneously 
+\textbf{reflexive, symmetric, and transitive} 
+(i.e.\ the equivalence closure of $R$).
+
+\vspace{1cm}
+\end{itemize}
+
+\end{questions}
+
+
+
+    \vfill
+\begin{center}
+    \large\textbf{Best of Luck!}
+\end{center}
+\end{document}

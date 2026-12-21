@@ -1,0 +1,872 @@
+\documentclass[14pt,a4paper]{extarticle}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[top=0.65in,bottom=0.75in,left=0.72in,right=0.72in]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{enumitem}
+\usepackage{array,booktabs,tabularx}
+\usepackage{fancyhdr,lastpage}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% ------------------------------------------------------------
+% Colours and links
+% ------------------------------------------------------------
+\definecolor{BRACBlue}{RGB}{0,86,150}
+\definecolor{SoftBlue}{RGB}{232,243,252}
+\definecolor{SoftGreen}{RGB}{235,248,238}
+\definecolor{DeepGreen}{RGB}{34,116,72}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=BRACBlue,
+  urlcolor=BRACBlue
+}
+
+% ------------------------------------------------------------
+% Page style
+% ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MAT110}}
+\rhead{\textbf{Lecture 13}}
+\rfoot{Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{18pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{BRACBlue}}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{DeepGreen}}
+  {\thesubsection.}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlist[itemize]{leftmargin=1.7em,itemsep=0.25em,topsep=0.3em}
+\allowdisplaybreaks
+
+% ------------------------------------------------------------
+% MAT216-style boxes
+% ------------------------------------------------------------
+\newtcolorbox{definitionbox}[1]{
+  enhanced,
+  breakable,
+  colback=SoftBlue,
+  colframe=BRACBlue,
+  colbacktitle=blue!16,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.9pt,
+  arc=1.5mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm
+}
+
+\newtcolorbox{theorembox}[1]{
+  enhanced,
+  breakable,
+  colback=SoftBlue,
+  colframe=BRACBlue,
+  colbacktitle=blue!16,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.9pt,
+  arc=1.5mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm
+}
+
+\newtcolorbox{examplebox}[1]{
+  enhanced,
+  breakable,
+  colback=SoftGreen,
+  colframe=DeepGreen,
+  colbacktitle=green!17,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.9pt,
+  arc=1.5mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm
+}
+
+\newtcolorbox{answerbox}{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=black,
+  colbacktitle=white,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title={Answer},
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm
+}
+
+\newcommand{\ihat}{\widehat{\bm{i}}}
+\newcommand{\jhat}{\widehat{\bm{j}}}
+\newcommand{\khat}{\widehat{\bm{k}}}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% ------------------------------------------------------------
+% Cover page
+% ------------------------------------------------------------
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{1.25cm}
+
+  {\Large\bfseries BRAC University\par}
+  \vspace{0.25cm}
+  {\large Department of Mathematics and Physical Sciences\par}
+
+  \vfill
+
+  {\Huge\bfseries\color{BRACBlue} MAT110\par}
+  \vspace{0.35cm}
+  {\LARGE\bfseries Lecture 13\par}
+  \vspace{0.75cm}
+  \begin{tcolorbox}[
+      width=0.88\textwidth,
+      colback=SoftBlue,
+      colframe=BRACBlue,
+      boxrule=1.2pt,
+      arc=2mm
+    ]
+    \centering
+    {\Large\bfseries Gradient, Lagrange Multipliers,\\ Applications of Lagrange Multipliers (Optimization)}
+  \end{tcolorbox}
+
+  \vfill
+
+  {\large\textbf{Emon Hossain}\par}
+  \vspace{0.15cm}
+  {\normalsize Lecturer in Mathematics\par}
+  {\normalsize Department of Mathematics and Physical Sciences\par}
+
+  \vspace*{1cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% ------------------------------------------------------------
+% Table of contents
+% ------------------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+% ------------------------------------------------------------
+% Main content
+% ------------------------------------------------------------
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% \section{Directional Derivatives and Gradient}
+% \textit{Section 13.6, H. Anton}
+
+% \subsection{Directional Derivatives}
+
+% \begin{center}
+% \begin{tikzpicture}[scale=1.05,>=Stealth]
+%   \coordinate (O) at (0,0);
+%   \draw[->,thick] (O) -- (-2.25,-1.8) node[below left] {$x$};
+%   \draw[->,thick] (O) -- (3.5,0) node[right] {$y$};
+%   \draw[->,thick] (O) -- (0,3.0) node[above] {$z$};
+
+%   \coordinate (P) at (1.25,-1.15);
+%   \fill (P) circle (1.5pt) node[below left] {$(x_0,y_0)$};
+%   \foreach \ang in {-65,-25,20,60,115,155,205,245} {
+%     \draw[->,thin] (P) -- ++(\ang:1.05);
+%   }
+%   \draw[->,very thick,BRACBlue] (P) -- ++(38:1.55)
+%     node[above right,black] {$\overline{u}$};
+% \end{tikzpicture}
+% \end{center}
+
+% Here
+% \[
+%   \overline{u}=u_1\ihat+u_2\jhat,
+%   \qquad \lVert\overline{u}\rVert=1.
+% \]
+
+% \begin{definitionbox}{Directional Derivative}
+% If $f(x,y)$ is a function of $x$ and $y$, and if
+% $\overline{u}=u_1\ihat+u_2\jhat$ is a unit vector, then the directional
+% derivative of $f$ in the direction of $\overline{u}$ at $(x_0,y_0)$ is denoted
+% by $D_{\overline{u}}f(x_0,y_0)$ and is defined by
+% \[
+%   D_{\overline{u}}f(x_0,y_0)
+%   =\left.\frac{d}{ds}
+%   \left[f(x_0+s u_1,\,y_0+s u_2)\right]\right|_{s=0}.
+% \]
+% \end{definitionbox}
+
+% \begin{theorembox}{Theorem 13.6.3}
+% If $f(x,y)$ is differentiable at $(x_0,y_0)$, and if
+% $\overline{u}=u_1\ihat+u_2\jhat$ is a unit vector, then
+% \begin{align*}
+%   D_{\overline{u}}f(x_0,y_0)
+%   &=f_x(x_0,y_0)u_1+f_y(x_0,y_0)u_2 \\
+%   &=\bigl(f_x\ihat+f_y\jhat\bigr)
+%     \boldsymbol{\cdot}\bigl(u_1\ihat+u_2\jhat\bigr).
+% \end{align*}
+% \end{theorembox}
+
+% Analytically, the directional derivative represents the instantaneous rate of
+% change of $f(x,y)$ with respect to distance in the direction of
+% $\overline{u}$ at the point $(x_0,y_0)$.
+
+\section{The Gradient}
+
+\begin{definitionbox}{The Gradient}
+\textbf{(a)} If $f$ is a function of $x$ and $y$, then the gradient of $f$ is
+defined by
+\[
+  \nabla f(x,y)=f_x(x,y)\ihat+f_y(x,y)\jhat.
+\]
+
+\textbf{(b)} If $f=f(x,y,z)$, then
+\[
+  \nabla f(x,y,z)
+  =f_x(x,y,z)\ihat+f_y(x,y,z)\jhat+f_z(x,y,z)\khat.
+\]
+\end{definitionbox}
+
+One of the mathematical meanings of the gradient is that the gradient vector
+determines the orientation of the tangent plane at a particular point.
+\section{Lagrange Multipliers}
+
+\begin{theorembox}{Theorem 13.9.3: Constrained-Extremum Principle for Two Variables and One Constraint}
+Let $f$ and $g$ be functions of two variables with continuous first partial
+derivatives on some open set containing the constraint $g(x,y)=0$, and assume
+that $\nabla g\ne\bm{0}$ at any point on this curve.
+
+If $f$ has a constrained relative extremum, then this extremum occurs at a point
+$(x_0,y_0)$ on the constraint curve at which the gradient vectors
+$\nabla f(x_0,y_0)$ and $\nabla g(x_0,y_0)$ are parallel; that is, there is some
+number $\lambda$ such that
+\[
+  \nabla f(x_0,y_0)=\lambda\nabla g(x_0,y_0). \tag{1}
+\]
+This scalar $\lambda$ is called a \textbf{Lagrange multiplier}.
+\end{theorembox}
+
+Thus, the method of Lagrange multipliers for finding constrained relative
+extrema is to look for points on the constraint curve $g(x,y)=0$ at which
+equation (1) is satisfied for some scalar $\lambda$.
+
+\subsection{Example 1}
+
+\begin{examplebox}{Example 01}
+At what point or points on the circle $x^2+y^2=1$ does
+$f(x,y)=xy$ have an absolute maximum, and what is that maximum?
+\end{examplebox}
+
+\begin{answerbox}
+% Before answering the question, we need to know the following theorem.
+
+% \begin{theorembox}{Theorem 13.8.3: Extreme-Value Theorem}
+% If $f(x,y)$ is continuous on a closed and bounded set $R$, then $f$ has both an
+% absolute maximum and an absolute minimum on $R$.
+% \end{theorembox}
+
+The circle $x^2+y^2=1$ is a closed and bounded set, and $f(x,y)=xy$ is a
+continuous function. Therefore, according to the Extreme-Value Theorem,
+$f(x,y)$ has an absolute maximum and an absolute minimum on the circle
+$x^2+y^2=1$.
+
+To find these extrema, we use Lagrange multipliers to find the constrained
+relative extrema, and then evaluate $f$ at those relative extrema to find the
+absolute extrema.
+
+At first, we want to maximize
+\[
+  f(x,y)=xy
+\]
+subject to the constraint
+\[
+  g(x,y)=x^2+y^2-1=0. \tag{2}
+\]
+According to Theorem 13.9.3,
+\[
+  \nabla f(x,y)=\lambda\nabla g(x,y),
+  \qquad \lambda\in\mathbb{R}. \tag{3}
+\]
+Here,
+\begin{align*}
+  \nabla f(x,y)
+  &=\left(\frac{\partial}{\partial x}\ihat
+          +\frac{\partial}{\partial y}\jhat\right)f(x,y)\\
+  &=\frac{\partial f}{\partial x}\ihat
+    +\frac{\partial f}{\partial y}\jhat\\
+  &=\frac{\partial}{\partial x}(xy)\ihat
+    +\frac{\partial}{\partial y}(xy)\jhat\\
+  &=y\ihat+x\jhat. \tag{4}
+\end{align*}
+Also,
+\begin{align*}
+  \nabla g(x,y)
+  &=\frac{\partial g}{\partial x}\ihat
+    +\frac{\partial g}{\partial y}\jhat\\
+  &=\frac{\partial}{\partial x}(x^2+y^2-1)\ihat
+    +\frac{\partial}{\partial y}(x^2+y^2-1)\jhat\\
+  &=2x\ihat+2y\jhat. \tag{5}
+\end{align*}
+
+Now,
+\[
+  \nabla g(x,y)=\bm{0}
+  \quad\Longleftrightarrow\quad
+  2x\ihat+2y\jhat=0\ihat+0\jhat
+  \quad\Longleftrightarrow\quad x=0,\ y=0.
+\]
+The gradient of $g(x,y)$ is zero only at $(0,0)$, but $(0,0)$ does not belong
+to the given circle $x^2+y^2-1=0$. Hence,
+\[
+  \nabla g\ne\bm{0}
+  \quad\text{at every point on the circle }x^2+y^2=1.
+\]
+
+From (3),
+\begin{align*}
+  \nabla f&=\lambda\nabla g,\\
+  y\ihat+x\jhat&=\lambda(2x\ihat+2y\jhat),\\
+  y\ihat+x\jhat&=2x\lambda\ihat+2y\lambda\jhat.
+\end{align*}
+Equating components gives
+\[
+  y=2x\lambda,
+  \qquad x=2y\lambda.
+\]
+Thus,
+\[
+  \lambda=\frac{y}{2x}=\frac{x}{2y},
+\]
+and hence
+\[
+  y^2=x^2. \tag{6}
+\]
+Putting $y^2=x^2$ into the constraint (2),
+\begin{align*}
+  x^2+y^2-1&=0,\\
+  x^2+x^2-1&=0,\\
+  2x^2&=1,\\
+  x&=\pm\frac{1}{\sqrt{2}}.
+\end{align*}
+Also,
+\[
+  y^2=x^2=\frac12
+  \quad\Longrightarrow\quad
+  y=\pm\frac{1}{\sqrt{2}}.
+\]
+
+Therefore, the relative extrema occur at the points
+\[
+  \left(\frac1{\sqrt2},\frac1{\sqrt2}\right),\quad
+  \left(-\frac1{\sqrt2},\frac1{\sqrt2}\right),\quad
+  \left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right),\quad
+  \left(\frac1{\sqrt2},-\frac1{\sqrt2}\right).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=2.0,>=Stealth]
+  \draw[->] (-1.05,0) -- (1.15,0) node[right] {$x$};
+  \draw[->] (0,-1.05) -- (0,1.15) node[above] {$y$};
+  \draw[thin,gray] (-0.707,-0.707) rectangle (0.707,0.707);
+  \foreach \x/\y in {0.707/0.707,-0.707/0.707,-0.707/-0.707,0.707/-0.707}
+    \fill[BRACBlue] (\x,\y) circle (1.3pt);
+  \node[above right] at (0.707,0.707)
+    {$\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)$};
+  \node[above left] at (-0.707,0.707)
+    {$\left(-\frac1{\sqrt2},\frac1{\sqrt2}\right)$};
+  \node[below left] at (-0.707,-0.707)
+    {$\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right)$};
+  \node[below right] at (0.707,-0.707)
+    {$\left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)$};
+\end{tikzpicture}
+\end{center}
+
+\renewcommand{\arraystretch}{1.65}
+\begin{center}
+\begin{tabular}{>{\centering\arraybackslash}m{0.18\textwidth}
+                *{4}{>{\centering\arraybackslash}m{0.17\textwidth}}}
+\toprule
+$(x,y)$
+& $\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)$
+& $\left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)$
+& $\left(-\frac1{\sqrt2},\frac1{\sqrt2}\right)$
+& $\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right)$ \\
+\midrule
+$f(x,y)$ & $\frac12$ & $-\frac12$ & $-\frac12$ & $\frac12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus, the function $f(x,y)=xy$ has an absolute maximum of $\frac12$, occurring
+at the two points
+\[
+  \left(\frac1{\sqrt2},\frac1{\sqrt2}\right)
+  \quad\text{and}\quad
+  \left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right).
+\]
+Also, $f$ has an absolute minimum of $-\frac12$, occurring at the points
+\[
+  \left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)
+  \quad\text{and}\quad
+  \left(-\frac1{\sqrt2},\frac1{\sqrt2}\right).
+\]
+\end{answerbox}
+\subsection{Example 2}
+
+\begin{examplebox}{Example 02}
+Use Lagrange multipliers to find the maximum and minimum values of
+$f(x,y,z)=xyz$ subject to the constraint
+\[
+  x^2+y^2+z^2=1.
+\]
+Also find the points at which these extreme values occur.
+\end{examplebox}
+
+\begin{answerbox}
+Given
+\[
+  f(x,y,z)=xyz, \tag{1}
+\]
+and the constraint
+\[
+  g(x,y,z)=x^2+y^2+z^2-1=0. \tag{2}
+\]
+The function $f(x,y,z)=xyz$ is continuous in $\mathbb{R}^3$, and the
+constraint $g(x,y,z)=x^2+y^2+z^2-1=0$ is a sphere of unit radius centred at
+$(0,0,0)$ that is closed and bounded. Therefore, according to the Extreme-Value
+Theorem, the function has an absolute maximum and an absolute minimum on
+$g(x,y,z)=0$.
+
+Now,
+\begin{align*}
+  \nabla f
+  &=\frac{\partial f}{\partial x}\ihat
+    +\frac{\partial f}{\partial y}\jhat
+    +\frac{\partial f}{\partial z}\khat\\
+  &=yz\ihat+xz\jhat+xy\khat, \tag{3}\\[0.5em]
+  \nabla g
+  &=\frac{\partial g}{\partial x}\ihat
+    +\frac{\partial g}{\partial y}\jhat
+    +\frac{\partial g}{\partial z}\khat\\
+  &=2x\ihat+2y\jhat+2z\khat. \tag{4}
+\end{align*}
+
+According to Theorem 13.9.3,
+\[
+  \nabla f=\lambda\nabla g,
+  \qquad \lambda\in\mathbb{R}.
+\]
+Therefore,
+\begin{align*}
+  yz\ihat+xz\jhat+xy\khat
+  &=\lambda(2x\ihat+2y\jhat+2z\khat),\\
+  yz&=2x\lambda,\\
+  xz&=2y\lambda,\\
+  xy&=2z\lambda.
+\end{align*}
+Hence,
+\[
+  \frac{yz}{2x}=\frac{xz}{2y}=\frac{xy}{2z}. \tag{5}
+\]
+From (5),
+\[
+  y^2=x^2,
+  \qquad z^2=x^2.
+\]
+Putting $y^2=x^2$ and $z^2=x^2$ into equation (2),
+\begin{align*}
+  x^2+x^2+x^2&=1,\\
+  3x^2&=1,\\
+  x&=\pm\frac1{\sqrt3}.
+\end{align*}
+Also,
+\[
+  y=\pm\frac1{\sqrt3},
+  \qquad z=\pm\frac1{\sqrt3}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=2.05,>=Stealth]
+  \draw[->] (-1.05,0) -- (1.15,0) node[right] {$x$};
+  \draw[->] (0,-1.05) -- (0,1.15) node[above] {$y$};
+  \draw[thin,gray] (-0.577,-0.577) rectangle (0.577,0.577);
+  \foreach \x/\y in {0.577/0.577,-0.577/0.577,-0.577/-0.577,0.577/-0.577}
+    \fill[BRACBlue] (\x,\y) circle (1.35pt);
+  \node[right] at (0.60,0.577) {$y=\frac1{\sqrt3}$};
+  \node[right] at (0.60,-0.577) {$y=-\frac1{\sqrt3}$};
+  \node[below] at (0.577,-0.04) {$x=\frac1{\sqrt3}$};
+  \node[below] at (-0.577,-0.04) {$x=-\frac1{\sqrt3}$};
+  \node[above right,font=\small] at (0.577,0.577)
+    {$z=\pm\frac1{\sqrt3}$};
+  \node[above left,font=\small] at (-0.577,0.577)
+    {$z=\pm\frac1{\sqrt3}$};
+\end{tikzpicture}
+\end{center}
+
+There are eight possibilities. Evaluating $f(x,y,z)=xyz$ gives:
+
+\renewcommand{\arraystretch}{1.45}
+\begin{center}
+\begin{tabular}{c >{\centering\arraybackslash}m{0.43\textwidth}
+                  >{\centering\arraybackslash}m{0.19\textwidth} c}
+\toprule
+No. & Point & $f(x,y,z)=xyz$ & Comment \\
+\midrule
+1 & $\left(\frac1{\sqrt3},\frac1{\sqrt3},\frac1{\sqrt3}\right)$
+  & $\frac1{3\sqrt3}$ & Max \\
+2 & $\left(-\frac1{\sqrt3},\frac1{\sqrt3},\frac1{\sqrt3}\right)$
+  & $-\frac1{3\sqrt3}$ & Min \\
+3 & $\left(\frac1{\sqrt3},-\frac1{\sqrt3},\frac1{\sqrt3}\right)$
+  & $-\frac1{3\sqrt3}$ & Min \\
+4 & $\left(-\frac1{\sqrt3},-\frac1{\sqrt3},\frac1{\sqrt3}\right)$
+  & $\frac1{3\sqrt3}$ & Max \\
+5 & $\left(\frac1{\sqrt3},\frac1{\sqrt3},-\frac1{\sqrt3}\right)$
+  & $-\frac1{3\sqrt3}$ & Min \\
+6 & $\left(-\frac1{\sqrt3},\frac1{\sqrt3},-\frac1{\sqrt3}\right)$
+  & $\frac1{3\sqrt3}$ & Max \\
+7 & $\left(\frac1{\sqrt3},-\frac1{\sqrt3},-\frac1{\sqrt3}\right)$
+  & $\frac1{3\sqrt3}$ & Max \\
+8 & $\left(-\frac1{\sqrt3},-\frac1{\sqrt3},-\frac1{\sqrt3}\right)$
+  & $-\frac1{3\sqrt3}$ & Min \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus, the maximum value is
+\[
+  \boxed{\frac1{3\sqrt3}},
+\]
+which occurs at the points
+\[
+\begin{aligned}
+  &\left(\frac1{\sqrt3},\,\frac1{\sqrt3},\,\frac1{\sqrt3}\right),
+  &&\left(-\frac1{\sqrt3},\,-\frac1{\sqrt3},\,\frac1{\sqrt3}\right),\\
+  &\left(-\frac1{\sqrt3},\,\frac1{\sqrt3},\,-\frac1{\sqrt3}\right),
+  &&\left(\frac1{\sqrt3},\,-\frac1{\sqrt3},\,-\frac1{\sqrt3}\right).
+\end{aligned}
+\]
+The minimum value is
+\[
+  \boxed{-\frac1{3\sqrt3}},
+\]
+which occurs at the points
+\[
+\begin{aligned}
+  &\left(-\frac1{\sqrt3},\,\frac1{\sqrt3},\,\frac1{\sqrt3}\right),
+  &&\left(\frac1{\sqrt3},\,-\frac1{\sqrt3},\,\frac1{\sqrt3}\right),\\
+  &\left(\frac1{\sqrt3},\,\frac1{\sqrt3},\,-\frac1{\sqrt3}\right),
+  &&\left(-\frac1{\sqrt3},\,-\frac1{\sqrt3},\,-\frac1{\sqrt3}\right).
+\end{aligned}
+\]
+\end{answerbox}
+
+\clearpage
+\section{Optimization Problem Using Lagrange Multipliers}
+
+\begin{examplebox}{Example 03: Optimization Problem}
+Use the method of Lagrange multipliers to find the dimensions of a rectangle
+with perimeter $p$ and maximum area.
+\end{examplebox}
+
+\begin{answerbox}
+Let
+{\small
+\[
+  x=\text{length of the rectangle},\qquad
+  y=\text{width of the rectangle},\qquad
+  A=\text{area of the rectangle}.
+\]
+}
+
+We want to maximize
+\[
+  A=xy
+\]
+on the line segment
+\[
+  2x+2y=p,\qquad 0\leq x,y, \tag{7}
+\]
+which corresponds to the perimeter constraint. This line segment is a closed
+and bounded set, and since $f(x,y)=xy$ is a continuous function, it follows from
+the Extreme-Value Theorem (Theorem 13.8.3) that $f$ has an absolute maximum on
+this segment. This absolute maximum must also be a constrained relative maximum
+since $f$ is $0$ at the endpoints of the segment and positive elsewhere on the
+segment.
+
+If
+\[
+  f(x,y)=xy
+  \qquad\text{and}\qquad
+  g(x,y)=2x+2y,
+\]
+then
+\[
+  \nabla f=y\ihat+x\jhat
+  \qquad\text{and}\qquad
+  \nabla g=2\ihat+2\jhat.
+\]
+
+Noting that $\nabla g\neq\bm{0}$, the Lagrange multiplier condition gives
+\[
+  \nabla f=\lambda\nabla g.
+\]
+Therefore, at a constrained relative maximum,
+\[
+  y\ihat+x\jhat=\lambda\bigl(2\ihat+2\jhat\bigr).
+\]
+This is equivalent to the two equations
+\[
+  y=2\lambda
+  \qquad\text{and}\qquad
+  x=2\lambda.
+\]
+
+Eliminating $\lambda$ from these equations, we obtain
+\[
+  x=y,
+\]
+which shows that the rectangle is actually a square. Using this condition and
+the constraint (7), we obtain
+\begin{align*}
+  2x+2y&=p,\\
+  2x+2x&=p,\\
+  4x&=p,\\
+  x&=\frac{p}{4}.
+\end{align*}
+Since $x=y$,
+\[
+  y=\frac{p}{4}.
+\]
+
+Thus, the rectangle with perimeter $p$ and maximum area is a square with
+dimensions
+\[
+  \boxed{x=\frac{p}{4},\qquad y=\frac{p}{4}}.
+\]
+\end{answerbox}
+
+\vspace{0.8em}
+\begin{examplebox}{Example 04: Optimization Problem}
+Find the points on the sphere
+\[
+  x^2+y^2+z^2=36
+\]
+that are closest to and farthest from the point $(1,2,2)$.
+\end{examplebox}
+\begin{answerbox}
+To avoid radicals, we find the points on the sphere that minimize and maximize
+the \emph{square} of the distance to $(1,2,2)$. Thus, we want to find the
+relative extrema of
+\[
+  f(x,y,z)=(x-1)^2+(y-2)^2+(z-2)^2
+\]
+subject to the constraint
+\[
+  x^2+y^2+z^2=36. \tag{8}
+\]
+
+If we let
+\[
+  g(x,y,z)=x^2+y^2+z^2,
+\]
+then
+\[
+  \nabla g=2x\ihat+2y\jhat+2z\khat.
+\]
+Thus, $\nabla g=\bm{0}$ if and only if $x=y=z=0$. It follows that
+$\nabla g\neq\bm{0}$ at every point of the sphere (8), and hence the
+constrained relative extrema must occur at points where
+\[
+  \nabla f(x,y,z)=\lambda\nabla g(x,y,z).
+\]
+That is,
+\[
+  2(x-1)\ihat+2(y-2)\jhat+2(z-2)\khat
+  =\lambda\bigl(2x\ihat+2y\jhat+2z\khat\bigr),
+\]
+which leads to the equations
+\[
+  2(x-1)=2x\lambda,\qquad
+  2(y-2)=2y\lambda,\qquad
+  2(z-2)=2z\lambda. \tag{9}
+\]
+
+We may assume that $x$, $y$, and $z$ are nonzero, since $x=0$ does not satisfy
+the first equation, $y=0$ does not satisfy the second equation, and $z=0$ does
+not satisfy the third equation. Thus, equation (9) can be rewritten as
+\[
+  \frac{x-1}{x}=\lambda,\qquad
+  \frac{y-2}{y}=\lambda,\qquad
+  \frac{z-2}{z}=\lambda.
+\]
+
+The first two equations imply that
+\[
+  \frac{x-1}{x}=\frac{y-2}{y},
+\]
+from which it follows that
+\[
+  y=2x. \tag{10}
+\]
+Similarly, the first and third equations imply that
+\[
+  z=2x. \tag{11}
+\]
+
+Substituting (10) and (11) into the constraint equation (8), we obtain
+\begin{align*}
+  x^2+(2x)^2+(2x)^2&=36,\\
+  9x^2&=36,\\
+  x&=\pm2.
+\end{align*}
+Substituting these values into (10) and (11) yields the two points
+\[
+  (2,4,4)
+  \qquad\text{and}\qquad
+  (-2,-4,-4).
+\]
+
+Now,
+\[
+  f(2,4,4)=9
+  \qquad\text{and}\qquad
+  f(-2,-4,-4)=81.
+\]
+Therefore,
+\[
+  \boxed{(2,4,4)\text{ is the closest point}}
+\]
+and
+\[
+  \boxed{(-2,-4,-4)\text{ is the farthest point}}.
+\]
+\end{answerbox}
+
+\vspace{0.8em}
+\begin{examplebox}{Example 05: Optimization Problem}
+Use Lagrange multipliers to determine the dimensions of a rectangular box,
+open at the top, having a volume of $32\,\text{ft}^3$, and requiring the least
+amount of material for its construction.
+\end{examplebox}
+
+\begin{answerbox}
+Let $x$ and $y$ be the dimensions of the base and let $z$ be the height. Since
+the box is open at the top, the problem is to minimize the surface area
+\[
+  S=xy+2xz+2yz
+\]
+subject to the volume constraint
+\[
+  xyz=32. \tag{12}
+\]
+
+If we let
+\[
+  f(x,y,z)=xy+2xz+2yz
+  \qquad\text{and}\qquad
+  g(x,y,z)=xyz,
+\]
+then
+\begin{align*}
+  \nabla f&=(y+2z)\ihat+(x+2z)\jhat+(2x+2y)\khat,\\
+  \nabla g&=yz\ihat+xz\jhat+xy\khat.
+\end{align*}
+It follows that $\nabla g\neq\bm{0}$ at any point on the surface $xyz=32$,
+since $x$, $y$, and $z$ are all nonzero on this surface. Thus, at a constrained
+relative extremum we must have $\nabla f=\lambda\nabla g$; that is,
+\[
+  (y+2z)\ihat+(x+2z)\jhat+(2x+2y)\khat
+  =\lambda\bigl(yz\ihat+xz\jhat+xy\khat\bigr).
+\]
+
+This condition yields the three equations
+\[
+  y+2z=\lambda yz,
+  \qquad
+  x+2z=\lambda xz,
+  \qquad
+  2x+2y=\lambda xy.
+\]
+Because $x$, $y$, and $z$ are nonzero, these equations can be rewritten as
+\[
+  \frac{1}{z}+\frac{2}{y}=\lambda,
+  \qquad
+  \frac{1}{z}+\frac{2}{x}=\lambda,
+  \qquad
+  \frac{2}{y}+\frac{2}{x}=\lambda.
+\]
+
+From the first two equations,
+\[
+  y=x. \tag{13}
+\]
+From the first and third equations,
+\[
+  z=\frac{1}{2}x. \tag{14}
+\]
+Substituting (13) and (14) into the volume constraint (12) yields
+\[
+  \frac{1}{2}x^3=32.
+\]
+This equation, together with (13) and (14), yields
+\[
+  x=4,\qquad y=4,\qquad z=2.
+\]
+Therefore, the open-top rectangular box requiring the least amount of material
+has dimensions
+\[
+  \boxed{4\,\text{ft}\times4\,\text{ft}\times2\,\text{ft}},
+\]
+where the base is $4\,\text{ft}\times4\,\text{ft}$ and the height is
+$2\,\text{ft}$.
+\end{answerbox}
+
+\clearpage
+\section{Problem Set}
+
+Use Lagrange multipliers to find the maximum and minimum values of $f$ subject
+to the given constraint. Also, find the points at which these extreme values
+occur.
+
+\begin{enumerate}[
+  label=\textbf{\arabic*.},
+  start=1,
+  leftmargin=2.4em,
+  itemsep=0.8em,
+  topsep=0.6em
+]
+  \item $f(x,y)=xy$; \quad $4x^2+8y^2=16$
+
+  \item $f(x,y)=x^2-y^2$; \quad $x^2+y^2=25$
+
+  \item $f(x,y)=4x^3+y^2$; \quad $2x^2+y^2=1$
+
+  \item $f(x,y)=x-3y-1$; \quad $x^2+3y^2=16$
+
+  \item $f(x,y,z)=2x+y-2z$; \quad $x^2+y^2+z^2=4$
+
+  \item $f(x,y,z)=3x+6y+2z$; \quad $2x^2+4y^2+z^2=70$
+
+  \item $f(x,y,z)=xyz$; \quad $x^2+y^2+z^2=1$
+
+  \item $f(x,y,z)=x^4+y^4+z^4$; \quad $x^2+y^2+z^2=1$
+\end{enumerate}
+
+\end{document}

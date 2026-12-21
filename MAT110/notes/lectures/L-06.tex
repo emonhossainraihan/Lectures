@@ -1,0 +1,832 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\allowdisplaybreaks
+
+\definecolor{defblue}{RGB}{20,82,160}
+\definecolor{defbluebg}{RGB}{232,242,255}
+\definecolor{exgreen}{RGB}{20,120,70}
+\definecolor{exgreenbg}{RGB}{236,250,240}
+
+\newtcolorbox{definitionbox}[1][]{
+  enhanced,breakable,
+  colback=defbluebg,colframe=defblue,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{theorembox}[1][]{
+  enhanced,breakable,
+  colback=defbluebg,colframe=defblue,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,
+  colback=exgreenbg,colframe=exgreen,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{backgroundbox}[1][]{
+  enhanced,breakable,
+  colback=exgreenbg,colframe=exgreen,
+  coltitle=white,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.9pt,
+  left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+
+\newenvironment{answer}{\par\medskip\noindent\textbf{Answer.}\par\smallskip}{\par\medskip}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\diff}[2]{\dfrac{d#1}{d#2}}
+\newcommand{\difftwo}[2]{\dfrac{d^2#1}{d#2^2}}
+\newcommand{\dn}[3]{\dfrac{d^{#1}#2}{d#3^{#1}}}
+\newcommand{\yn}{y_n}
+
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+
+\title{\bfseries MAT 110 -- Lecture 06\\Logarithmic Differentiation, Parametric Differentiation, and Recurrence Relations}
+\author{\textbf{Emon Hossain}\\Lecturer, MPS.\\BRAC University}
+\date{}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\pagenumbering{roman}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.5cm}
+
+{\Large\bfseries MAT 110\\[0.35cm]}
+{\Huge\bfseries Lecture 06\\[0.45cm]}
+{\LARGE\bfseries $n^{th}$ derivatives, Leibnitz formula \par}
+
+\vfill
+
+\vspace{30pt}
+\begin{tcolorbox}[enhanced,width=0.72\textwidth,colback=white,colframe=defblue,arc=2mm,boxrule=0.9pt]
+\centering
+{\Large\bfseries Emon Hossain}\\[2mm]
+{\large Lecturer, MPS.}\\[2mm]
+{\large BRAC University}
+\end{tcolorbox}
+
+\vspace*{2.5cm}
+\end{titlepage}
+
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+%--------------------------------------------------------
+\section{Some Useful $n$th Derivative}
+
+\begin{examplebox}[Example 01: $n$th derivative of $e^{ax}$]
+Find the $n$th derivative of
+\[
+y=e^{ax}.
+\]
+\end{examplebox}
+
+\begin{answer}
+Let
+\[
+y=e^{ax}.
+\]
+First derivative:
+\[
+y_1=\frac{dy}{dx}=ae^{ax}.
+\]
+Second derivative:
+\[
+y_2=\frac{d}{dx}(y_1)=\frac{d}{dx}\left(ae^{ax}\right)
+=a\cdot ae^{ax}=a^2e^{ax}.
+\]
+Third derivative:
+\[
+y_3=\frac{d}{dx}(y_2)=\frac{d}{dx}\left(a^2e^{ax}\right)
+=a^2\cdot ae^{ax}=a^3e^{ax}.
+\]
+Continuing this pattern,
+\[
+\boxed{
+y_n=\frac{d^n}{dx^n}\left(e^{ax}\right)=a^ne^{ax}
+}.
+\]
+\end{answer}
+
+\begin{examplebox}[Example 02: $n$th derivative of $\sin(ax+b)$]
+Find the $n$th derivative of
+\[
+y=\sin(ax+b).
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=\sin(ax+b).
+\]
+First derivative:
+\[
+y_1=a\cos(ax+b).
+\]
+Since
+\[
+\cos\theta=\sin\left(\theta+\frac{\pi}{2}\right),
+\]
+we may write
+\[
+y_1=a\sin\left(ax+b+\frac{\pi}{2}\right).
+\]
+Second derivative:
+\[
+y_2=a^2\sin\left(ax+b+\frac{2\pi}{2}\right).
+\]
+Third derivative:
+\[
+y_3=a^3\sin\left(ax+b+\frac{3\pi}{2}\right).
+\]
+Therefore, continuing the pattern,
+\[
+\boxed{
+y_n=\frac{d^n}{dx^n}\sin(ax+b)
+=a^n\sin\left(ax+b+\frac{n\pi}{2}\right)
+}.
+\]
+\end{answer}
+
+\begin{theorembox}[$n$th derivative of $(ax+b)^m$]
+If
+\[
+y=(ax+b)^m,
+\]
+then the $n$th derivative is
+\[
+y_n=\frac{d^n}{dx^n}(ax+b)^m.
+\]
+For positive integer $m$,
+\[
+\boxed{
+y_n=\frac{m!}{(m-n)!}a^n(ax+b)^{m-n}
+},
+\qquad 0\le n\le m.
+\]
+If $n>m$, then
+\[
+\boxed{y_n=0}.
+\]
+In particular, if $m=-1$, then
+\[
+\boxed{
+\frac{d^n}{dx^n}(ax+b)^{-1}
+=
+\frac{(-1)^n n!a^n}{(ax+b)^{n+1}}
+}.
+\]
+\end{theorembox}
+
+\section{Leibnitz Theorem}
+\begin{theorembox}[Leibnitz theorem]
+Leibnitz theorem is a generalization of the product rule. If $u=u(x)$ and $v=v(x)$ are differentiable $n$ times, then
+\[
+\frac{d^n}{dx^n}(uv)
+=
+\sum_{k=0}^{n}
+\binom{n}{k}
+\frac{d^ku}{dx^k}
+\frac{d^{\,n-k}v}{dx^{\,n-k}}.
+\]
+Equivalently, if
+\[
+u_r=\frac{d^ru}{dx^r},
+\qquad
+v_r=\frac{d^rv}{dx^r},
+\]
+then
+\[
+(uv)_n
+=
+uv_n+\binom{n}{1}u_1v_{n-1}
++\binom{n}{2}u_2v_{n-2}
++\binom{n}{3}u_3v_{n-3}
++\cdots+u_nv.
+\]
+
+Here,
+\[
+\binom{n}{1}=n,
+\qquad
+\binom{n}{2}=\frac{n(n-1)}{2!},
+\qquad
+\binom{n}{3}=\frac{n(n-1)(n-2)}{3!},
+\]
+and in general,
+\[
+\binom{n}{r}
+=
+\frac{n(n-1)(n-2)\cdots(n-r+1)}{r!}.
+\]
+Thus,
+\[
+(uv)_n
+=
+uv_n
++n u_1v_{n-1}
++\frac{n(n-1)}{2!}u_2v_{n-2}
++\frac{n(n-1)(n-2)}{3!}u_3v_{n-3}
++\cdots+u_nv.
+\]
+\end{theorembox}
+\newpage
+\begin{backgroundbox}[Special cases]
+For $n=1$, Leibnitz theorem gives the ordinary product rule:
+\[
+(uv)'=uv'+u'v.
+\]
+For $n=2$,
+\[
+(uv)''=uv''+2u'v'+u''v.
+\]
+\end{backgroundbox}
+
+\section{Applications of Leibnitz Theorem}
+
+\begin{examplebox}[Example 03: Using Leibnitz theorem]
+Evaluate
+\[
+\frac{d^n}{dx^n}\left(x^2e^{ax}\right)
+\]
+using Leibnitz theorem.
+\end{examplebox}
+
+\begin{answer}
+Let
+\[
+u=x^2,
+\qquad
+v=e^{ax}.
+\]
+Then
+\[
+u=x^2,
+\qquad
+u_1=2x,
+\qquad
+u_2=2,
+\qquad
+u_3=0,
+\]
+and all higher derivatives of $u$ are zero. Also,
+\[
+v=e^{ax},
+\qquad
+v_1=ae^{ax},
+\qquad
+v_2=a^2e^{ax},
+\qquad
+\ldots,
+\qquad
+v_n=a^ne^{ax}.
+\]
+
+By Leibnitz theorem,
+\[
+(uv)_n
+=
+uv_n+\binom{n}{1}u_1v_{n-1}
++\binom{n}{2}u_2v_{n-2}
++\binom{n}{3}u_3v_{n-3}
++\cdots+u_nv.
+\]
+Since
+\[
+u_3=u_4=\cdots=0,
+\]
+only the first three terms remain. Therefore,
+\[
+\frac{d^n}{dx^n}\left(x^2e^{ax}\right)
+=
+uv_n+\binom{n}{1}u_1v_{n-1}
++\binom{n}{2}u_2v_{n-2}.
+\]
+Now substituting the values,
+\[
+\frac{d^n}{dx^n}\left(x^2e^{ax}\right)
+=
+x^2\left(a^ne^{ax}\right)
++\binom{n}{1}(2x)\left(a^{n-1}e^{ax}\right)
++\binom{n}{2}(2)\left(a^{n-2}e^{ax}\right).
+\]
+Since
+\[
+\binom{n}{1}=n,
+\qquad
+\binom{n}{2}=\frac{n(n-1)}{2},
+\]
+we get
+\[
+\frac{d^n}{dx^n}\left(x^2e^{ax}\right)
+=
+a^nx^2e^{ax}
++2na^{n-1}xe^{ax}
++n(n-1)a^{n-2}e^{ax}.
+\]
+Hence,
+\[
+\boxed{
+\frac{d^n}{dx^n}\left(x^2e^{ax}\right)
+=
+e^{ax}\left(a^nx^2+2na^{n-1}x+n(n-1)a^{n-2}\right)
+}.
+\]
+\end{answer}
+
+\begin{examplebox}[Example 04: Proving a recurrence relation]
+If
+\[
+y=\log\left(x+\sqrt{1+x^2}\right),
+\]
+prove that
+\[
+(1+x^2)y_{n+2}+(2n+1)xy_{n+1}+n^2y_n=0.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=\log\left(x+\sqrt{1+x^2}\right).
+\]
+First compute $y_1$:
+\[
+y_1
+=
+\frac{d}{dx}\log\left(x+\sqrt{1+x^2}\right)
+=
+\frac{1}{x+\sqrt{1+x^2}}
+\left(1+\frac{x}{\sqrt{1+x^2}}\right).
+\]
+Now,
+\[
+1+\frac{x}{\sqrt{1+x^2}}
+=
+\frac{\sqrt{1+x^2}+x}{\sqrt{1+x^2}}.
+\]
+Therefore,
+\[
+y_1
+=
+\frac{1}{x+\sqrt{1+x^2}}
+\cdot
+\frac{x+\sqrt{1+x^2}}{\sqrt{1+x^2}}
+=
+\frac{1}{\sqrt{1+x^2}}.
+\]
+So,
+\[
+\sqrt{1+x^2}\,y_1=1.
+\]
+Squaring both sides,
+\[
+(1+x^2)y_1^2=1.
+\]
+Differentiating both sides with respect to $x$,
+\[
+\frac{d}{dx}\left\{(1+x^2)y_1^2\right\}=0.
+\]
+Using the product rule and chain rule,
+\[
+2xy_1^2+(1+x^2)2y_1y_2=0.
+\]
+Dividing by $2y_1$, we get
+\[
+xy_1+(1+x^2)y_2=0.
+\]
+Therefore,
+\[
+(1+x^2)y_2+xy_1=0. \tag{1}
+\]
+
+Now differentiate equation (1) $n$ times with respect to $x$:
+\[
+\frac{d^n}{dx^n}\left\{(1+x^2)y_2\right\}
++
+\frac{d^n}{dx^n}\left\{xy_1\right\}
+=0.
+\]
+
+By Leibnitz theorem,
+\[
+\frac{d^n}{dx^n}\left\{(1+x^2)y_2\right\}
+=
+(1+x^2)y_{n+2}
++\binom{n}{1}(2x)y_{n+1}
++\binom{n}{2}(2)y_n.
+\]
+Thus,
+\[
+\frac{d^n}{dx^n}\left\{(1+x^2)y_2\right\}
+=
+(1+x^2)y_{n+2}
++2nxy_{n+1}
++n(n-1)y_n. \tag{2}
+\]
+
+Again, by Leibnitz theorem,
+\[
+\frac{d^n}{dx^n}\left\{xy_1\right\}
+=
+xy_{n+1}+ny_n. \tag{3}
+\]
+
+Substituting (2) and (3), we get
+\[
+(1+x^2)y_{n+2}
++2nxy_{n+1}
++n(n-1)y_n
++xy_{n+1}
++ny_n
+=0.
+\]
+Combining like terms,
+\[
+(1+x^2)y_{n+2}
++(2n+1)xy_{n+1}
++\{n(n-1)+n\}y_n
+=0.
+\]
+Since
+\[
+n(n-1)+n=n^2,
+\]
+we obtain
+\[
+\boxed{
+(1+x^2)y_{n+2}
++(2n+1)xy_{n+1}
++n^2y_n=0
+}.
+\]
+Hence proved.
+\end{answer}
+
+\section{Recurrence Relations for $n$th Derivatives}
+
+\begin{definitionbox}[Notation]
+If
+\[
+y=y(x),
+\]
+then
+\[
+y_1=\frac{dy}{dx},
+\qquad
+y_2=\frac{d^2y}{dx^2},
+\qquad
+y_n=\frac{d^ny}{dx^n}.
+\]
+That means $y_n$ denotes the $n$th derivative of $y$ with respect to $x$.
+\end{definitionbox}
+
+\begin{backgroundbox}[Method for proving recurrence relations]
+To prove a recurrence relation involving $y_n$, we usually follow these steps:
+\begin{enumerate}
+    \item Start from the given function $y$.
+    \item Find a simple differential equation involving $y_1$ and $y_2$.
+    \item Differentiate that equation $n$ times.
+    \item Use Leibnitz theorem to expand the derivatives of products.
+    \item Simplify to obtain the required recurrence relation.
+\end{enumerate}
+\end{backgroundbox}
+
+\begin{examplebox}[Example 05: Recurrence relation for $y=\tan^{-1}x$]
+If
+\[
+y=\tan^{-1}x,
+\]
+then show that
+\[
+\boxed{
+(1+x^2)y_{n+2}
++2(n+1)xy_{n+1}
++n(n+1)y_n=0
+}.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=\tan^{-1}x.
+\]
+Then
+\[
+y_1=\frac{1}{1+x^2}.
+\]
+So,
+\[
+(1+x^2)y_1=1.
+\]
+Differentiating both sides with respect to $x$,
+\[
+\frac{d}{dx}\left\{(1+x^2)y_1\right\}
+=
+\frac{d}{dx}(1).
+\]
+Thus,
+\[
+(1+x^2)y_2+2xy_1=0. \tag{1}
+\]
+
+Now differentiate equation (1) $n$ times with respect to $x$:
+\[
+\frac{d^n}{dx^n}\left\{(1+x^2)y_2+2xy_1\right\}=0.
+\]
+Therefore,
+\[
+\frac{d^n}{dx^n}\left\{(1+x^2)y_2\right\}
++
+2\frac{d^n}{dx^n}\left\{xy_1\right\}
+=0. \tag{2}
+\]
+
+Using Leibnitz theorem,
+\[
+\frac{d^n}{dx^n}\left\{(1+x^2)y_2\right\}
+=
+(1+x^2)y_{n+2}
++\binom{n}{1}(2x)y_{n+1}
++\binom{n}{2}(2)y_n.
+\]
+So,
+\[
+\frac{d^n}{dx^n}\left\{(1+x^2)y_2\right\}
+=
+(1+x^2)y_{n+2}
++2nxy_{n+1}
++n(n-1)y_n. \tag{3}
+\]
+
+Again,
+\[
+\frac{d^n}{dx^n}\left\{xy_1\right\}
+=
+xy_{n+1}+ny_n. \tag{4}
+\]
+
+Substituting (3) and (4) into (2), we get
+\[
+(1+x^2)y_{n+2}
++2nxy_{n+1}
++n(n-1)y_n
++2(xy_{n+1}+ny_n)
+=0.
+\]
+Therefore,
+\[
+(1+x^2)y_{n+2}
++(2n+2)xy_{n+1}
++\{n(n-1)+2n\}y_n
+=0.
+\]
+Since
+\[
+2n+2=2(n+1),
+\qquad
+n(n-1)+2n=n(n+1),
+\]
+we obtain
+\[
+\boxed{
+(1+x^2)y_{n+2}
++2(n+1)xy_{n+1}
++n(n+1)y_n=0
+}.
+\]
+Hence proved.
+\end{answer}
+
+\begin{examplebox}[Example 06: Recurrence relation for $y=(\cos^{-1}x)^2$]
+If
+\[
+y=(\cos^{-1}x)^2,
+\]
+then show that
+\[
+\boxed{
+(1-x^2)y_{n+2}
+-(2n+1)xy_{n+1}
+-n^2y_n=0
+}.
+\]
+\end{examplebox}
+
+\begin{answer}
+Given
+\[
+y=(\cos^{-1}x)^2.
+\]
+Differentiating with respect to $x$,
+\[
+y_1
+=
+2\cos^{-1}x\cdot\frac{-1}{\sqrt{1-x^2}}.
+\]
+So,
+\[
+y_1
+=
+-\frac{2\cos^{-1}x}{\sqrt{1-x^2}}.
+\]
+Hence,
+\[
+\sqrt{1-x^2}\,y_1=-2\cos^{-1}x.
+\]
+Squaring both sides,
+\[
+(1-x^2)y_1^2=4(\cos^{-1}x)^2.
+\]
+Since
+\[
+y=(\cos^{-1}x)^2,
+\]
+we have
+\[
+(1-x^2)y_1^2=4y.
+\]
+Differentiating both sides with respect to $x$,
+\[
+\frac{d}{dx}\left\{(1-x^2)y_1^2\right\}
+=
+\frac{d}{dx}(4y).
+\]
+Using product rule and chain rule,
+\[
+(-2x)y_1^2+(1-x^2)2y_1y_2=4y_1.
+\]
+Dividing by $2y_1$,
+\[
+-xy_1+(1-x^2)y_2=2.
+\]
+Therefore,
+\[
+(1-x^2)y_2-xy_1-2=0. \tag{1}
+\]
+
+Now differentiate equation (1) $n$ times with respect to $x$, where $n\geq 1$:
+\[
+\frac{d^n}{dx^n}\left\{(1-x^2)y_2\right\}
+-
+\frac{d^n}{dx^n}\left\{xy_1\right\}
+-
+\frac{d^n}{dx^n}(2)
+=0.
+\]
+Since
+\[
+\frac{d^n}{dx^n}(2)=0
+\qquad (n\geq 1),
+\]
+we get
+\[
+\frac{d^n}{dx^n}\left\{(1-x^2)y_2\right\}
+-
+\frac{d^n}{dx^n}\left\{xy_1\right\}
+=0. \tag{2}
+\]
+
+Using Leibnitz theorem,
+\[
+\frac{d^n}{dx^n}\left\{(1-x^2)y_2\right\}
+=
+(1-x^2)y_{n+2}
++\binom{n}{1}(-2x)y_{n+1}
++\binom{n}{2}(-2)y_n.
+\]
+So,
+\[
+\frac{d^n}{dx^n}\left\{(1-x^2)y_2\right\}
+=
+(1-x^2)y_{n+2}
+-2nxy_{n+1}
+-n(n-1)y_n. \tag{3}
+\]
+
+Also,
+\[
+\frac{d^n}{dx^n}\left\{xy_1\right\}
+=
+xy_{n+1}+ny_n. \tag{4}
+\]
+
+Substituting (3) and (4) into (2), we get
+\[
+(1-x^2)y_{n+2}
+-2nxy_{n+1}
+-n(n-1)y_n
+-(xy_{n+1}+ny_n)
+=0.
+\]
+Thus,
+\[
+(1-x^2)y_{n+2}
+-(2n+1)xy_{n+1}
+-\{n(n-1)+n\}y_n
+=0.
+\]
+Since
+\[
+n(n-1)+n=n^2,
+\]
+we obtain
+\[
+\boxed{
+(1-x^2)y_{n+2}
+-(2n+1)xy_{n+1}
+-n^2y_n=0
+}.
+\]
+Hence proved.
+\end{answer}
+%------------------------------------------------
+\section{Practice: Successive Differentiation and Leibniz's Theorem}
+
+%--------------------------------------------
+\subsection{Successive Differentiation}
+
+\begin{examplebox}[Practice A: Find the $n$th derivative]
+Find the $n$th derivative of the following functions:
+\begin{enumerate}
+    \item $y=x^n$.
+    \item $y=(ax+b)^n$.
+    \item $y=\ln(ax+b)$.
+    \item $y=\dfrac{1}{x+a}$.
+    \item $y=e^{ax}$.
+    \item $y=\sin(ax+b)$.
+    \item $y=\cos(ax+b)$.
+\end{enumerate}
+\end{examplebox}
+
+%------------------------------------------------
+\subsection{Leibnitz's Theorem}
+
+\begin{backgroundbox}[Practice problems on Leibnitz's theorem]
+Use Leibnitz's theorem and successive differentiation to prove the following results.
+\end{backgroundbox}
+\begin{enumerate}
+    \item If $y=\tan^{-1}x$, then show that
+    $(1+x^2)y_{n+2}+2(n+1)xy_{n+1}+n(n+1)y_n=0.$
+
+    \item If $y=\cot^{-1}x$, then show that
+    $(1+x^2)y_{n+2}+2(n+1)xy_{n+1}+n(n+1)y_n=0.$
+
+    \item If $y\sqrt{1-x^2}=\sin^{-1}x$, then show that
+    $(1-x^2)y_{n+1}-(2n+1)xy_n-n^2y_{n-1}=0.$
+
+    \item If $y=e^{\tan^{-1}x}$, then show that
+    $(1+x^2)y_{n+2}+\{2nx+2x-1\}y_{n+1}+n(n+1)y_n=0.$
+
+    \item If $y=e^{m\sin^{-1}x}$, then show that
+    $(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-(n^2+m^2)y_n=0.$
+
+    \item If $y=(\sin^{-1}x)^2$, then show that
+    $(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-n^2y_n=0.$
+
+    \item If $\ln y=a\sin^{-1}x$, then show that
+    $(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-(n^2+a^2)y_n=0.$
+
+    \item If $y=e^{m\cos^{-1}x}$, then show that
+    $(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-(n^2+m^2)y_n=0.$
+
+    \item If $\ln y=\tan^{-1}x$, then show that
+    $(1+x^2)y_{n+2}+\{2nx+2x-1\}y_{n+1}+n(n+1)y_n=0.$
+
+    \item If $y=(\cos^{-1}x)^2$, then show that
+    $(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-n^2y_n=0.$
+
+    \item If $\ln y=m\cos^{-1}x$, then show that
+    $(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-(n^2+m^2)y_n=0.$
+
+    \item If $x=\tan(\ln y)$, then show that
+    $(1+x^2)y_{n+2}+\{2nx+2x-1\}y_{n+1}+n(n+1)y_n=0.$
+\end{enumerate}
+
+%------------------------------------------------
+
+\end{document}

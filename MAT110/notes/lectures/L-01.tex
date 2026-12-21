@@ -1,0 +1,783 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.82in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{mathptmx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{booktabs,array,multicol}
+\usepackage{fancyhdr,lastpage}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\pgfplotsset{compat=1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{2}
+
+\definecolor{bracblue}{HTML}{005A8B}
+\definecolor{defblue}{HTML}{EAF4FB}
+\definecolor{defborder}{HTML}{2878A5}
+\definecolor{examplegreen}{HTML}{EAF7EA}
+\definecolor{exampleborder}{HTML}{2E8B57}
+\definecolor{softgray}{HTML}{F4F5F7}
+\definecolor{accentred}{HTML}{A32020}
+
+\newtcolorbox{definitionbox}[1][]{
+  enhanced,breakable,colback=defblue,colframe=defborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,colback=examplegreen,colframe=exampleborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+\newtcolorbox{solutionbox}{
+  enhanced,breakable,colback=white,colframe=black!35,
+  boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=Solution
+}
+\newtcolorbox{homeworkbox}{
+  enhanced,breakable,colback=softgray,colframe=black!55,
+  boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=Homework
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small MAT110: Differential Calculus and Co-ordinate Geometry}
+\rhead{\small Lecture 01}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\pagenumbering{gobble}
+
+%--------------------------- Title page ---------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.25cm}
+{\color{bracblue}\rule{\textwidth}{1.5pt}}\\[1.0cm]
+{\color{bracblue}\Huge\bfseries MAT110}\\[0.3cm]
+{\Large Differential Calculus and Co-ordinate Geometry}\\[1.4cm]
+{\fontsize{28}{34}\selectfont\bfseries Lecture 01}\\[0.4cm]
+{\LARGE\color{bracblue}\bfseries Domain, Range and Limit of a single variable function and Asymptotes  }\\[0.45cm]
+% {\large Domain and Range, Limits, One-Sided Limits, Horizontal and Vertical Asymptotes, and Limit Laws}
+
+\vfill
+\begin{tcolorbox}[width=0.78\textwidth,colback=softgray,colframe=bracblue,
+arc=2mm,boxrule=0.8pt]
+\centering
+{\Large\bfseries Emon Hossain}\\[2mm]
+Lecturer in Mathematics\\
+Department of Mathematics and Physical Sciences\\
+BRAC University
+\end{tcolorbox}
+\vfill
+{\color{bracblue}\rule{\textwidth}{1.5pt}}
+\end{titlepage}
+
+%--------------------------- Contents ---------------------------
+\thispagestyle{empty}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+%--------------------------- Main lecture ---------------------------
+\section{Domain and Range of a Function}
+
+\begin{definitionbox}[Definition: Domain of a Function]
+Let $f$ be a function. The \emph{domain} of $f$ is the set of all admissible input values for which $f(x)$ is defined as a real number. It is written as
+\begin{equation*}
+\operatorname{Dom}(f)=\{x\in\mathbb{R}: f(x)\text{ is defined}\}.
+\end{equation*}
+When finding a domain, we must exclude any value that makes a denominator zero, makes the argument of a logarithm nonpositive, or makes the radicand of an even root negative.
+\end{definitionbox}
+
+\begin{definitionbox}[Definition: Range of a Function]
+The \emph{range} of a function $f$ is the set of all output values produced by the inputs in its domain. It is written as
+\begin{equation*}
+\operatorname{Range}(f)
+=\{f(x):x\in\operatorname{Dom}(f)\}
+=\{y\in\mathbb{R}:y=f(x)\text{ for at least one }x\in\operatorname{Dom}(f)\}.
+\end{equation*}
+Thus, the domain describes the possible inputs, whereas the range describes the attainable outputs.
+\end{definitionbox}
+
+\begin{definitionbox}[Inverse-Function Method for Finding the Range]
+If a function $f$ is one-to-one and has an inverse, then
+\begin{equation*}
+\boxed{\operatorname{Range}(f)=\operatorname{Dom}\!\left(f^{-1}\right).}
+\end{equation*}
+To find the range by this method, write $y=f(x)$, solve the equation for $x$ in terms of $y$, and determine the values of $y$ for which the resulting inverse expression is real and defined. If $f$ is not one-to-one on its full domain, restrict it to suitable one-to-one branches. The union of the domains of the inverse branches gives the range of the original function.
+\end{definitionbox}
+
+\subsection{Worked Calculations}
+
+\begin{examplebox}[Domain and Range Calculation 1]
+Find the domain and range of
+\begin{equation*}
+f(x)=\sqrt{(1-x)^2}=|1-x|.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+For a square-root function, the expression under the radical must be nonnegative. Here,
+\begin{equation*}
+(1-x)^2\geq0
+\end{equation*}
+for every real number $x$, because the square of a real number is always nonnegative. Therefore,
+\begin{equation*}
+\boxed{\operatorname{Dom}(f)=\mathbb{R}.}
+\end{equation*}
+
+% To find the range using inverse branches, first use $\sqrt{u^2}=|u|$:
+% \begin{equation*}
+% y=\sqrt{(1-x)^2}=|1-x|.
+% \end{equation*}
+% The function is not one-to-one on $\mathbb{R}$, so we solve it on its two branches.
+% \begin{itemize}[leftmargin=9mm]
+% \item If $x\leq1$, then $|1-x|=1-x$. Hence
+% \begin{equation*}
+% y=1-x
+% \quad\Longrightarrow\quad
+% x=1-y.
+% \end{equation*}
+% The branch condition $x\leq1$ requires $1-y\leq1$, and therefore $y\geq0$.
+
+% \item If $x\geq1$, then $|1-x|=x-1$. Hence
+% \begin{equation*}
+% y=x-1
+% \quad\Longrightarrow\quad
+% x=1+y.
+% \end{equation*}
+% The branch condition $x\geq1$ again requires $y\geq0$.
+% \end{itemize}
+% Thus the two inverse branches are
+% \begin{equation*}
+% f^{-1}_{1}(y)=1-y,
+% \qquad
+% f^{-1}_{2}(y)=1+y,
+% \end{equation*}
+% and both have domain $[0,\infty)$. Since the domain of the inverse relation is the range of the original function,
+\begin{equation*}
+\boxed{\operatorname{Range}(f)=[0,\infty).}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=10.2cm,height=6.3cm,
+ axis lines=middle,
+ xmin=-3.2,xmax=5.2,
+ ymin=-0.8,ymax=5.2,
+ xlabel={$x$},ylabel={$f(x)$},
+ xtick={-3,-2,-1,0,1,2,3,4,5},
+ ytick={0,1,2,3,4,5},
+ grid=both,minor tick num=1,
+ grid style={gray!15},
+ legend style={at={(0.98,0.97)},anchor=north east,draw=none,fill=white}
+]
+\addplot[very thick,bracblue,domain=-3.2:5.2,samples=120]{abs(1-x)};
+\addlegendentry{$f(x)=|1-x|$}
+\addplot[only marks,mark=*,mark size=2.7pt,accentred] coordinates {(1,0)};
+\node[anchor=north west,accentred] at (axis cs:1,0) {minimum $(1,0)$};
+\addplot[dashed,exampleborder] coordinates {(-3.2,0) (5.2,0)};
+\node[anchor=south west,exampleborder] at (axis cs:3.1,0) {range boundary $y=0$};
+\end{axis}
+\end{tikzpicture}
+
+\small The graph is defined for every $x\in\mathbb{R}$ and all its points lie on or above the line $y=0$.
+\end{center}
+\end{solutionbox}
+
+\begin{examplebox}[Domain and Range Calculation 2]
+Find the domain and range of
+\begin{equation*}
+f(x)=\sin^2 x.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+The sine function is defined for every real number. Squaring it introduces no further restriction. Hence,
+\begin{equation*}
+\boxed{\operatorname{Dom}(f)=\mathbb{R}.}
+\end{equation*}
+
+The function $\sin^2x$ is periodic and is not one-to-one on $\mathbb{R}$. Restrict it to the principal branch
+\begin{equation*}
+x\in\left[0,\frac{\pi}{2}\right],
+\end{equation*}
+where it is one-to-one. Set
+\begin{equation*}
+y=\sin^2x.
+\end{equation*}
+On this branch, $\sin x\geq0$, so
+\begin{equation*}
+\sin x=\sqrt{y}
+\quad\Longrightarrow\quad
+x=\sin^{-1}(\sqrt{y}).
+\end{equation*}
+The inverse expression is real precisely when
+\begin{equation*}
+0\leq\sqrt{y}\leq1,
+\end{equation*}
+which is equivalent to
+\begin{equation*}
+0\leq y\leq1.
+\end{equation*}
+Therefore,
+\begin{equation*}
+\operatorname{Dom}\!\left(f^{-1}\right)=[0,1].
+\end{equation*}
+Although the original function repeats periodically outside the principal branch, it produces no additional output values. Hence,
+\begin{equation*}
+\boxed{\operatorname{Range}(f)=[0,1].}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=11cm,height=6.2cm,
+ axis lines=middle,
+ xmin=-6.6,xmax=6.6,
+ ymin=-0.35,ymax=1.4,
+ xlabel={$x$},ylabel={$f(x)$},
+ xtick={-6.2832,-4.7124,-3.1416,-1.5708,0,1.5708,3.1416,4.7124,6.2832},
+ xticklabels={$-2\pi$,$-\frac{3\pi}{2}$,$-\pi$,$-\frac{\pi}{2}$,$0$,
+ $\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+ ytick={0,0.5,1},
+ grid=both,minor y tick num=1,
+ grid style={gray!15},
+ legend style={at={(0.98,0.97)},anchor=north east,draw=none,fill=white}
+]
+\addplot[very thick,bracblue,domain=-6.6:6.6,samples=300]{sin(deg(x))^2};
+\addlegendentry{$f(x)=\sin^2x$}
+\addplot[dashed,exampleborder] coordinates {(-6.6,0) (6.6,0)};
+\addplot[dashed,accentred] coordinates {(-6.6,1) (6.6,1)};
+\node[anchor=south east,exampleborder] at (axis cs:6.4,0) {$y=0$};
+\node[anchor=south east,accentred] at (axis cs:6.4,1) {$y=1$};
+\end{axis}
+\end{tikzpicture}
+
+\small The periodic graph is defined for all real $x$ and remains between $y=0$ and $y=1$, inclusive.
+\end{center}
+\end{solutionbox}
+
+\begin{examplebox}[Domain and Range Calculation 3]
+Find the domain and range of
+\begin{equation*}
+f(x)=\ln(x^2).
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+The natural logarithm $\ln u$ is defined only when $u>0$. Therefore, we require
+\begin{equation*}
+x^2>0.
+\end{equation*}
+This inequality holds precisely when $x\ne0$. Hence,
+\begin{equation*}
+\boxed{\operatorname{Dom}(f)=\mathbb{R}\setminus\{0\}=(-\infty,0)\cup(0,\infty).}
+\end{equation*}
+
+The function is not one-to-one on $\mathbb{R}\setminus\{0\}$ because $f(x)=f(-x)$. We therefore use the two branches $x>0$ and $x<0$. Set
+\begin{equation*}
+y=\ln(x^2).
+\end{equation*}
+Exponentiating both sides gives
+\begin{equation*}
+x^2=e^y,
+\qquad
+x=\pm e^{y/2}.
+\end{equation*}
+Thus the inverse branches are
+\begin{equation*}
+f^{-1}_{+}(y)=e^{y/2}
+\qquad\text{and}\qquad
+f^{-1}_{-}(y)=-e^{y/2}.
+\end{equation*}
+Since $e^{y/2}$ is defined and positive for every $y\in\mathbb{R}$, both inverse branches are defined for every real $y$. Therefore,
+\begin{equation*}
+\operatorname{Dom}\!\left(f^{-1}_{+}\right)
+=\operatorname{Dom}\!\left(f^{-1}_{-}\right)
+=\mathbb{R}.
+\end{equation*}
+The domain of the inverse branches is the range of the original function. Hence,
+\begin{equation*}
+\boxed{\operatorname{Range}(f)=\mathbb{R}.}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=10.2cm,height=6.7cm,
+ axis lines=middle,
+ xmin=-5.2,xmax=5.2,
+ ymin=-5.2,ymax=4.2,
+ xlabel={$x$},ylabel={$f(x)$},
+ xtick={-5,-4,-3,-2,-1,1,2,3,4,5},
+ ytick={-4,-2,0,2,4},
+ grid=both,minor tick num=1,
+ grid style={gray!15},
+ restrict y to domain=-5.2:4.2,
+ unbounded coords=jump,
+ legend style={at={(0.98,0.97)},anchor=north east,draw=none,fill=white}
+]
+\addplot[very thick,bracblue,domain=-5.2:-0.075,samples=220]{ln(x^2)};
+\addlegendentry{$f(x)=\ln(x^2)$}
+\addplot[very thick,bracblue,domain=0.075:5.2,samples=220]{ln(x^2)};
+\addplot[dashed,accentred] coordinates {(0,-5.2) (0,4.2)};
+\node[rotate=90,anchor=south,accentred] at (axis cs:0,1.4) {$x=0$ is excluded};
+\end{axis}
+\end{tikzpicture}
+
+\small The graph has two symmetric branches. It approaches $-\infty$ as $x\to0^\pm$ and increases without bound as $|x|\to\infty$, so every real $y$-value occurs.
+\end{center}
+\end{solutionbox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\centering\arraybackslash}p{0.28\textwidth}
+                >{\centering\arraybackslash}p{0.31\textwidth}
+                >{\centering\arraybackslash}p{0.25\textwidth}}
+\toprule
+\textbf{Function} & \textbf{Domain} & \textbf{Range}\\
+\midrule
+$\sqrt{(1-x)^2}$ & $\mathbb{R}$ & $[0,\infty)$\\
+$\sin^2x$ & $\mathbb{R}$ & $[0,1]$\\
+$\ln(x^2)$ & $\mathbb{R}\setminus\{0\}$ & $\mathbb{R}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Limit of a Function}
+
+\begin{definitionbox}[Definition: Limit]
+If the values of $f(x)$ can be made as close as we like to a number $L$ by taking values of $x$ sufficiently close to $a$ (but not equal to $a$), then we write
+\begin{equation*}
+\lim_{x\to a}f(x)=L.
+\end{equation*}
+The number $L$ is called the \emph{limit of $f(x)$ as $x$ approaches $a$}.
+\end{definitionbox}
+
+\begin{examplebox}[Example 1]
+Let
+\begin{equation*}
+f(x)=\frac{x^2-9}{x-3}.
+\end{equation*}
+Investigate $\displaystyle\lim_{x\to3}f(x)$ numerically.
+\end{examplebox}
+
+For $x\ne3$,
+\begin{equation*}
+f(x)=\frac{(x-3)(x+3)}{x-3}=x+3.
+\end{equation*}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{c c @{\qquad\qquad} c c}
+\toprule
+$x<3$ & $f(x)$ & $x>3$ & $f(x)$\\
+\midrule
+$2.99$ & $5.99$ & $3.01$ & $6.01$\\
+$2.999$ & $5.999$ & $3.001$ & $6.001$\\
+$2.9999$ & $5.9999$ & $3.0001$ & $6.0001$\\
+$2.999999$ & $5.999999$ & $3.000001$ & $6.000001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Although $f(3)$ is undefined, the values of $f(x)$ approach $6$ as $x$ approaches $3$ from either side. Therefore,
+\begin{equation*}
+\boxed{\lim_{x\to3}\frac{x^2-9}{x-3}=6.}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=10cm,height=6cm,axis lines=middle,
+ xmin=-1,xmax=5,ymin=-1,ymax=9,
+ xlabel={$x$},ylabel={$f(x)$},
+ xtick={1,2,3,4},ytick={2,4,6,8},
+ grid=both,minor tick num=1,grid style={gray!15}
+]
+\addplot[very thick,bracblue,domain=-1:5,samples=2]{x+3};
+\addplot[only marks,mark=o,mark size=3pt,very thick,accentred] coordinates {(3,6)};
+\addplot[dashed,gray] coordinates {(3,0) (3,6) (0,6)};
+\node[anchor=south east] at (axis cs:3,6) {$(3,6)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[Example 2]
+Evaluate
+\begin{equation*}
+\lim_{x\to2}\frac{5x^3+4}{x-3}.
+\end{equation*}
+\end{examplebox}
+
+Since the denominator is nonzero at $x=2$, direct substitution gives
+\begin{equation*}
+\lim_{x\to2}\frac{5x^3+4}{x-3}
+=\frac{5(2)^3+4}{2-3}
+=\frac{44}{-1}=-44.
+\end{equation*}
+
+\section{One-Sided Limits}
+
+\subsection{Left-Hand Limit}
+
+\begin{definitionbox}[Left-Hand Limit]
+If the values of $f(x)$ can be made as close as we like to $L$ by taking values of $x$ sufficiently close to $a$ with $x<a$, then
+\begin{equation*}
+\lim_{x\to a^-}f(x)=L.
+\end{equation*}
+\end{definitionbox}
+
+\subsection{Right-Hand Limit}
+
+\begin{definitionbox}[Right-Hand Limit]
+If the values of $f(x)$ can be made as close as we like to $L$ by taking values of $x$ sufficiently close to $a$ with $x>a$, then
+\begin{equation*}
+\lim_{x\to a^+}f(x)=L.
+\end{equation*}
+\end{definitionbox}
+
+The left-hand and right-hand limits are often called \emph{one-sided limits}.
+
+\begin{definitionbox}[Relationship Between One-Sided and Two-Sided Limits]
+The two-sided limit of $f$ at $x=a$ exists if and only if both one-sided limits exist and have the same value:
+\begin{equation*}
+\boxed{\lim_{x\to a}f(x)=L
+\iff
+\lim_{x\to a^-}f(x)=L=\lim_{x\to a^+}f(x).}
+\end{equation*}
+\end{definitionbox}
+
+\begin{examplebox}[Example 3]
+Let
+\begin{equation*}
+f(x)=\begin{cases}
+x-1,&x\le3,\\
+3x-7,&x>3.
+\end{cases}
+\end{equation*}
+Find $\displaystyle\lim_{x\to3}f(x)$.
+\end{examplebox}
+
+\begin{solutionbox}
+As $x$ approaches $3$ from the left,
+\begin{equation*}
+\lim_{x\to3^-}f(x)=\lim_{x\to3^-}(x-1)=2.
+\end{equation*}
+As $x$ approaches $3$ from the right,
+\begin{equation*}
+\lim_{x\to3^+}f(x)=\lim_{x\to3^+}(3x-7)=2.
+\end{equation*}
+Since the one-sided limits are equal,
+\begin{equation*}
+\boxed{\lim_{x\to3}f(x)=2.}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=6cm,axis lines=middle,
+xmin=-1,xmax=6,ymin=-3,ymax=11,xlabel={$x$},ylabel={$f(x)$},
+grid=both,minor tick num=1,grid style={gray!12}]
+\addplot[very thick,bracblue,domain=-1:3]{x-1};
+\addplot[very thick,exampleborder,domain=3:6]{3*x-7};
+\addplot[only marks,mark=*,mark size=2.5pt,bracblue] coordinates {(3,2)};
+\node[anchor=south east] at (axis cs:2.4,1.4) {$x-1$};
+\node[anchor=west] at (axis cs:4,6) {$3x-7$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{solutionbox}
+
+\begin{examplebox}[Example 4]
+Explain why
+\begin{equation*}
+\lim_{x\to0}\frac{|x|}{x}
+\end{equation*}
+does not exist.
+\end{examplebox}
+
+\begin{solutionbox}
+Using
+\begin{equation*}
+|x|=\begin{cases}
+x,&x\ge0,\\
+-x,&x<0,
+\end{cases}
+\end{equation*}
+we obtain
+\begin{align*}
+\lim_{x\to0^-}\frac{|x|}{x}
+&=\lim_{x\to0^-}\frac{-x}{x}=-1,\\
+\lim_{x\to0^+}\frac{|x|}{x}
+&=\lim_{x\to0^+}\frac{x}{x}=1.
+\end{align*}
+The two one-sided limits are unequal. Hence,
+\begin{equation*}
+\boxed{\lim_{x\to0}\frac{|x|}{x}\text{ does not exist}.}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.5cm,axis lines=middle,
+xmin=-3,xmax=3,ymin=-1.8,ymax=1.8,xlabel={$x$},ylabel={$f(x)$},
+xtick={-2,-1,1,2},ytick={-1,1}]
+\addplot[very thick,bracblue,domain=-3:-0.03]{-1};
+\addplot[very thick,bracblue,domain=0.03:3]{1};
+\addplot[only marks,mark=o,mark size=2.7pt,very thick,accentred] coordinates {(0,-1) (0,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{solutionbox}
+
+
+
+\begin{examplebox}[Example 5]
+The function $g(t)$ is defined by
+\begin{equation*}
+g(t)=\begin{cases}
+t-2,&t<0,\\
+t^2,&0\le t\le2,\\
+2t,&t>2.
+\end{cases}
+\end{equation*}
+Find:
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\lim_{t\to0}g(t)$,
+\item $\displaystyle\lim_{t\to1}g(t)$,
+\item $\displaystyle\lim_{t\to2}g(t)$.
+\end{enumerate}
+\end{examplebox}
+
+\begin{solutionbox}
+At $t=0$,
+\begin{align*}
+\lim_{t\to0^-}g(t)&=\lim_{t\to0^-}(t-2)=-2,\\
+\lim_{t\to0^+}g(t)&=\lim_{t\to0^+}t^2=0.
+\end{align*}
+Since the two values are unequal,
+\begin{equation*}
+\boxed{\lim_{t\to0}g(t)\text{ does not exist}.}
+\end{equation*}
+
+At $t=1$, both sides use $t^2$:
+\begin{equation*}
+\lim_{t\to1^-}g(t)=1=\lim_{t\to1^+}g(t),
+\qquad
+\boxed{\lim_{t\to1}g(t)=1.}
+\end{equation*}
+
+At $t=2$,
+\begin{align*}
+\lim_{t\to2^-}g(t)&=\lim_{t\to2^-}t^2=4,\\
+\lim_{t\to2^+}g(t)&=\lim_{t\to2^+}2t=4.
+\end{align*}
+Therefore,
+\begin{equation*}
+\boxed{\lim_{t\to2}g(t)=4.}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.4cm,axis lines=middle,
+xmin=-3,xmax=5,ymin=-4,ymax=10,xlabel={$t$},ylabel={$g(t)$},
+grid=both,minor tick num=1,grid style={gray!12}]
+\addplot[very thick,bracblue,domain=-3:-0.03]{x-2};
+\addplot[very thick,exampleborder,domain=0:2,samples=80]{x^2};
+\addplot[very thick,accentred,domain=2:5]{2*x};
+\addplot[only marks,mark=o,mark size=2.7pt,very thick,bracblue] coordinates {(0,-2)};
+\addplot[only marks,mark=*,mark size=2.4pt,exampleborder] coordinates {(0,0) (2,4)};
+\node[anchor=south east] at (axis cs:-1,-3) {$t-2$};
+\node[anchor=west] at (axis cs:1.25,1.5) {$t^2$};
+\node[anchor=west] at (axis cs:3.2,6.5) {$2t$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{solutionbox}
+
+\begin{homeworkbox}
+Let
+\begin{equation*}
+f(x)=\begin{cases}
+\dfrac{1}{x+2},&x<-2,\\[2mm]
+x-5,&-2\le x\le3,\\
+\sqrt{x+13},&x>3.
+\end{cases}
+\end{equation*}
+Find:
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\lim_{x\to-2}f(x)$,
+\item $\displaystyle\lim_{x\to0}f(x)$,
+\item $\displaystyle\lim_{x\to3}f(x)$.
+\end{enumerate}
+\end{homeworkbox}
+
+\section{Properties of Limits}
+
+Let $a$ be a real number and suppose
+\begin{equation*}
+\lim_{x\to a}f(x)=L_1
+\qquad\text{and}\qquad
+\lim_{x\to a}g(x)=L_2.
+\end{equation*}
+Then the following laws hold whenever the expressions involved are defined:
+
+\begin{definitionbox}[Limit Laws]
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=10mm,itemsep=8pt]
+\item \textbf{Sum and difference laws}
+\begin{equation*}
+\lim_{x\to a}\bigl(f(x)\pm g(x)\bigr)=L_1\pm L_2.
+\end{equation*}
+
+\item \textbf{Product law}
+\begin{equation*}
+\lim_{x\to a}f(x)g(x)=L_1L_2.
+\end{equation*}
+
+\item \textbf{Quotient law}
+\begin{equation*}
+\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{L_1}{L_2},
+\qquad L_2\ne0.
+\end{equation*}
+
+\item \textbf{Root law}
+\begin{equation*}
+\lim_{x\to a}\sqrt[n]{f(x)}=\sqrt[n]{L_1},
+\end{equation*}
+provided the root is defined near $a$. In particular, when $n$ is even, the relevant quantities must be nonnegative.
+\end{enumerate}
+\end{definitionbox}
+
+
+ \section{Horizontal and Vertical Asymptotes}
+
+ \subsection{The Reciprocal Function}
+
+ Consider
+ \begin{equation*}
+ f(x)=\frac1x.
+ \end{equation*}
+ Near $x=0$,
+ \begin{equation*}
+ \lim_{x\to0^-}\frac1x=-\infty,
+ \qquad
+ \lim_{x\to0^+}\frac1x=+\infty.
+ \end{equation*}
+ Thus, the graph grows without bound while approaching the vertical line $x=0$ from either side. Hence, $x=0$ is a vertical asymptote.
+
+ As $x$ increases or decreases without bound,
+ \begin{equation*}
+ \lim_{x\to+\infty}\frac1x=0,
+ \qquad
+ \lim_{x\to-\infty}\frac1x=0.
+ \end{equation*}
+ Therefore, $y=0$ is a horizontal asymptote.
+
+ \begin{center}
+ \begin{tikzpicture}
+ \begin{axis}[width=10cm,height=7cm,axis lines=middle,
+ xmin=-5,xmax=5,ymin=-5,ymax=5,xlabel={$x$},ylabel={$y$},
+ samples=100,unbounded coords=jump]
+ \addplot[very thick,bracblue,domain=-5:-0.18]{1/x};
+ \addplot[very thick,bracblue,domain=0.18:5]{1/x};
+ \addplot[dashed,accentred] coordinates {(0,-5) (0,5)};
+ \addplot[dashed,exampleborder] coordinates {(-5,0) (5,0)};
+\node[rotate=90,anchor=south,accentred] at (axis cs:0,2.5) {$x=0$};
+ \node[anchor=south,exampleborder] at (axis cs:3,0) {$y=0$};
+ \end{axis}
+ \end{tikzpicture}
+ \end{center}
+
+ \subsection{Vertical Asymptote}
+
+ \begin{definitionbox}[Vertical Asymptote]
+If at least one of the following occurs,
+\begin{equation*}
+\lim_{x\to a^-}f(x)=+\infty,
+\quad
+\lim_{x\to a^+}f(x)=+\infty,
+\quad
+\lim_{x\to a^-}f(x)=-\infty,
+\quad\text{or}\quad
+\lim_{x\to a^+}f(x)=-\infty,
+\end{equation*}
+then the line $x=a$ is called a \emph{vertical asymptote} of the graph $y=f(x)$.
+\end{definitionbox}
+
+\subsection{Horizontal Asymptote}
+
+\begin{definitionbox}[Horizontal Asymptote]
+If the values of $f(x)$ approach a finite number $L$ as $x$ increases or decreases without bound, that is,
+\begin{equation*}
+\lim_{x\to+\infty}f(x)=L
+\qquad\text{or}\qquad
+\lim_{x\to-\infty}f(x)=L,
+\end{equation*}
+then the line $y=L$ is called a \emph{horizontal asymptote} of $y=f(x)$.
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6.5cm,axis lines=middle,
+xmin=-6,xmax=6,ymin=-1,ymax=5,xlabel={$x$},ylabel={$y$},
+xtick=\empty,ytick={2}]
+\addplot[very thick,bracblue,domain=-6:6,samples=150]{2+3/(x^2+1)};
+\addplot[dashed,accentred] coordinates {(-6,2) (6,2)};
+\node[anchor=south,accentred] at (axis cs:4.2,2) {$y=L$};
+\node[anchor=south,bracblue] at (axis cs:0,5) {$y=f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[Example 6]
+Find the horizontal asymptotes of
+\begin{equation*}
+f(x)=\tan^{-1}x.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+Since
+\begin{equation*}
+\lim_{x\to+\infty}\tan^{-1}x=\frac{\pi}{2}
+\qquad\text{and}\qquad
+\lim_{x\to-\infty}\tan^{-1}x=-\frac{\pi}{2},
+\end{equation*}
+the horizontal asymptotes are
+\begin{equation*}
+\boxed{y=\frac{\pi}{2}\quad\text{and}\quad y=-\frac{\pi}{2}.}
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.5cm,axis lines=middle,
+xmin=-7,xmax=7,ymin=-2.2,ymax=2.2,xlabel={$x$},ylabel={$f(x)$},
+ytick={-1.5708,0,1.5708},yticklabels={$-\pi/2$,$0$,$\pi/2$}]
+\addplot[very thick,bracblue,domain=-7:7,samples=160]{rad(atan(x))};
+\addplot[dashed,accentred] coordinates {(-7,1.5708) (7,1.5708)};
+\addplot[dashed,accentred] coordinates {(-7,-1.5708) (7,-1.5708)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{solutionbox}
+
+
+\vfill
+\begin{center}
+\color{bracblue}\rule{0.65\textwidth}{0.7pt}\\[2mm]
+\textit{End of Lecture 01}
+\end{center}
+
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.82in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{mathptmx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{fancyhdr,lastpage}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\pgfplotsset{compat=1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{2}
+
+\definecolor{bracblue}{HTML}{005A8B}
+\definecolor{defblue}{HTML}{EAF4FB}
+\definecolor{defborder}{HTML}{2878A5}
+\definecolor{examplegreen}{HTML}{EAF7EA}
+\definecolor{exampleborder}{HTML}{2E8B57}
+\definecolor{softgray}{HTML}{F4F5F7}
+\definecolor{accentred}{HTML}{A32020}
+\definecolor{graphpurple}{HTML}{6A3D9A}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,colback=examplegreen,colframe=exampleborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced,breakable,colback=white,colframe=black!35,
+  boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=Solution
+}
+
+\newtcolorbox{notebox}[1][Observation]{
+  enhanced,breakable,colback=softgray,colframe=black!55,
+  boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+
+\newcommand{\answer}[1]{\begin{equation*}\boxed{#1}\end{equation*}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small MAT110: Differential Calculus and Co-ordinate Geometry}
+\rhead{\small Lecture 02}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\pagenumbering{gobble}
+
+%--------------------------- Title page ---------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.25cm}
+{\color{bracblue}\rule{\textwidth}{1.5pt}}\\[1.0cm]
+{\color{bracblue}\Huge\bfseries MAT110}\\[0.3cm]
+{\Large Differential Calculus and Co-ordinate Geometry}\\[1.4cm]
+{\fontsize{28}{34}\selectfont\bfseries Lecture 02}\\[0.4cm]
+{\LARGE\color{bracblue}\bfseries Additional Examples on Limits}\\[0.45cm]
+{\large One-Sided Limits, Limits at Infinity, and Exponential Limits}
+
+\vfill
+\begin{tcolorbox}[
+  width=0.78\textwidth,colback=softgray,colframe=bracblue,
+  arc=2mm,boxrule=0.8pt]
+\centering
+{\Large\bfseries Emon Hossain}\\[2mm]
+Lecturer in Mathematics\\
+Department of Mathematics and Physical Sciences\\
+BRAC University
+\end{tcolorbox}
+\vfill
+{\color{bracblue}\rule{\textwidth}{1.5pt}}
+\end{titlepage}
+
+%--------------------------- Contents ---------------------------
+\thispagestyle{empty}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+%--------------------------- Main content ---------------------------
+\section{Selected Examples on Limits}
+
+\subsection{A Piecewise Function with Unequal One-Sided Limits}
+
+\begin{examplebox}[Example 1]
+Let
+\begin{equation*}
+f(x)=
+\begin{cases}
+e^{-\lvert x\rvert/2}, & -1<x<0,\\[2mm]
+x^2, & 0<x<2.
+\end{cases}
+\end{equation*}
+Find
+\begin{equation*}
+\lim_{x\to0}f(x).
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+For $x<0$, we have $\lvert x\rvert=-x$. Hence,
+\begin{align*}
+\lim_{x\to0^-}f(x)
+&=\lim_{x\to0^-}e^{-\lvert x\rvert/2}\\
+&=\lim_{x\to0^-}e^{x/2}\\
+&=1.
+\end{align*}
+
+For $x>0$,
+\begin{align*}
+\lim_{x\to0^+}f(x)
+&=\lim_{x\to0^+}x^2\\
+&=0.
+\end{align*}
+
+Since
+\begin{equation*}
+\lim_{x\to0^-}f(x)\ne\lim_{x\to0^+}f(x),
+\end{equation*}
+the two-sided limit does not exist. Therefore,
+\answer{\displaystyle \lim_{x\to0}f(x)\text{ does not exist}}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.5cm,height=7.1cm,
+  axis lines=middle,
+  xmin=-1.35,xmax=2.35,
+  ymin=-0.45,ymax=4.55,
+  xlabel={$x$},ylabel={$y$},
+  xtick={-1,0,1,2},
+  ytick={0,1,2,3,4},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white},
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-0.999:-0.003,samples=80]
+  {exp(-abs(x)/2)};
+\addlegendentry{$e^{-|x|/2}$}
+\addplot[very thick,exampleborder,domain=0.003:1.999,samples=80]
+  {x^2};
+\addlegendentry{$x^2$}
+\addplot[only marks,mark=o,mark size=2.8pt,very thick,bracblue,
+  mark options={fill=white}]
+  coordinates {(-1,{exp(-0.5)}) (0,1)};
+\addplot[only marks,mark=o,mark size=2.8pt,very thick,exampleborder,
+  mark options={fill=white}]
+  coordinates {(0,0) (2,4)};
+\node[anchor=west,bracblue] at (axis cs:0.06,1.08) {$\text{LHL}=1$};
+\node[anchor=west,exampleborder] at (axis cs:0.06,0.22) {$\text{RHL}=0$};
+\end{axis}
+\end{tikzpicture}
+
+\small The two branches approach different heights at $x=0$.
+\end{center}
+
+\clearpage
+\subsection{An Indeterminate Form at Infinity}
+
+\begin{examplebox}[Example 2]
+Evaluate
+\begin{equation*}
+\lim_{x\to\infty}\left(\sqrt{x^6+5}-x^3\right).
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+The expression has the indeterminate form $\infty-\infty$. We rationalize it:
+\begin{align*}
+&\lim_{x\to\infty}\left(\sqrt{x^6+5}-x^3\right)\\
+&=\lim_{x\to\infty}
+\frac{\left(\sqrt{x^6+5}-x^3\right)
+\left(\sqrt{x^6+5}+x^3\right)}
+{\sqrt{x^6+5}+x^3}\\
+&=\lim_{x\to\infty}
+\frac{x^6+5-x^6}{\sqrt{x^6+5}+x^3}\\
+&=\lim_{x\to\infty}
+\frac{5}{\sqrt{x^6+5}+x^3}.
+\end{align*}
+
+Because $x>0$ as $x\to\infty$, we may factor $x^3$ from the square root:
+\begin{align*}
+\lim_{x\to\infty}
+\frac{5}{\sqrt{x^6+5}+x^3}
+&=\lim_{x\to\infty}
+\frac{5}{x^3\left(\sqrt{1+\frac{5}{x^6}}+1\right)}\\
+&=\left(\lim_{x\to\infty}\frac{1}{x^3}\right)
+\left(\lim_{x\to\infty}
+\frac{5}{\sqrt{1+\frac{5}{x^6}}+1}\right)\\
+&=0\cdot\frac{5}{2}=0.
+\end{align*}
+
+Therefore,
+\answer{\displaystyle
+\lim_{x\to\infty}\left(\sqrt{x^6+5}-x^3\right)=0}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.5cm,height=7.1cm,
+  axis lines=middle,
+  xmin=-1.65,xmax=4.25,
+  ymin=-0.6,ymax=8.3,
+  xlabel={$x$},ylabel={$y$},
+  xtick={-1,0,1,2,3,4},
+  ytick={0,2,4,6,8},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  samples=140,
+  legend style={at={(0.98,0.97)},anchor=north east,draw=none,fill=white},
+  clip=false
+]
+\addplot[very thick,graphpurple,domain=-1.5:4]
+  {5/(sqrt(x^6+5)+x^3)};
+\addlegendentry{$\sqrt{x^6+5}-x^3$}
+\addplot[densely dashed,accentred,domain=1.7:4.2] {0};
+\node[anchor=south,accentred] at (axis cs:3.25,0.18) {$y\to0$};
+\addplot[only marks,mark=*,mark size=2pt,graphpurple]
+  coordinates {(0,{sqrt(5)})};
+\end{axis}
+\end{tikzpicture}
+
+\small The graph approaches the $x$-axis from above as $x\to\infty$.
+\end{center}
+
+\clearpage
+\subsection{An Exponential Limit and Continuity at the Origin}
+
+\begin{examplebox}[Example 3]
+Let
+\begin{equation*}
+f(x)=
+\begin{cases}
+\displaystyle \frac{e^{1/x^2}}{e^{1/x^2}-1}, & x\ne0,\\[4mm]
+1, & x=0.
+\end{cases}
+\end{equation*}
+Find
+\begin{equation*}
+\lim_{x\to0}f(x).
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+For $x\ne0$, divide the numerator and denominator by $e^{1/x^2}$:
+\begin{align*}
+\lim_{x\to0}f(x)
+&=\lim_{x\to0}
+\frac{e^{1/x^2}}{e^{1/x^2}-1}\\
+&=\lim_{x\to0}
+\frac{1}{1-e^{-1/x^2}}.
+\end{align*}
+
+As $x\to0$, we have $1/x^2\to\infty$, and hence
+\begin{equation*}
+e^{-1/x^2}\to0.
+\end{equation*}
+Therefore,
+\answer{\displaystyle \lim_{x\to0}f(x)=\frac{1}{1-0}=1}
+
+Moreover, $f(0)=1$. Thus,
+\begin{equation*}
+\lim_{x\to0}f(x)=f(0),
+\end{equation*}
+so $f$ is continuous at $x=0$.
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.5cm,height=7.2cm,
+  axis lines=middle,
+  xmin=-3.25,xmax=3.25,
+  ymin=-0.35,ymax=10.6,
+  xlabel={$x$},ylabel={$f(x)$},
+  xtick={-3,-2,-1,0,1,2,3},
+  ytick={0,1,3,5,7,9},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  unbounded coords=jump,
+  legend style={at={(0.98,0.97)},anchor=north east,draw=none,fill=white},
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-3:-0.08,samples=130]
+  {1/(1-exp(-1/(x^2)))};
+\addplot[very thick,bracblue,domain=0.08:3,samples=130,forget plot]
+  {1/(1-exp(-1/(x^2)))};
+\addlegendentry{$\dfrac{1}{1-e^{-1/x^2}}$}
+\addplot[densely dashed,accentred,domain=-3.1:3.1] {1};
+\addlegendentry{$y=1$}
+\addplot[only marks,mark=*,mark size=2.5pt,bracblue]
+  coordinates {(0,1)};
+\node[anchor=south west,bracblue] at (axis cs:0.08,1.18) {$f(0)=1$};
+\end{axis}
+\end{tikzpicture}
+
+\small The graph approaches $1$ from above on both sides of the origin.
+\end{center}
+
+\end{document}

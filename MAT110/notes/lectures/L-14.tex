@@ -1,0 +1,779 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=0.75in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathptmx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,hyperref,bookmark,microtype,array,enumitem}
+
+\definecolor{matblue}{HTML}{1557A6}
+\definecolor{matbluepale}{HTML}{EAF3FC}
+\definecolor{matgreen}{HTML}{2E7D32}
+\definecolor{matgreenpale}{HTML}{EEF8EF}
+\definecolor{matgold}{HTML}{A06400}
+\definecolor{matgoldpale}{HTML}{FFF7E6}
+\definecolor{matgray}{HTML}{4A5568}
+
+\hypersetup{colorlinks=true,linkcolor=matblue,pdftitle={MAT110 Lecture 13: Pair of Straight Lines and Circles},pdfauthor={Emon Hossain}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{matgray}{\small MAT110}}
+\chead{\textcolor{matgray}{\small Pair of Straight Lines and Circles}}
+\rhead{\textcolor{matgray}{\small Page \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{definitionbox}[1][]{enhanced,breakable,colback=matbluepale,colframe=matblue,
+ coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.8pt,arc=2mm}
+\newtcolorbox{examplebox}[1][]{enhanced,colback=matgreenpale,colframe=matgreen,
+ coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.8pt,arc=2mm}
+\newtcolorbox{formulabox}[1][]{enhanced,colback=matgoldpale,colframe=matgold,
+ coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.8pt,arc=2mm}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=black,title={Solution},
+ coltitle=black,fonttitle=\bfseries,boxrule=0.7pt,arc=1.5mm}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1cm}
+{\Large\bfseries BRAC University\par}
+\vspace{0.2cm}
+{\large Department of Mathematics and Physical Sciences\par}
+\vspace{1.3cm}
+{\color{matblue}\rule{0.88\textwidth}{1.4pt}\par}
+\vspace{0.4cm}
+{\LARGE\bfseries Lecture 14\par}
+{\Huge\bfseries Pair of Straight Lines and Circles\par}
+\vspace{0.2cm}
+{\Large Conditions, Equations, Intersections, Angles,\par}
+{\Large and Angle Bisectors\par}
+\vspace{0.4cm}
+{\color{matblue}\rule{0.88\textwidth}{1.4pt}\par}
+\vspace{0.9cm}
+{\Large\bfseries MAT110\par}
+\vspace{0.15cm}
+{\large Differential Calculus and Coordinate Geometry\par}
+\vspace{0.3cm}
+{\normalsize Practice-Sheet-Based Lecture (Practice Sheet \#9)\par}
+\vfill
+\begin{tcolorbox}[width=0.72\textwidth,colback=matbluepale,colframe=matblue,halign=center,arc=2mm]
+{\Large\bfseries Emon Hossain}\\[3pt]
+{\large Lecturer, MPS}\\
+{\large BRAC University}
+\end{tcolorbox}
+\vspace{0.8cm}
+\end{center}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{General Equation of the Second Degree}
+The general equation of the second degree is
+\begin{equation}
+ax^2+2hxy+by^2+2gx+2fy+c=0. \label{eq:general}
+\end{equation}
+It represents a pair of straight lines when the left side can be factored as
+\[
+(l_1x+m_1y+n_1)(l_2x+m_2y+n_2)=0.
+\]
+
+\section{Condition for a Pair of Straight Lines}
+We regard \eqref{eq:general} as a quadratic equation in $x$:
+\begin{equation}
+ax^2+2(hy+g)x+(by^2+2fy+c)=0. \label{eq:quadx}
+\end{equation}
+Assuming $a\ne0$, the quadratic formula gives
+\begin{align}
+x&=\frac{-2(hy+g)\pm\sqrt{\{2(hy+g)\}^2-4a(by^2+2fy+c)}}{2a}\\
+&=\frac{-(hy+g)\pm\sqrt{(hy+g)^2-a(by^2+2fy+c)}}{a}. \label{eq:roots}
+\end{align}
+The expression under the square root is
+\begin{align}
+(hy+g)^2-a(by^2+2fy+c)
+=(h^2-ab)y^2+2(hg-af)y+(g^2-ac). \label{eq:rad}
+\end{align}
+For each root in \eqref{eq:roots} to be linear in $y$, the quadratic expression
+in \eqref{eq:rad} must be a perfect square.
+
+For $Ay^2+2By+C$ to be a perfect square, its discriminant must vanish:
+\[
+\Delta_y=(2B)^2-4AC=0\quad\Longleftrightarrow\quad B^2-AC=0.
+\]
+Here
+\[
+A=h^2-ab,\qquad B=hg-af,\qquad C=g^2-ac.
+\]
+Therefore
+\begin{equation}
+(hg-af)^2-(h^2-ab)(g^2-ac)=0. \label{eq:disccondition}
+\end{equation}
+Expanding,
+\begin{align*}
+0&=h^2g^2-2afgh+a^2f^2
+ -(h^2g^2-ach^2-abg^2+a^2bc)\\
+&=-2afgh+a^2f^2+ach^2+abg^2-a^2bc.
+\end{align*}
+Dividing by $a$ and rearranging gives
+\[
+\boxed{abc+2fgh-af^2-bg^2-ch^2=0.}
+\]
+
+\begin{definitionbox}[Condition for a pair of straight lines]
+The general second-degree equation represents a degenerate pair of straight
+lines when
+\[
+\boxed{
+\begin{vmatrix}
+a&h&g\\h&b&f\\g&f&c
+\end{vmatrix}=0}
+\quad\Longleftrightarrow\quad
+\boxed{abc+2fgh-af^2-bg^2-ch^2=0.}
+\]
+If $a=0$ but $b\ne0$, the same proof follows by treating the equation as a
+quadratic in $y$.
+\end{definitionbox}
+
+Indeed, if the radicand is $(py+q)^2$, the two roots give the straight lines
+\[
+ax+(h-p)y+(g-q)=0,
+\qquad
+ax+(h+p)y+(g+q)=0.
+\]
+\section{Bisectors of the Angles Between Two Lines}
+If
+\[
+L_1=a_1x+b_1y+c_1=0,\qquad L_2=a_2x+b_2y+c_2=0,
+\]
+then points on an angle bisector are equidistant from the two lines.
+\begin{formulabox}[Angle-bisector formula]
+The two angle bisectors are
+\[
+\boxed{
+\frac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}
+=\pm
+\frac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}.}
+\]
+\end{formulabox}
+
+% \clearpage
+\section{Examples}
+\begin{examplebox}[\subsection]
+Show that
+\[
+2y^2-xy-x^2+y+2x-1=0
+\]
+represents a pair of straight lines. Find their point of intersection and the
+angle between them.
+\end{examplebox}
+
+\begin{solutionbox}
+Comparing the equation with
+\[
+ax^2+2hxy+by^2+2gx+2fy+c=0,
+\]
+we obtain
+\[
+a=-1,\quad h=-\frac12,\quad b=2,\quad g=1,
+\quad f=\frac12,\quad c=-1.
+\]
+
+\textbf{Verification of the pair-of-lines condition.}
+The required determinant is
+\begin{align*}
+D
+&=\begin{vmatrix}
+-1&-\frac12&1\\[2pt]
+-\frac12&2&\frac12\\[2pt]
+1&\frac12&-1
+\end{vmatrix}.
+\end{align*}
+Expanding $D$ along the first row,
+\begin{align*}
+D
+&=(-1)\begin{vmatrix}2&\frac12\\[2pt]\frac12&-1\end{vmatrix}
+-\left(-\frac12\right)
+ \begin{vmatrix}-\frac12&\frac12\\[2pt]1&-1\end{vmatrix}
++(1)\begin{vmatrix}-\frac12&2\\[2pt]1&\frac12\end{vmatrix}\\[3pt]
+&=(-1)\left(-2-\frac14\right)
++\frac12\left(\frac12-\frac12\right)
++\left(-\frac14-2\right)\\[3pt]
+&=\frac94+0-\frac94=0.
+\end{align*}
+Hence the given equation represents a pair of straight lines.
+
+\textbf{Determination of the two lines.}
+Regard the complete given equation as a quadratic equation in $x$:
+\begin{align*}
+-x^2+(2-y)x+(2y^2+y-1)&=0.
+\end{align*}
+Here
+\[
+a=-1,\qquad b=2-y,\qquad c=2y^2+y-1.
+\]
+By the quadratic formula,
+\begin{align*}
+x
+&=\frac{-(2-y)\pm
+\sqrt{(2-y)^2-4(-1)(2y^2+y-1)}}{2(-1)}\\[3pt]
+&=\frac{y-2\pm
+\sqrt{4-4y+y^2+8y^2+4y-4}}{-2}\\[3pt]
+&=\frac{y-2\pm\sqrt{9y^2}}{-2}
+=\frac{y-2\pm3y}{-2}.
+\end{align*}
+Therefore the two roots are
+\begin{align*}
+x&=\frac{y-2+3y}{-2}=1-2y,
+\qquad\text{or}\qquad
+x=\frac{y-2-3y}{-2}=y+1.
+\end{align*}
+Thus the complete equation may be written as
+\[
+2y^2-xy-x^2+y+2x-1=(-x+y+1)(x+2y-1).
+\]
+Consequently, the equations of the two lines are
+\begin{align}
+-x+y+1&=0, \label{eq:q1-line1}\\
+x+2y-1&=0. \label{eq:q1-line2}
+\end{align}
+
+\textbf{Point of intersection.}
+Adding \eqref{eq:q1-line1} and \eqref{eq:q1-line2} gives
+\[
+3y=0\quad\Longrightarrow\quad y=0.
+\]
+Substituting $y=0$ into \eqref{eq:q1-line2},
+\[
+x-1=0\quad\Longrightarrow\quad x=1.
+\]
+Therefore the point of intersection is
+\[
+\boxed{(1,0)}.
+\]
+
+\textbf{Angle between the lines.}
+The slopes are $m_1=1$ and $m_2=-\tfrac12$. Hence
+\[
+\tan\theta=\left|\frac{m_1-m_2}{1+m_1m_2}\right|
+=\left|\frac{1+1/2}{1-1/2}\right|=3.
+\]
+Therefore the acute angle is
+\[
+\boxed{\theta=\tan^{-1}(3)\approx71.565^\circ},
+\]
+and the other angle is approximately $108.435^\circ$.
+
+\textbf{Equations of the angle bisectors.}
+Using \eqref{eq:q1-line1} and \eqref{eq:q1-line2}, the angle-bisector formula
+gives
+\[
+\frac{-x+y+1}{\sqrt{(-1)^2+1^2}}
+=\pm
+\frac{x+2y-1}{\sqrt{1^2+2^2}}.
+\]
+Hence
+\[
+\frac{-x+y+1}{\sqrt2}=\pm\frac{x+2y-1}{\sqrt5}.
+\]
+Therefore, the required bisectors are
+\begin{equation}
+\boxed{\sqrt5(-x+y+1)-\sqrt2(x+2y-1)=0}
+\label{eq:q1-bisector1}
+\end{equation}
+and
+\begin{equation}
+\boxed{\sqrt5(-x+y+1)+\sqrt2(x+2y-1)=0}.
+\label{eq:q1-bisector2}
+\end{equation}
+\end{solutionbox}
+
+% \clearpage
+%\section{Practice Sheet \#9: Question 2(ii)}
+\begin{examplebox}[\subsection]
+Find $k$ so that
+\[
+2x^2+xy-y^2-2x-5y+k=0
+\]
+represents a pair of straight lines.
+\end{examplebox}
+
+\begin{solutionbox}
+Comparing with the general equation gives
+\[
+a=2,\quad h=\frac12,\quad b=-1,\quad
+g=-1,\quad f=-\frac52,\quad c=k.
+\]
+The determinant condition is
+\begin{align*}
+D
+&=\begin{vmatrix}
+2&\frac12&-1\\[2pt]
+\frac12&-1&-\frac52\\[2pt]
+-1&-\frac52&k
+\end{vmatrix}=0.
+\end{align*}
+Expanding along the first row,
+\begin{align*}
+D
+&=2\begin{vmatrix}-1&-\frac52\\[2pt]-\frac52&k\end{vmatrix}
+-\frac12\begin{vmatrix}\frac12&-\frac52\\[2pt]-1&k\end{vmatrix}
+-\begin{vmatrix}\frac12&-1\\[2pt]-1&-\frac52\end{vmatrix}\\[3pt]
+&=2\left(-k-\frac{25}{4}\right)
+-\frac12\left(\frac{k}{2}-\frac52\right)
+-\left(-\frac54-1\right)\\[3pt]
+&=-2k-\frac{25}{2}-\frac{k}{4}+\frac54+\frac94\\
+&=-\frac94k-9.
+\end{align*}
+Therefore $D=0$ implies
+\[
+ -\frac94k-9=0
+ \quad\Longrightarrow\quad
+ \boxed{k=-4}.
+\]
+When $k=-4$, the equation becomes
+\[
+2x^2+xy-y^2-2x-5y-4=0.
+\]
+Regard the complete equation as a quadratic equation in $x$:
+\[
+2x^2+(y-2)x-(y^2+5y+4)=0.
+\]
+Here
+\[
+a=2,\qquad b=y-2,\qquad c=-(y^2+5y+4).
+\]
+Using the quadratic formula,
+\begin{align*}
+x
+&=\frac{-(y-2)\pm
+\sqrt{(y-2)^2-4(2)(-y^2-5y-4)}}{2(2)}\\[3pt]
+&=\frac{2-y\pm
+\sqrt{y^2-4y+4+8y^2+40y+32}}{4}\\[3pt]
+&=\frac{2-y\pm\sqrt{9y^2+36y+36}}{4}\\[3pt]
+&=\frac{2-y\pm3(y+2)}{4}.
+\end{align*}
+Hence the two roots are
+\begin{align*}
+x&=\frac{2-y+3(y+2)}{4}
+=\frac{y+4}{2},
+\qquad\text{or}\qquad
+x=\frac{2-y-3(y+2)}{4}=-(y+1).
+\end{align*}
+Thus
+\[
+2x^2+xy-y^2-2x-5y-4=(2x-y-4)(x+y+1),
+\]
+which confirms that the equation represents the two lines
+\[
+2x-y-4=0,\qquad x+y+1=0.
+\]
+\end{solutionbox}
+
+%\clearpage
+c%\section{Practice Sheet \#9: Question 3(ii)}
+\begin{examplebox}[\subsection]
+Find the angle bisectors of
+\[
+8x^2-14xy+6y^2+2x-y-1=0.
+\]
+\end{examplebox}
+
+\begin{solutionbox}
+Regard the complete given equation as a quadratic equation in $x$:
+\begin{align*}
+8x^2+(2-14y)x+(6y^2-y-1)&=0.
+\end{align*}
+Here
+\[
+a=8,\qquad b=2-14y,\qquad c=6y^2-y-1.
+\]
+By the quadratic formula,
+\begin{align*}
+x
+&=\frac{-(2-14y)\pm
+\sqrt{(2-14y)^2-4(8)(6y^2-y-1)}}{2(8)}\\[3pt]
+&=\frac{14y-2\pm
+\sqrt{4-56y+196y^2-192y^2+32y+32}}{16}\\[3pt]
+&=\frac{14y-2\pm\sqrt{4y^2-24y+36}}{16}\\[3pt]
+&=\frac{14y-2\pm2(y-3)}{16}.
+\end{align*}
+Hence the two roots are
+\begin{align*}
+x&=\frac{14y-2+2(y-3)}{16}=y-\frac12,
+\qquad\text{or}\qquad
+x=\frac{14y-2-2(y-3)}{16}=\frac{3y+1}{4}.
+\end{align*}
+Consequently,
+\[
+8x^2-14xy+6y^2+2x-y-1=(4x-3y-1)(2x-2y+1).
+\]
+Thus the equations of the lines are
+\begin{align}
+4x-3y-1&=0, \label{eq:q3ii-line1}\\
+2x-2y+1&=0. \label{eq:q3ii-line2}
+\end{align}
+
+Using \eqref{eq:q3ii-line1} and \eqref{eq:q3ii-line2}, the angle bisectors
+satisfy
+\[
+\frac{4x-3y-1}{5}=\pm\frac{2x-2y+1}{2\sqrt2}.
+\]
+Therefore the required equations are
+\begin{equation}
+\boxed{2\sqrt2(4x-3y-1)-5(2x-2y+1)=0}
+\label{eq:q3ii-bisector1}
+\end{equation}
+and
+\begin{equation}
+\boxed{2\sqrt2(4x-3y-1)+5(2x-2y+1)=0}.
+\label{eq:q3ii-bisector2}
+\end{equation}
+\end{solutionbox}
+
+%\clearpage
+%\section{Practice Sheet \#9: Question 3(iii)}
+\begin{examplebox}[\subsection]
+Find the angle bisectors of
+\[
+2x^2+xy-y^2-3x+6y-9=0.
+\]
+\end{examplebox}
+
+\begin{solutionbox}
+Regard the complete given equation as a quadratic equation in $x$:
+\begin{align*}
+2x^2+(y-3)x-(y^2-6y+9)&=0.
+\end{align*}
+Here
+\[
+a=2,\qquad b=y-3,\qquad c=-(y^2-6y+9).
+\]
+By the quadratic formula,
+\begin{align*}
+x
+&=\frac{-(y-3)\pm
+\sqrt{(y-3)^2-4(2)(-y^2+6y-9)}}{2(2)}\\[3pt]
+&=\frac{3-y\pm
+\sqrt{(y-3)^2+8(y^2-6y+9)}}{4}\\[3pt]
+&=\frac{3-y\pm\sqrt{9(y-3)^2}}{4}\\[3pt]
+&=\frac{3-y\pm3(y-3)}{4}.
+\end{align*}
+Thus the two roots are
+\begin{align*}
+x&=\frac{3-y+3(y-3)}{4}=\frac{y-3}{2},
+\qquad\text{or}\qquad
+x=\frac{3-y-3(y-3)}{4}=3-y.
+\end{align*}
+Therefore,
+\[
+2x^2+xy-y^2-3x+6y-9=(2x-y+3)(x+y-3).
+\]
+Hence the equations of the lines are
+\begin{align}
+2x-y+3&=0, \label{eq:q3iii-line1}\\
+x+y-3&=0. \label{eq:q3iii-line2}
+\end{align}
+
+Using \eqref{eq:q3iii-line1} and \eqref{eq:q3iii-line2}, the angle bisectors
+satisfy
+\[
+\frac{2x-y+3}{\sqrt5}=\pm\frac{x+y-3}{\sqrt2}.
+\]
+Therefore
+\begin{equation}
+\boxed{\sqrt2(2x-y+3)-\sqrt5(x+y-3)=0}
+\label{eq:q3iii-bisector1}
+\end{equation}
+and
+\begin{equation}
+\boxed{\sqrt2(2x-y+3)+\sqrt5(x+y-3)=0}.
+\label{eq:q3iii-bisector2}
+\end{equation}
+\end{solutionbox}
+
+\clearpage
+\section{Circle}
+
+\subsection{Standard Form of a Circle}
+
+\begin{definitionbox}[Circle with Given Centre and Radius]
+A circle with centre $(\alpha,\beta)$ and radius $r$ has equation
+\begin{equation}
+\boxed{(x-\alpha)^2+(y-\beta)^2=r^2.}
+\label{eq:circle-standard}
+\end{equation}
+Indeed, if $P(x,y)$ is any point on the circle, then its distance from the
+centre $C(\alpha,\beta)$ is $r$. Therefore,
+\[
+CP=r
+\quad\Longrightarrow\quad
+\sqrt{(x-\alpha)^2+(y-\beta)^2}=r,
+\]
+which gives \eqref{eq:circle-standard} after squaring.
+\end{definitionbox}
+
+\begin{examplebox}[Circle Example 1]
+Find the equation of the circle with centre $(2,-3)$ and radius $4$.
+\end{examplebox}
+
+\begin{solutionbox}
+Here
+\[
+\alpha=2,\qquad \beta=-3,
+\qquad r=4.
+\]
+Using \eqref{eq:circle-standard},
+\begin{align*}
+(x-\alpha)^2+(y-\beta)^2&=r^2\\
+(x-2)^2+\bigl(y-(-3)\bigr)^2&=4^2.
+\end{align*}
+Hence the required equation is
+\[
+\boxed{(x-2)^2+(y+3)^2=16}.
+\]
+In expanded form,
+\[
+\boxed{x^2+y^2-4x+6y-3=0}.
+\]
+\end{solutionbox}
+
+\subsection{General Equation of a Circle}
+
+\begin{definitionbox}[General Equation, Centre and Radius]
+The general equation of the second degree is
+\[
+ax^2+2hxy+by^2+2gx+2fy+c=0.
+\]
+For this equation to represent a circle, the coefficients of $x^2$ and $y^2$
+must be equal and the $xy$-term must be absent. After division by the common
+coefficient of $x^2$ and $y^2$, the equation becomes
+\begin{equation}
+\boxed{x^2+y^2+2gx+2fy+c=0.}
+\label{eq:circle-general}
+\end{equation}
+Completing the squares,
+\begin{align*}
+x^2+2gx+y^2+2fy&=-c,\\
+(x+g)^2+(y+f)^2&=g^2+f^2-c.
+\end{align*}
+Therefore,
+\[
+\boxed{\text{Centre}=(-g,-f)},
+\qquad
+\boxed{\text{Radius}=\sqrt{g^2+f^2-c}}.
+\]
+For a real circle, $g^2+f^2-c>0$.
+\end{definitionbox}
+
+\begin{examplebox}[Circle Example 2]
+Find the centre and radius of
+\[
+x^2+y^2-6x+4y-12=0.
+\]
+\end{examplebox}
+
+\begin{solutionbox}
+Comparing the given equation with \eqref{eq:circle-general},
+\[
+2g=-6,\qquad 2f=4,
+\qquad c=-12.
+\]
+Thus
+\[
+g=-3,\qquad f=2,\qquad c=-12.
+\]
+Hence the centre is
+\[
+(-g,-f)=\boxed{(3,-2)},
+\]
+and the radius is
+\begin{align*}
+r&=\sqrt{g^2+f^2-c}\\
+ &=\sqrt{(-3)^2+2^2-(-12)}
+ =\sqrt{9+4+12}=\boxed{5}.
+\end{align*}
+Equivalently, completing the squares gives
+\[
+\boxed{(x-3)^2+(y+2)^2=25}.
+\]
+\end{solutionbox}
+
+%\clearpage
+\subsection{Circle Passing Through Three Given Points}
+
+\begin{examplebox}[Circle Example 3]
+Find the equation of the circle passing through the points
+\[
+(1,3),\qquad (-1,1),\qquad (2,-1).
+\]
+\end{examplebox}
+\newpage
+\begin{solutionbox}
+Let the required circle be
+\begin{equation}
+x^2+y^2+2gx+2fy+c=0.
+\label{eq:three-point-circle}
+\end{equation}
+Substituting the three given points into \eqref{eq:three-point-circle}, we get
+\begin{align}
+(1,3):&\quad 1^2+3^2+2g+6f+c=0
+&&\Longrightarrow& 2g+6f+c&=-10,
+\label{eq:circle-point1}\\
+(-1,1):&\quad (-1)^2+1^2-2g+2f+c=0
+&&\Longrightarrow& -2g+2f+c&=-2,
+\label{eq:circle-point2}\\
+(2,-1):&\quad 2^2+(-1)^2+4g-2f+c=0
+&&\Longrightarrow& 4g-2f+c&=-5.
+\label{eq:circle-point3}
+\end{align}
+Subtracting \eqref{eq:circle-point2} from \eqref{eq:circle-point1} and
+\eqref{eq:circle-point3}, respectively, gives
+\begin{align*}
+4g+4f&=-8
+&\Longrightarrow\quad g+f&=-2, \tag{A}\\
+6g-4f&=-3. && \tag{B}
+\end{align*}
+From (A), $f=-2-g$. Substituting this into (B),
+\begin{align*}
+6g-4(-2-g)&=-3,\\
+10g+8&=-3,\\
+g&=-\frac{11}{10}.
+\end{align*}
+Therefore,
+\[
+f=-2-g=-2+\frac{11}{10}=-\frac9{10}.
+\]
+Using $g=-\frac{11}{10}$ and $f=-\frac9{10}$ in
+\eqref{eq:circle-point2},
+\begin{align*}
+-2\left(-\frac{11}{10}\right)
++2\left(-\frac9{10}\right)+c&=-2,\\
+\frac{22}{10}-\frac{18}{10}+c&=-2,\\
+c&=-\frac{12}{5}.
+\end{align*}
+Therefore the required circle is
+\[
+x^2+y^2-\frac{11}{5}x-\frac95y-\frac{12}{5}=0.
+\]
+Multiplying by $5$, we obtain
+\begin{equation}
+\boxed{5x^2+5y^2-11x-9y-12=0}.
+\label{eq:required-three-point-circle}
+\end{equation}
+\end{solutionbox}
+
+\clearpage
+\section{Lecture Summary}
+
+\begin{definitionbox}[Pair of Straight Lines]
+For $ax^2+2hxy+by^2+2gx+2fy+c=0$, the required condition is
+\[
+\boxed{
+\begin{vmatrix}a&h&g\\h&b&f\\g&f&c\end{vmatrix}=0}
+\quad\Longleftrightarrow\quad
+\boxed{abc+2fgh-af^2-bg^2-ch^2=0}.
+\]
+Treating the complete equation as a quadratic in $x$ gives
+\[
+\boxed{x=\frac{-(hy+g)\pm
+\sqrt{(hy+g)^2-a(by^2+2fy+c)}}{a}}.
+\]
+The two roots produce the two linear equations $L_1=0$ and $L_2=0$.
+\end{definitionbox}
+
+\begin{definitionbox}[Circle]
+\[
+\boxed{(x-\alpha)^2+(y-\beta)^2=r^2},
+\qquad
+\boxed{x^2+y^2+2gx+2fy+c=0}.
+\]
+For the general equation, the centre is $\boxed{(-g,-f)}$ and the radius is
+$\boxed{\sqrt{g^2+f^2-c}}$.
+\end{definitionbox}
+
+\begin{formulabox}[Intersection, Angle and Angle Bisectors]
+For $L_1=a_1x+b_1y+c_1=0$ and $L_2=a_2x+b_2y+c_2=0$:
+solve the two equations simultaneously for their intersection, and use
+\[
+\boxed{\tan\theta=\left|\frac{m_1-m_2}{1+m_1m_2}\right|},
+\qquad
+\boxed{
+\frac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}
+=\pm
+\frac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}.}
+\]
+\end{formulabox}
+
+% \begin{examplebox}[Final Results of the Worked Problems]
+% \small
+% \begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+% \item \textbf{1(i):} $(-x+y+1)(x+2y-1)=0$;
+% intersection $(1,0)$; $\theta=\tan^{-1}(3)$.
+% \item \textbf{2(ii):} $k=-4$ and $(2x-y-4)(x+y+1)=0$.
+% \item \textbf{3(ii):} $(4x-3y-1)(2x-2y+1)=0$.
+% \item \textbf{3(iii):} $(2x-y+3)(x+y-3)=0$.
+% \item \textbf{Circle through three points:}
+% $5x^2+5y^2-11x-9y-12=0$.
+% \end{enumerate}
+% \end{examplebox}
+
+% \clearpage
+\section{Practice Problems:}
+
+\subsection{Pair of Straight Lines}
+
+\begin{enumerate}[leftmargin=*,itemsep=8pt]
+\item Show that the following equations represent pairs of straight lines.
+Find also their points of intersection and the angles between them:
+  \begin{enumerate}[label=(\roman*),leftmargin=2.3em,itemsep=4pt]
+  \item $2y^2-xy-x^2+y+2x-1=0$;
+  \item $2x^2-2xy+x+2y-3=0$;
+  \item $x^2+3xy+2y^2+18x-321=0$;
+  \item $21x^2+40xy-21y^2+44x+122y-17=0$.
+  \end{enumerate}
+
+\item Find the values of $\lambda$ or $k$ so that the following equations may
+represent pairs of straight lines:
+  \begin{enumerate}[label=(\roman*),leftmargin=2.3em,itemsep=4pt]
+  \item $2\lambda xy-y^2+4x+2y+8=0$;
+  \item $2x^2+xy-y^2-2x-5y+k=0$;
+  \item $x^2-\lambda xy+2y^2+3x-5y+2=0$;
+  \item $12x^2-10xy+2y^2+11x-5y+\lambda=0$.
+  \end{enumerate}
+
+\item Find the equations of the bisectors of the angles between the following
+pairs of straight lines:
+  \begin{enumerate}[label=(\roman*),leftmargin=2.3em,itemsep=4pt]
+  \item $x^2+xy-6y^2-x-8y-2=0$;
+  \item $8x^2-14xy+6y^2+2x-y-1=0$;
+  \item $2x^2+xy-y^2-3x+6y-9=0$;
+  \item $2x^2+7xy+6y^2+13x+22y+20=0$.
+  \end{enumerate}
+\end{enumerate}
+
+\subsection{Circle}
+
+\begin{enumerate}[leftmargin=*,itemsep=8pt]
+\item Find the equation of the circle with:
+  \begin{enumerate}[label=(\roman*),leftmargin=2.3em,itemsep=4pt]
+  \item centre $(-2,-1)$ and radius $4$;
+  \item centre $(9,0)$ and radius $1$;
+  \item centre $(0,0)$ and radius $5$.
+  \end{enumerate}
+
+\item Find the centre and radius of each of the following circles:
+  \begin{enumerate}[label=(\roman*),leftmargin=2.3em,itemsep=4pt]
+  \item $5x^2+5y^2-11x-9y-12=0$;
+  \item $x^2+y^2+2x+2y+1=0$;
+  \item $x^2+y^2+2x-4y-8=0$.
+  \end{enumerate}
+
+\item Find the equation of the circle passing through the following points:
+  \begin{enumerate}[label=(\roman*),leftmargin=2.3em,itemsep=4pt]
+  \item $(1,3)$, $(2,-1)$, $(-1,1)$;
+  \item $(-4,-3)$, $(-1,-7)$, $(0,0)$;
+  \item $(3,1)$, $(4,-3)$, $(1,-1)$.
+  \end{enumerate}
+\end{enumerate}
+\end{document}

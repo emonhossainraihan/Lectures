@@ -1,0 +1,635 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array,booktabs,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\usepackage{graphicx}
+\graphicspath{{../../images/conics/}}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{titleblue}{RGB}{18,82,135}
+\definecolor{boxblue}{RGB}{226,240,251}
+\definecolor{boxgreen}{RGB}{232,247,235}
+\definecolor{linegreen}{RGB}{39,120,62}
+\definecolor{softgray}{RGB}{247,247,247}
+\definecolor{deepred}{RGB}{145,35,35}
+
+\hypersetup{colorlinks=true,linkcolor=titleblue,urlcolor=titleblue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\chead{Conic Sections}
+\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\setcounter{tocdepth}{2}
+
+\newtcolorbox{definitionbox}[1]{
+  enhanced,breakable,colback=boxblue,colframe=titleblue,
+  boxrule=0.8pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title={#1},fonttitle=\bfseries
+}
+\newtcolorbox{formulabox}[1]{
+  enhanced,breakable,colback=softgray,colframe=titleblue,
+  boxrule=0.7pt,arc=1.5mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title={#1},fonttitle=\bfseries
+}
+\newtcolorbox{examplebox}[1]{
+  enhanced,breakable,colback=boxgreen,colframe=linegreen,
+  boxrule=0.8pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title={#1},fonttitle=\bfseries
+}
+\newtcolorbox{answerbox}{
+  enhanced,breakable,colback=white,colframe=black,
+  boxrule=0.55pt,arc=1.2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title={Answer},fonttitle=\bfseries
+}
+\newtcolorbox{answercontinuation}{
+  enhanced,breakable,colback=white,colframe=black,
+  boxrule=0.55pt,arc=1.2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\e}{\mathrm e}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+
+% -------------------- Front page --------------------
+\pagenumbering{gobble}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.16\textheight}
+{\Huge\bfseries\color{titleblue} Conic Sections\par}
+\vspace{7mm}
+{\LARGE Parabola, Ellipse and Hyperbola\par}
+\vspace{4mm}
+{\large Focus--Directrix Definitions, Standard Forms, Formulae and Examples\par}
+\vspace{2mm}
+{\normalsize Based on the material in Sections 10.5 and 11.8\par}
+
+\vfill
+{\Large\bfseries Emon Hossain\par}
+\vspace{2mm}
+{\large Lecturer, MPS\par}
+{\large BRAC University\par}
+\vspace*{0.10\textheight}
+\end{titlepage}
+
+% -------------------- Table of contents --------------------
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries\color{titleblue} Table of Contents}
+\end{center}
+\vspace{2mm}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+
+% The lecture content begins on the page after the table of contents.
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\section{Parabola}
+
+\begin{definitionbox}{Definition of a Parabola}
+A \textbf{parabola} is the set of all points in a plane that are equidistant from a fixed point and a fixed line. The fixed point is called the \textbf{focus}, and the fixed line is called the \textbf{directrix}. The line through the focus perpendicular to the directrix is the \textbf{axis} of the parabola. The point where the axis meets the parabola is the \textbf{vertex}.
+
+For a point $P$ on a parabola,
+\begin{equation*}
+SP=PM,
+\end{equation*}
+where $S$ is the focus and $M$ is the foot of the perpendicular from $P$ to the directrix. In focus--directrix form, $SP=e\,PM$; for a parabola, the eccentricity is $e=1$.
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figure-01.pdf}
+\end{center}
+
+\subsection{Derivation of the Standard Equation $y^2=4ax$}
+Let the focus be $S(a,0)$ and the directrix be $x=-a$. For a point $P(x,y)$ on the parabola,
+\begin{align*}
+SP&=PM,\\
+\sqrt{(x-a)^2+y^2}&=|x+a|.
+\end{align*}
+Squaring both sides gives
+\begin{align*}
+(x-a)^2+y^2&=(x+a)^2,\\
+x^2-2ax+a^2+y^2&=x^2+2ax+a^2,\\
+\boxed{y^2=4ax}.
+\end{align*}
+Thus, the focus of $y^2=4ax$ is $(a,0)$, and its directrix is $x=-a$.
+
+\subsection{Parabolas in Standard Position}
+
+\begin{center}
+\includegraphics{figure-02.pdf}
+\end{center}
+
+\begin{formulabox}{Necessary Formulae for Parabolas in Standard Position ($p>0$)}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l *{4}{>{\centering\arraybackslash}X}}
+\toprule
+Description & $y^2=4px$ & $y^2=-4px$ & $x^2=4py$ & $x^2=-4py$\\
+\midrule
+Vertex & $(0,0)$ & $(0,0)$ & $(0,0)$ & $(0,0)$\\
+Focus & $(p,0)$ & $(-p,0)$ & $(0,p)$ & $(0,-p)$\\
+Directrix & $x=-p$ & $x=p$ & $y=-p$ & $y=p$\\
+Axis & $y=0$ & $y=0$ & $x=0$ & $x=0$\\
+Latus rectum line & $x=p$ & $x=-p$ & $y=p$ & $y=-p$\\
+Length of latus rectum & $4p$ & $4p$ & $4p$ & $4p$\\
+Opening & right & left & upward & downward\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\begin{examplebox}{Example 1: Focus, Directrix, and Graph}
+Find the focus and directrix of the parabola
+\begin{equation*}
+y^2+10x=0,
+\end{equation*}
+and sketch its graph.
+\end{examplebox}
+\begin{answerbox}
+\begin{align*}
+y^2+10x&=0,\\
+y^2&=-10x=4\left(-\frac52\right)x.
+\end{align*}
+Thus $p=-\frac52$. Therefore,
+\begin{equation*}
+\text{focus}=\left(-\frac52,0\right),\qquad
+\text{directrix}:x=\frac52,
+\end{equation*}
+and the parabola opens to the left.
+
+\begin{center}
+\includegraphics{figure-03.pdf}
+\end{center}
+\end{answerbox}
+
+\subsection{Parabolas with Vertex $(\alpha,\beta)$}
+The standard equations are
+\begin{equation*}
+(y-\beta)^2=4a(x-\alpha),
+\qquad
+(x-\alpha)^2=4a(y-\beta).
+\end{equation*}
+They are obtained from $Y^2=4aX$ and $X^2=4aY$ by putting
+\begin{equation*}
+X=x-\alpha,
+\qquad
+Y=y-\beta.
+\end{equation*}
+
+\begin{formulabox}{Necessary Formulae for Translated Parabolas}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Description & $(y-\beta)^2=4a(x-\alpha)$ & $(x-\alpha)^2=4a(y-\beta)$\\
+\midrule
+Vertex & $(\alpha,\beta)$ & $(\alpha,\beta)$\\
+Focus & $(\alpha+a,\beta)$ & $(\alpha,\beta+a)$\\
+Directrix & $x=\alpha-a$ & $y=\beta-a$\\
+Axis & $y=\beta$ & $x=\alpha$\\
+Latus rectum line & $x=\alpha+a$ & $y=\beta+a$\\
+Length of latus rectum & $4|a|$ & $4|a|$\\
+Opening & right if $a>0$, left if $a<0$ & up if $a>0$, down if $a<0$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\begin{center}
+\includegraphics{figure-04.pdf}
+\end{center}
+
+\begin{examplebox}{Example 2: Describe the Parabola}
+Describe the graph of
+\begin{equation*}
+y^2-8x-6y-23=0.
+\end{equation*}
+\end{examplebox}
+\begin{answerbox}
+Complete the square in $y$:
+\begin{align*}
+y^2-6y-8x-23&=0,\\
+y^2-6y+9&=8x+32,\\
+(y-3)^2&=8(x+4)=4(2)(x-(-4)).
+\end{align*}
+Hence
+\begin{equation*}
+\text{vertex}=(-4,3),\quad a=2,\quad
+\text{focus}=(-2,3),\quad
+\text{directrix}:x=-6,
+\end{equation*}
+with axis $y=3$ and latus rectum line $x=-2$.
+
+\textit{This is the algebraically correct sign completion of the handwritten equation.}
+
+\begin{center}
+\includegraphics{figure-05.pdf}
+\end{center}
+\end{answerbox}
+
+\section{Ellipse}
+
+\begin{definitionbox}{Definition of an Ellipse}
+An \textbf{ellipse} may be described equivalently in either of the following ways.
+
+\textbf{Two-focus definition:} It is the set of all points $P$ in a plane for which the sum of the distances from two fixed points $F_1$ and $F_2$ is constant:
+\begin{equation*}
+PF_1+PF_2=2a.
+\end{equation*}
+The fixed points are called the \textbf{foci}. Their midpoint is the \textbf{centre}. The longer axis is the \textbf{major axis}, and the shorter axis is the \textbf{minor axis}.
+
+\textbf{Focus--directrix definition:} Let $S$ be a fixed point (the focus), let $\ell$ be a fixed line (the directrix), and let $M$ be the foot of the perpendicular from $P$ to $\ell$. An ellipse is the locus of points $P$ satisfying
+\begin{equation*}
+SP=e\,PM, \qquad 0<e<1.
+\end{equation*}
+The constant $e$ is called the \textbf{eccentricity}. Because $e<1$, every point of the ellipse is closer to the focus than to the corresponding directrix.
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figure-06.pdf}
+\end{center}
+
+\subsection{Focus--Directrix Form and Derivation of the Standard Equation}
+Consider a horizontal ellipse centred at the origin. Take the right-hand focus
+\begin{equation*}
+S(ae,0)
+\end{equation*}
+and its corresponding directrix
+\begin{equation*}
+x=\frac{a}{e}, \qquad 0<e<1.
+\end{equation*}
+For a point $P(x,y)$ on the ellipse, let $M$ be the foot of the perpendicular from $P$ to the directrix. Then $PM=\frac{a}{e}-x$, and the defining relation is $SP=e\,PM$.
+
+\begin{center}
+\includegraphics{figure-07.pdf}
+\end{center}
+
+Using the distance formula,
+\begin{align*}
+SP&=e\,PM,\\
+\sqrt{(x-ae)^2+y^2}&=e\left(\frac{a}{e}-x\right)=a-ex.
+\end{align*}
+Squaring both sides and simplifying,
+\begin{align*}
+(x-ae)^2+y^2&=(a-ex)^2,\\
+x^2-2aex+a^2e^2+y^2&=a^2-2aex+e^2x^2,\\
+(1-e^2)x^2+y^2&=a^2(1-e^2).
+\end{align*}
+Since $0<e<1$, define
+\begin{equation*}
+b^2=a^2(1-e^2)>0.
+\end{equation*}
+Dividing by $a^2(1-e^2)=b^2$ gives
+\begin{equation*}
+\boxed{\frac{x^2}{a^2}+\frac{y^2}{b^2}=1},
+\qquad a>b>0.
+\end{equation*}
+Also,
+\begin{equation*}
+c=ae, \qquad c^2=a^2-b^2,
+\qquad e=\frac{c}{a}=\sqrt{\frac{a^2-b^2}{a^2}}.
+\end{equation*}
+
+\begin{center}
+\includegraphics{figure-08.pdf}
+\end{center}
+\newpage
+\subsection{Horizontal and Vertical Ellipses Centred at the Origin}
+
+\begin{formulabox}{Necessary Formulae for Ellipses Centred at $(0,0)$}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Description & Horizontal major axis & Vertical major axis\\
+\midrule
+Equation & $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, $a>b$ & $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, $b>a$\\
+Centre & $(0,0)$ & $(0,0)$\\
+Eccentricity & $e=\dfrac{\sqrt{a^2-b^2}}{a}$ & $e=\dfrac{\sqrt{b^2-a^2}}{b}$\\
+Vertices & $(\pm a,0)$ & $(0,\pm b)$\\
+Co-vertices & $(0,\pm b)$ & $(\pm a,0)$\\
+Foci & $(\pm ae,0)$ & $(0,\pm be)$\\
+Directrices & $x=\pm\dfrac{a}{e}$ & $y=\pm\dfrac{b}{e}$\\
+Latus rectum lines & $x=\pm ae$ & $y=\pm be$\\
+Major axis & $y=0$ & $x=0$\\
+Minor axis & $x=0$ & $y=0$\\
+Area & $\pi ab$ & $\pi ab$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\begin{center}
+\includegraphics{figure-09.pdf}
+\end{center}
+
+\clearpage
+\subsection{Ellipses with Centre $(\alpha,\beta)$}
+
+\begin{formulabox}{Necessary Formulae for Translated Ellipses}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Description & Horizontal major axis ($a>b$) & Vertical major axis ($b>a$)\\
+\midrule
+Equation & $\dfrac{(x-\alpha)^2}{a^2}+\dfrac{(y-\beta)^2}{b^2}=1$ & $\dfrac{(x-\alpha)^2}{a^2}+\dfrac{(y-\beta)^2}{b^2}=1$\\
+Centre & $(\alpha,\beta)$ & $(\alpha,\beta)$\\
+Eccentricity & $e=\dfrac{\sqrt{a^2-b^2}}{a}$ & $e=\dfrac{\sqrt{b^2-a^2}}{b}$\\
+Vertices & $(\alpha\pm a,\beta)$ & $(\alpha,\beta\pm b)$\\
+Co-vertices & $(\alpha,\beta\pm b)$ & $(\alpha\pm a,\beta)$\\
+Foci & $(\alpha\pm ae,\beta)$ & $(\alpha,\beta\pm be)$\\
+Directrices & $x=\alpha\pm\dfrac{a}{e}$ & $y=\beta\pm\dfrac{b}{e}$\\
+Major axis & $y=\beta$ & $x=\alpha$\\
+Minor axis & $x=\alpha$ & $y=\beta$\\
+Latus rectum lines & $x=\alpha\pm ae$ & $y=\beta\pm be$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\begin{center}
+\includegraphics{figure-10.pdf}
+\end{center}
+
+\begin{examplebox}{Example 3: Ellipse Centred at the Origin}
+Find the eccentricity, centre, foci, vertices, equations of the latus recta, equations of the directrices, and the major and minor axes of
+\begin{equation*}
+16x^2+25y^2=400.
+\end{equation*}
+\end{examplebox}
+\begin{answerbox}
+Divide by $400$:
+\begin{equation*}
+\frac{x^2}{25}+\frac{y^2}{16}=1.
+\end{equation*}
+Thus $a=5$, $b=4$, and the major axis is horizontal. Therefore,
+\begin{align*}
+e&=\sqrt{\frac{a^2-b^2}{a^2}}
+=\sqrt{\frac{25-16}{25}}=\frac35,\\
+\text{centre}&=(0,0),\\
+\text{foci}&=(\pm ae,0)=(\pm3,0),\\
+\text{vertices}&=(\pm5,0),\\
+\text{co-vertices}&=(0,\pm4),\\
+\text{latus rectum lines}&:x=\pm3,\\
+\text{directrices}&:x=\pm\frac{a}{e}=\pm\frac{25}{3},\\
+\text{major axis}&:y=0,\\
+\text{minor axis}&:x=0.
+\end{align*}
+
+\begin{center}
+\includegraphics{figure-11.pdf}
+\end{center}
+\end{answerbox}
+
+\begin{examplebox}{Practice from the Notes}
+Repeat the same analysis for
+\begin{equation*}
+5x^2+4y^2=20.
+\end{equation*}
+\end{examplebox}
+
+\begin{examplebox}{Example 4: A Translated Ellipse}
+Find the vertices and foci, find the equations of the directrices, and sketch the graph of
+\begin{equation*}
+9x^2-54x+y^2+2y+46=0.
+\end{equation*}
+\end{examplebox}
+\begin{answerbox}
+Complete the squares:
+\begin{align*}
+9(x^2-6x)+(y^2+2y)+46&=0,\\
+9\bigl((x-3)^2-9\bigr)+\bigl((y+1)^2-1\bigr)+46&=0,\\
+9(x-3)^2+(y+1)^2&=36,\\
+\frac{(x-3)^2}{4}+\frac{(y+1)^2}{36}&=1.
+\end{align*}
+The major axis is vertical. Here the horizontal semi-axis is $a=2$ and the vertical semi-major axis is $b=6$. Thus
+\begin{align*}
+\text{centre}&=(3,-1),\\
+e&=\sqrt{\frac{b^2-a^2}{b^2}}
+=\sqrt{\frac{36-4}{36}}=\frac{2\sqrt2}{3},\\
+c&=be=4\sqrt2,\\
+\text{vertices}&=(3,-1\pm6)=(3,5),(3,-7),\\
+\text{co-vertices}&=(3\pm2,-1)=(5,-1),(1,-1),\\
+\text{foci}&=(3,-1\pm4\sqrt2),\\
+\text{directrices}&:y=-1\pm\frac{b}{e}
+=-1\pm\frac{9}{\sqrt2}.
+\end{align*}
+
+\begin{center}
+\includegraphics{figure-12.pdf}
+\end{center}
+\end{answerbox}
+
+\clearpage\section{Hyperbola}
+
+\begin{definitionbox}{Definition of a Hyperbola}
+A \textbf{hyperbola} may be described equivalently in either of the following ways.
+
+\textbf{Two-focus definition:} It is the set of all points $P$ in a plane for which the absolute difference of the distances from two fixed points $F_1$ and $F_2$ is constant:
+\begin{equation*}
+\bigl|PF_1-PF_2\bigr|=2a.
+\end{equation*}
+The fixed points are the \textbf{foci}. The line through the foci is the \textbf{transverse axis}; the perpendicular line through the centre is the \textbf{conjugate axis}.
+
+\textbf{Focus--directrix definition:} Let $S$ be a fixed point (the focus), let $\ell$ be a fixed line (the directrix), and let $M$ be the foot of the perpendicular from $P$ to $\ell$. A hyperbola is the locus of points $P$ satisfying
+\begin{equation*}
+SP=e\,PM, \qquad e>1.
+\end{equation*}
+The constant $e$ is the \textbf{eccentricity}. Because $e>1$, every point on the corresponding branch is farther from the focus than from the corresponding directrix.
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figure-13.pdf}
+\end{center}
+
+\subsection{Focus--Directrix Form and Derivation of the Standard Equation}
+Consider the right branch of a horizontal hyperbola centred at the origin. Take the right-hand focus
+\begin{equation*}
+S(ae,0)
+\end{equation*}
+and its corresponding directrix
+\begin{equation*}
+x=\frac{a}{e}, \qquad e>1.
+\end{equation*}
+For a point $P(x,y)$ on the right branch, let $M$ be the foot of the perpendicular from $P$ to the directrix. Since $x>\frac{a}{e}$, we have $PM=x-\frac{a}{e}$, and the defining relation is $SP=e\,PM$.
+
+\begin{center}
+\includegraphics{figure-14.pdf}
+\end{center}
+
+Using the distance formula,
+\begin{align*}
+SP&=e\,PM,\\
+\sqrt{(x-ae)^2+y^2}&=e\left(x-\frac{a}{e}\right)=ex-a.
+\end{align*}
+Squaring both sides and simplifying,
+\begin{align*}
+(x-ae)^2+y^2&=(ex-a)^2,\\
+x^2-2aex+a^2e^2+y^2&=e^2x^2-2aex+a^2,\\
+(e^2-1)x^2-y^2&=a^2(e^2-1).
+\end{align*}
+Since $e>1$, define
+\begin{equation*}
+b^2=a^2(e^2-1)>0.
+\end{equation*}
+Dividing by $a^2(e^2-1)=b^2$ gives
+\begin{equation*}
+\boxed{\frac{x^2}{a^2}-\frac{y^2}{b^2}=1}.
+\end{equation*}
+Moreover,
+\begin{equation*}
+c=ae, \qquad c^2=a^2+b^2,
+\qquad e=\frac{c}{a}=\sqrt{\frac{a^2+b^2}{a^2}}>1.
+\end{equation*}
+The left branch is obtained from the left focus $(-ae,0)$ and the corresponding directrix $x=-a/e$.
+
+\subsection{Standard Forms Centred at the Origin}
+For a horizontal hyperbola,
+\begin{equation*}
+\boxed{\frac{x^2}{a^2}-\frac{y^2}{b^2}=1},
+\qquad
+c^2=a^2+b^2,
+\qquad
+c=ae,
+\qquad
+ e=\frac{c}{a}=\sqrt{\frac{a^2+b^2}{a^2}}>1.
+\end{equation*}
+For a vertical hyperbola, using the notation of the handwritten notes,
+\begin{equation*}
+\boxed{\frac{y^2}{b^2}-\frac{x^2}{a^2}=1},
+\qquad
+c^2=a^2+b^2,
+\qquad
+c=be,
+\qquad
+ e=\frac{c}{b}=\sqrt{\frac{a^2+b^2}{b^2}}>1.
+\end{equation*}
+
+\begin{center}
+\includegraphics{figure-15.pdf}
+\end{center}
+
+\begin{formulabox}{Necessary Formulae for Hyperbolas Centred at $(0,0)$}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Description & $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ & $\dfrac{y^2}{b^2}-\dfrac{x^2}{a^2}=1$\\
+\midrule
+Centre & $(0,0)$ & $(0,0)$\\
+Eccentricity & $e=\dfrac{\sqrt{a^2+b^2}}{a}$ & $e=\dfrac{\sqrt{a^2+b^2}}{b}$\\
+Foci & $(\pm ae,0)$ & $(0,\pm be)$\\
+Vertices & $(\pm a,0)$ & $(0,\pm b)$\\
+Directrices & $x=\pm\dfrac{a}{e}$ & $y=\pm\dfrac{b}{e}$\\
+Transverse axis & $y=0$ & $x=0$\\
+Conjugate axis & $x=0$ & $y=0$\\
+Asymptotes & $y=\pm\dfrac{b}{a}x$ & $y=\pm\dfrac{b}{a}x$\\
+Latus rectum lines & $x=\pm ae$ & $y=\pm be$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+\newpage
+\subsection{Hyperbolas with Centre $(\alpha,\beta)$}
+
+\begin{formulabox}{Necessary Formulae for Translated Hyperbolas}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Description & Horizontal transverse axis & Vertical transverse axis\\
+\midrule
+Equation & $\dfrac{(x-\alpha)^2}{a^2}-\dfrac{(y-\beta)^2}{b^2}=1$ & $\dfrac{(y-\beta)^2}{b^2}-\dfrac{(x-\alpha)^2}{a^2}=1$\\
+Centre & $(\alpha,\beta)$ & $(\alpha,\beta)$\\
+Eccentricity & $e=\dfrac{\sqrt{a^2+b^2}}{a}$ & $e=\dfrac{\sqrt{a^2+b^2}}{b}$\\
+Foci & $(\alpha\pm ae,\beta)$ & $(\alpha,\beta\pm be)$\\
+Vertices & $(\alpha\pm a,\beta)$ & $(\alpha,\beta\pm b)$\\
+Directrices & $x=\alpha\pm\dfrac{a}{e}$ & $y=\beta\pm\dfrac{b}{e}$\\
+Transverse axis & $y=\beta$ & $x=\alpha$\\
+Conjugate axis & $x=\alpha$ & $y=\beta$\\
+Asymptotes & $y-\beta=\pm\dfrac{b}{a}(x-\alpha)$ & $y-\beta=\pm\dfrac{b}{a}(x-\alpha)$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\begin{center}
+\includegraphics{figure-16.pdf}
+\end{center}
+
+\begin{examplebox}{Example 5: A Vertical Hyperbola}
+Find the eccentricity, the foci, the directrices, the vertices, and the asymptotes of
+\begin{equation*}
+\frac{y^2}{9}-\frac{x^2}{7}=1.
+\end{equation*}
+\end{examplebox}
+\begin{answerbox}
+Here $b=3$ and $a=\sqrt7$. Hence
+\begin{align*}
+e&=\sqrt{\frac{a^2+b^2}{b^2}}
+=\sqrt{\frac{7+9}{9}}=\frac43,\\
+\text{centre}&=(0,0),\\
+\text{foci}&=(0,\pm be)=(0,\pm4),\\
+\text{vertices}&=(0,\pm b)=(0,\pm3),\\
+\text{directrices}&:y=\pm\frac{b}{e}=\pm\frac94,\\
+\text{asymptotes}&:y=\pm\frac{b}{a}x
+=\pm\frac{3}{\sqrt7}x.
+\end{align*}
+
+\begin{center}
+\includegraphics{figure-17.pdf}
+\end{center}
+\end{answerbox}
+
+\begin{examplebox}{Example 6: A Translated Horizontal Hyperbola}
+Sketch the hyperbola and label its vertices and foci. Also find the equations of the directrices and asymptotes:
+\begin{equation*}
+16x^2-y^2-32x-6y=57.
+\end{equation*}
+\end{examplebox}
+\begin{answerbox}
+Complete the squares:
+\begin{align*}
+16(x^2-2x)-(y^2+6y)&=57,\\
+16\bigl((x-1)^2-1\bigr)-\bigl((y+3)^2-9\bigr)&=57,\\
+16(x-1)^2-(y+3)^2&=64,\\
+\frac{(x-1)^2}{4}-\frac{(y+3)^2}{64}&=1.
+\end{align*}
+Thus $a=2$, $b=8$, and the centre is $(1,-3)$. Also,
+\begin{align*}
+e&=\sqrt{\frac{a^2+b^2}{a^2}}
+=\sqrt{\frac{4+64}{4}}=\sqrt{17},\\
+c&=ae=2\sqrt{17},\\
+\text{vertices}&=(1\pm2,-3)=(-1,-3),(3,-3),\\
+\text{foci}&=(1\pm2\sqrt{17},-3),\\
+\text{directrices}&:x=1\pm\frac{a}{e}
+=1\pm\frac{2}{\sqrt{17}},\\
+\text{asymptotes}&:y+3=\pm\frac{b}{a}(x-1)
+=\pm4(x-1).
+\end{align*}
+
+\end{answerbox}
+
+% Keep this revised graph on its own page, as in the previous compiled version.
+\begin{answercontinuation}
+\begin{center}
+% The vertical scale is compressed by a factor of 5:
+% five y-units occupy the same physical length as one x-unit.
+\includegraphics{figure-18.pdf}
+\end{center}
+\end{answercontinuation}
+
+\end{document}

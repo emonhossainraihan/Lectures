@@ -1,0 +1,43 @@
+% !TeX root = ../main.tex
+\section{Null space, row space, and column space}
+\label{sec:matrix-spaces}
+An $m\times n$ matrix $A$ gives us three spaces. Which vectors are we combining or solving for?
+\begin{itemize}
+    \item The \textbf{null space} $\operatorname{Null}(A)=\{x\in\mathbb R^n:Ax=0\}$ contains the input vectors that go to zero. Linear combinations of such inputs also go to zero.
+    \item The \textbf{row space} $\operatorname{Row}(A)$ is the span in $\mathbb R^n$ of the $m$ rows. Row operations preserve this span because they can be reversed. The nonzero rows in echelon form give a basis.
+    \item The \textbf{column space} $\operatorname{Col}(A)=\{Ax:x\in\mathbb R^n\}$ is the span in $\mathbb R^m$ of the $n$ columns. Row operations preserve the relations among the columns, so use the pivot positions to pick columns from the original matrix.
+\end{itemize}
+If $A$ has $r$ pivots, both its row space and its column space have dimension $r$. There are $n-r$ free variables in $Ax=0$, so the null space has dimension $n-r$. That is the \textbf{rank--nullity theorem} for a matrix:
+\[
+\operatorname{rank}(A)+\operatorname{nullity}(A)=n.
+\]
+
+\begin{example}
+    Let's use one matrix for all three spaces. Row reduction gives
+    \[
+    A=\begin{pmatrix}2&-1&1\\1&2&-1\\1&7&-4\end{pmatrix}
+    \sim \begin{pmatrix}1&0&1/5\\0&1&-3/5\\0&0&0\end{pmatrix}.
+    \]
+    To find the null space, set $z=5t$. Then $x=-t$ and $y=3t$, so
+    \[
+    \operatorname{Null}(A)=\operatorname{span}\{(-1,3,5)^T\}.
+    \]
+    For the row space, take $(1,0,\tfrac15)$ and $(0,1,-\tfrac35)$. For the column space, take $(2,1,1)^T$ and $(-1,2,7)^T$ from the first two columns of $A$. Sure enough, rank $2$ plus nullity $1$ gives $3$.
+
+    If we call the transformation with matrix $A$ by the name $T$, these are also $\operatorname{Ker}(T)$ and $\operatorname{Im}(T)$, of dimensions $1$ and $2$, respectively.
+\end{example}
+
+\begin{example}
+    The set of $(x,y,z)$ with $x-y=0$ and $y+z=0$ is a null space:
+    \[
+    \begin{pmatrix}1&-1&0\\0&1&1\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=0.
+    \]
+    In fact $x=y=-z$, so this is the line spanned by $(1,1,-1)$ and is a vector space.
+
+    What about the set of $(x-2y,3y,x+y)$ with real $x,y$? Read the coefficients of $x$ and $y$ as columns:
+    \[
+    \begin{pmatrix}x-2y\\3y\\x+y\end{pmatrix}
+    =\begin{pmatrix}1&-2\\0&3\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.
+    \]
+    This time we have a column space, so it is also a vector space.
+\end{example}

@@ -1,0 +1,28 @@
+% !TeX root = ../main.tex
+\chapter{Lecture 5: Review of L1-L4}
+
+\textbf{Question:} Can applying elementary row operations change the column space? \\
+\textbf{Answer:} Yes. You can find some explanation \href{https://www.math.iitb.ac.in/~srg/106/Lecture8_D4.pdf?authuser=1}{here} and \href{https://math.stackexchange.com/q/2950357/736159?authuser=1}{here}. I also gave some intuition in Section~\ref{sec:pivot_col}.
+\\~\\
+\textbf{Question:} How to compute column space of a matrix $A$, $\operatorname{col} A$ and kernel of a matrix $A$, $\operatorname{Ker} A$?\\
+\textbf{Answer:} Row reduce $A$ to find the pivot positions, then take those columns from the original $A$ for a basis of the column space. For the kernel, solve $Ax=0$ by assigning parameters to the free variables. See Section~\ref{sec:matrix-spaces} for both calculations on the same matrix.
+
+\section{Characterization of Invertible Matrices}
+\begin{theorem}
+(The Invertible Matrix Theorem). Let $A$ be a square $n \times n$ matrix. Then the following are equivalent.
+\begin{enumerate}
+    \item A is an invertible matrix.
+    \item A is row equivalent to the $n \times n$ identity matrix, $\operatorname{rref}(A)=I_n$.
+    \item A has $n$ pivot positions.
+    \item The equation $A \mathbf{x}=\mathbf{0}$ has only the trivial solution, $\operatorname{Ker} A=\{0\}$.
+    \item The columns of A form a linearly independent set.
+    \item The linear transformation $\mathbf{x} \mapsto A \mathbf{x}$ is one-to-one.
+    \item The equation $A \mathbf{x}=\mathbf{b}$ has at least one solution for each $\mathbf{b} \in \mathbb{R}^n$.
+    \item The columns of $A$ span $\mathbb{R}^n$ or $\operatorname{rank}(A)=n$ or $\operatorname{Im}(A)=\mathbb R^n$.
+    \item The linear transformation $\mathbf{x} \mapsto A \mathbf{x}$ maps $\mathbb{R}^n$ onto $\mathbb{R}^n$.
+    \item There is an $n \times n$ matrix $C$ such that $C A=I$.
+    \item There is an $n \times n$ matrix $D$ such that $A D=I$.
+    \item $A^T$ is an invertible matrix.
+\end{enumerate}
+\end{theorem}
+We didn't prove this theorem in class, but we use it to determine whether the inverse exists. Don't worry if you didn't understand every statement above. We will gradually understand them in our upcoming lectures.

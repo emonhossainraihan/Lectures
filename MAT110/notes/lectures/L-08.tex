@@ -1,0 +1,955 @@
+\documentclass[12pt,a4paper]{article}
+
+% -------------------------------------------------
+% Packages
+% -------------------------------------------------
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{array,booktabs,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{setspace}
+
+% -------------------------------------------------
+% Colors
+% -------------------------------------------------
+\definecolor{titleblue}{RGB}{22,70,125}
+\definecolor{definitionblue}{RGB}{226,239,255}
+\definecolor{theoremgreen}{RGB}{229,246,233}
+\definecolor{examplegreen}{RGB}{235,248,238}
+\definecolor{noteyellow}{RGB}{255,248,218}
+\definecolor{practiceorange}{RGB}{255,239,218}
+\definecolor{softgray}{RGB}{246,247,249}
+\definecolor{darkred}{RGB}{150,25,35}
+
+% -------------------------------------------------
+% Hyperlinks and page style
+% -------------------------------------------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=titleblue,
+  urlcolor=titleblue,
+  citecolor=titleblue,
+  pdftitle={Lecture 08: Concavity, Points of Inflection, Taylor and Maclaurin Series},
+  pdfauthor={Emon Hossain}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Concavity, Inflection Points and Series}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+
+% -------------------------------------------------
+% Box styles
+% -------------------------------------------------
+\newtcolorbox{definitionbox}[1][]{
+  enhanced,
+  breakable,
+  colback=definitionblue,
+  colframe=titleblue,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title=\textbf{Definition},
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{theorembox}[1][]{
+  enhanced,
+  breakable,
+  colback=theoremgreen,
+  colframe=green!50!black,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title=\textbf{Theorem},
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced,
+  breakable,
+  colback=examplegreen,
+  colframe=green!45!black,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title=\textbf{Example},
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{notebox}[1][]{
+  enhanced,
+  breakable,
+  colback=noteyellow,
+  colframe=orange!65!black,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title=\textbf{Important Note},
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{practicebox}[1][]{
+  enhanced,
+  breakable,
+  colback=practiceorange,
+  colframe=orange!75!black,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  title=\textbf{Practice Problems},
+  fonttitle=\bfseries,
+  #1
+}
+
+\newcommand{\answer}{\par\medskip\textbf{Answer.}\quad}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+% =================================================
+% Title page
+% =================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{2.6cm}
+
+  {\fontsize{25}{30}\selectfont\bfseries\color{titleblue} Lecture 08\par}
+  \vspace{0.8cm}
+  {\fontsize{22}{28}\selectfont\bfseries Concavity and Points of Inflection\par}
+  \vspace{0.25cm}
+  {\fontsize{18}{23}\selectfont\bfseries Taylor and Maclaurin Series\par}
+
+  \vspace{2.4cm}
+  \begin{tcolorbox}[
+      width=0.72\textwidth,
+      colback=softgray,
+      colframe=titleblue,
+      boxrule=1pt,
+      arc=3mm,
+      left=4mm,right=4mm,top=4mm,bottom=4mm
+    ]
+    \centering
+    {\Large\bfseries Emon Hossain}\\[4pt]
+    {\large Lecturer, MPS}\\[2pt]
+    {\large BRAC University}
+  \end{tcolorbox}
+
+  \vfill
+\end{titlepage}
+
+% =================================================
+% Table of contents
+% =================================================
+\thispagestyle{empty}
+\tableofcontents
+\clearpage
+\setcounter{page}{1}
+
+% =================================================
+\section{Concavity}
+% =================================================
+
+The derivative $f'(x)$ tells us whether a function is increasing or decreasing. The way in which $f'(x)$ itself changes describes the \emph{concavity} of the graph.
+
+\begin{definitionbox}
+Let $f$ be differentiable on an open interval $I$.
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.2cm]
+  \item If $f'$ is increasing on $I$, then $f$ is \textbf{concave up} on $I$.
+  \item If $f'$ is decreasing on $I$, then $f$ is \textbf{concave down} on $I$.
+\end{enumerate}
+\end{definitionbox}
+
+Geometrically, a concave-up curve bends like a cup, while a concave-down curve bends like an inverted cup. Concavity does not by itself determine whether the function is increasing or decreasing.
+
+\subsection{Four possible combinations}
+
+\begin{center}
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7cm,height=5cm,
+  axis lines=middle,
+  xmin=-0.4,xmax=2.4,
+  ymin=-0.4,ymax=4.7,
+  xtick=\empty,ytick=\empty,
+  xlabel={$x$},ylabel={$f(x)$},
+  samples=100
+]
+\addplot[very thick,titleblue,domain=0:2]{x^2+0.5};
+\node[align=center,anchor=south west] at (axis cs:0.15,3.15) {\small $f'>0$, $f''>0$\\[-1pt]\small increasing, concave up};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7cm,height=5cm,
+  axis lines=middle,
+  xmin=-0.4,xmax=2.4,
+  ymin=-0.4,ymax=4.7,
+  xtick=\empty,ytick=\empty,
+  xlabel={$x$},ylabel={$f(x)$},
+  samples=100
+]
+\addplot[very thick,darkred,domain=0:2]{sqrt(x+0.15)+0.6};
+\node[align=center,anchor=south west] at (axis cs:0.55,2.55) {\small $f'>0$, $f''<0$\\[-1pt]\small increasing, concave down};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4mm}
+
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7cm,height=5cm,
+  axis lines=middle,
+  xmin=-0.4,xmax=2.4,
+  ymin=-0.4,ymax=4.7,
+  xtick=\empty,ytick=\empty,
+  xlabel={$x$},ylabel={$f(x)$},
+  samples=100
+]
+\addplot[very thick,titleblue,domain=0:2]{1/(x+0.45)+0.6};
+\node[align=center,anchor=south west] at (axis cs:0.55,2.8) {\small $f'<0$, $f''>0$\\[-1pt]\small decreasing, concave up};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7cm,height=5cm,
+  axis lines=middle,
+  xmin=-0.4,xmax=2.4,
+  ymin=-0.4,ymax=4.7,
+  xtick=\empty,ytick=\empty,
+  xlabel={$x$},ylabel={$f(x)$},
+  samples=100
+]
+\addplot[very thick,darkred,domain=0:2]{4.4-x^2};
+\node[align=center,anchor=south west] at (axis cs:0.15,1.05) {\small $f'<0$, $f''<0$\\[-1pt]\small decreasing, concave down};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\subsection{Second derivative test for concavity}
+
+\begin{theorembox}
+Let $f$ be twice differentiable on an interval $I$.
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.2cm]
+  \item If $f''(x)>0$ for every $x\in I$, then $f$ is concave up on $I$.
+  \item If $f''(x)<0$ for every $x\in I$, then $f$ is concave down on $I$.
+\end{enumerate}
+\end{theorembox}
+
+The theorem follows from the fact that $f''$ is the derivative of $f'$. Hence, $f''>0$ means that $f'$ is increasing, and $f''<0$ means that $f'$ is decreasing.
+
+% =================================================
+\section{Points of Inflection}
+% =================================================
+
+\begin{definitionbox}[title=\textbf{Definition: Point of Inflection}]
+Suppose that $f$ is continuous at $x=a$. If the graph of $f$ changes concavity at $x=a$, then the point
+\[
+(a,f(a))
+\]
+is called a \textbf{point of inflection} of the graph of $f$.
+\end{definitionbox}
+
+Possible candidates for inflection points occur where
+\[
+f''(x)=0
+\qquad\text{or}\qquad
+f''(x)\text{ is undefined}.
+\]
+However, a candidate becomes an inflection point only when the concavity actually changes across that value.
+
+\begin{notebox}
+The equation $f''(a)=0$ is not sufficient by itself. For example, for $f(x)=x^4$,
+\[
+f''(x)=12x^2,\qquad f''(0)=0,
+\]
+but $f''(x)>0$ on both sides of $0$. Therefore, $(0,0)$ is not an inflection point.
+\end{notebox}
+
+\subsection{A graph containing critical and inflection points}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=13cm,height=7.5cm,
+  axis lines=middle,
+  xmin=-0.4,xmax=4.6,
+  ymin=26,ymax=38,
+  xlabel={$x$},ylabel={$f(x)$},
+  xtick={0,1,2,3,4},
+  ytick={28,30,32,34,36},
+  grid=both,
+  minor tick num=1,
+  samples=200,
+  clip=false
+]
+\addplot[very thick,titleblue,domain=-0.25:4.25]{x^3-6*x^2+9*x+30};
+\addplot[only marks,mark=*,mark size=2.5pt] coordinates {(1,34) (2,32) (3,30)};
+\draw[dashed] (axis cs:1,26) -- (axis cs:1,34);
+\draw[dashed] (axis cs:2,26) -- (axis cs:2,32);
+\draw[dashed] (axis cs:3,26) -- (axis cs:3,30);
+\node[anchor=south west] at (axis cs:1,34) {\small local maximum $(1,34)$};
+\node[anchor=south west,text=darkred] at (axis cs:2,32) {\small inflection point $(2,32)$};
+\node[anchor=north west] at (axis cs:3,30) {\small local minimum $(3,30)$};
+\node[text=darkred] at (axis cs:0.65,29.1) {\small concave down};
+\node[text=darkred] at (axis cs:3.55,34.7) {\small concave up};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+% =================================================
+\section{Worked Example on Concavity and Inflection}
+% =================================================
+
+\begin{examplebox}[title=\textbf{Example 1}]
+Let
+\[
+f(x)=x^3-6x^2+9x+30.
+\]
+Determine the intervals on which $f$ is concave up and concave down. Find all points of inflection. Also identify the critical points and use the graph to confirm the results.
+\end{examplebox}
+
+\answer We first calculate the derivatives:
+\begin{align*}
+f'(x)&=3x^2-12x+9=3(x-1)(x-3),\\
+f''(x)&=6x-12=6(x-2).
+\end{align*}
+
+\subsection*{Step 1: Critical points}
+Critical points occur where $f'(x)=0$:
+\[
+3(x-1)(x-3)=0
+\quad\Longrightarrow\quad
+x=1,\,3.
+\]
+Their coordinates are
+\begin{align*}
+f(1)&=1-6+9+30=34,\\
+f(3)&=27-54+27+30=30.
+\end{align*}
+Thus, the critical points are $(1,34)$ and $(3,30)$.
+
+Since $f'$ changes from positive to negative at $x=1$, $(1,34)$ is a local maximum. Since $f'$ changes from negative to positive at $x=3$, $(3,30)$ is a local minimum.
+
+\subsection*{Step 2: Candidate for an inflection point}
+Set $f''(x)=0$:
+\[
+6x-12=0
+\quad\Longrightarrow\quad
+x=2.
+\]
+Also,
+\[
+f(2)=8-24+18+30=32.
+\]
+Hence, the candidate point is $(2,32)$.
+
+\subsection*{Step 3: Concavity test}
+The value $x=2$ divides the real line into two intervals.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\centering\arraybackslash}p{2.7cm}
+                >{\centering\arraybackslash}p{2.5cm}
+                >{\centering\arraybackslash}p{3.2cm}
+                >{\centering\arraybackslash}p{3.5cm}}
+\toprule
+Interval & Test point & Sign of $f''(x)=6x-12$ & Conclusion \\
+\midrule
+$(-\infty,2)$ & $x=0$ & $f''(0)=-12<0$ & $f$ is concave down \\
+$(2,\infty)$ & $x=3$ & $f''(3)=6>0$ & $f$ is concave up \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Therefore,
+\[
+\boxed{\text{$f$ is concave down on }(-\infty,2)}
+\]
+and
+\[
+\boxed{\text{$f$ is concave up on }(2,\infty)}.
+\]
+Since the concavity changes at $x=2$, the point
+\[
+\boxed{(2,32)}
+\]
+is a point of inflection.
+
+\begin{notebox}[title=\textbf{Observation}]
+At an inflection point the graph changes the direction in which it bends. The slope $f'(2)=-3$ is not zero, so an inflection point need not be a critical point.
+\end{notebox}
+
+% =================================================
+\section{Taylor Series}
+% =================================================
+
+Taylor series express a sufficiently differentiable function as an infinite power series centred at a specified point.
+
+\begin{definitionbox}[title=\textbf{Definition: Taylor Series}]
+The Taylor series of a function $f$ about $x=a$ is
+\begin{align*}
+f(x)
+&=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots\\
+&\quad+\frac{f^{(n)}(a)}{n!}(x-a)^n+\cdots\\
+&=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n,
+\end{align*}
+provided that the series converges to $f(x)$.
+\end{definitionbox}
+
+\subsection{Taylor polynomial}
+
+When the Taylor series is truncated after the term of degree $n$, we obtain the Taylor polynomial of degree $n$ about $x=a$:
+\[
+P_{n,a}(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k.
+\]
+That is,
+\[
+P_{n,a}(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+
+\frac{f^{(n)}(a)}{n!}(x-a)^n.
+\]
+
+\begin{notebox}[title=\textbf{Meaning of the Taylor Polynomial}]
+The polynomial $P_{n,a}$ has the same value and the same first $n$ derivatives as $f$ at $x=a$:
+\[
+P_{n,a}^{(k)}(a)=f^{(k)}(a),
+\qquad k=0,1,\ldots,n.
+\]
+Therefore, near $x=a$, the Taylor polynomial can be used to approximate $f$.
+\end{notebox}
+
+% =================================================
+\section{Taylor Series of $\cos x$ about $x=\frac{\pi}{2}$}
+% =================================================
+
+\begin{examplebox}[title=\textbf{Example 2}]
+Find the Taylor series expansion of
+\[
+f(x)=\cos x
+\]
+about $x=\dfrac{\pi}{2}$.
+\end{examplebox}
+
+\answer Let $a=\dfrac{\pi}{2}$. The derivatives repeat in a cycle:
+\begin{align*}
+f(x)&=\cos x, & f\left(\frac{\pi}{2}\right)&=0,\\
+f'(x)&=-\sin x, & f'\left(\frac{\pi}{2}\right)&=-1,\\
+f''(x)&=-\cos x, & f''\left(\frac{\pi}{2}\right)&=0,\\
+f^{(3)}(x)&=\sin x, & f^{(3)}\left(\frac{\pi}{2}\right)&=1,\\
+f^{(4)}(x)&=\cos x, & f^{(4)}\left(\frac{\pi}{2}\right)&=0.
+\end{align*}
+
+Substituting into the Taylor formula,
+\begin{align*}
+\cos x
+&=0-\left(x-\frac{\pi}{2}\right)
++0\cdot\frac{\left(x-\frac{\pi}{2}\right)^2}{2!}
++\frac{\left(x-\frac{\pi}{2}\right)^3}{3!}
+-\frac{\left(x-\frac{\pi}{2}\right)^5}{5!}+\cdots\\
+&= -\left(x-\frac{\pi}{2}\right)
++\frac{\left(x-\frac{\pi}{2}\right)^3}{3!}
+-\frac{\left(x-\frac{\pi}{2}\right)^5}{5!}
++\cdots.
+\end{align*}
+
+Hence,
+\[
+\boxed{
+\cos x
+=\sum_{n=0}^{\infty}
+\frac{(-1)^{n+1}}{(2n+1)!}
+\left(x-\frac{\pi}{2}\right)^{2n+1}
+}
+\]
+for every real $x$.
+
+Equivalently, because
+\[
+\cos x=-\sin\left(x-\frac{\pi}{2}\right),
+\]
+the same expansion follows immediately from the Maclaurin series of $\sin x$.
+
+% =================================================
+\section{Additional Taylor Series Examples}
+% =================================================
+
+\begin{examplebox}[title=\textbf{Example 3: Taylor Series of $e^x$ about $x=1$}]
+Find the Taylor series expansion of
+\[
+f(x)=e^x
+\]
+about $x=1$.
+\end{examplebox}
+
+\answer Since every derivative of $e^x$ is $e^x$, we have
+\[
+f^{(n)}(1)=e
+\qquad\text{for every }n\geq 0.
+\]
+Therefore,
+\begin{align*}
+e^x
+&=e+e(x-1)+\frac{e}{2!}(x-1)^2+\frac{e}{3!}(x-1)^3+\cdots\\
+&=e\left[1+(x-1)+\frac{(x-1)^2}{2!}+\frac{(x-1)^3}{3!}+\cdots\right].
+\end{align*}
+Hence,
+\[
+\boxed{
+e^x=e\sum_{n=0}^{\infty}\frac{(x-1)^n}{n!}
+}
+\]
+for every real $x$.
+
+\begin{examplebox}[title=\textbf{Example 4: Taylor Series of $\ln x$ about $x=1$}]
+Find the Taylor series expansion of
+\[
+f(x)=\ln x
+\]
+about $x=1$.
+\end{examplebox}
+
+\answer We calculate
+\begin{align*}
+f(1)&=0,\\
+f'(x)&=\frac{1}{x}, & f'(1)&=1,\\
+f''(x)&=-\frac{1}{x^2}, & f''(1)&=-1,\\
+f^{(3)}(x)&=\frac{2!}{x^3}, & f^{(3)}(1)&=2!,\\
+f^{(4)}(x)&=-\frac{3!}{x^4}, & f^{(4)}(1)&=-3!.
+\end{align*}
+For $n\geq 1$,
+\[
+f^{(n)}(1)=(-1)^{n-1}(n-1)!.
+\]
+Thus,
+\begin{align*}
+\ln x
+&=(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}
+-\frac{(x-1)^4}{4}+\cdots\\
+&=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{(x-1)^n}{n}.
+\end{align*}
+Therefore,
+\[
+\boxed{
+\ln x=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{(x-1)^n}{n}
+}
+\]
+%for $|x-1|<1$. The expansion also converges at $x=2$, where it gives the alternating harmonic series for $\ln 2$.
+
+\begin{examplebox}[title=\textbf{Example 5: Taylor Series of $e^{5x}\sin x$ about $x=\frac{\pi}{2}$}]
+Find the Taylor series expansion of
+\[
+y=e^{5x}\sin x
+\]
+about $x=\dfrac{\pi}{2}$ using successive derivatives.
+\end{examplebox}
+
+\answer Let
+\[
+f(x)=e^{5x}\sin x,
+\qquad a=\frac{\pi}{2}.
+\]
+The Taylor series of $f$ about $x=a$ is
+\[
+f(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2
++\frac{f^{(3)}(a)}{3!}(x-a)^3+\cdots.
+\]
+
+We now calculate the successive derivatives:
+\begin{align*}
+f(x)&=e^{5x}\sin x,\\
+f'(x)&=e^{5x}(5\sin x+\cos x),\\
+f''(x)&=e^{5x}(24\sin x+10\cos x),\\
+f^{(3)}(x)&=e^{5x}(110\sin x+74\cos x),\\
+f^{(4)}(x)&=e^{5x}(476\sin x+480\cos x),\\
+f^{(5)}(x)&=e^{5x}(1900\sin x+2876\cos x),\\
+f^{(6)}(x)&=e^{5x}(6624\sin x+16280\cos x).
+\end{align*}
+
+Since
+\[
+\sin\frac{\pi}{2}=1,
+\qquad
+\cos\frac{\pi}{2}=0,
+\]
+we obtain
+\begin{align*}
+f\left(\frac{\pi}{2}\right)&=e^{5\pi/2},\\
+f'\left(\frac{\pi}{2}\right)&=5e^{5\pi/2},\\
+f''\left(\frac{\pi}{2}\right)&=24e^{5\pi/2},\\
+f^{(3)}\left(\frac{\pi}{2}\right)&=110e^{5\pi/2},\\
+f^{(4)}\left(\frac{\pi}{2}\right)&=476e^{5\pi/2},\\
+f^{(5)}\left(\frac{\pi}{2}\right)&=1900e^{5\pi/2},\\
+f^{(6)}\left(\frac{\pi}{2}\right)&=6624e^{5\pi/2}.
+\end{align*}
+
+Substituting these values into the Taylor formula gives
+\begin{align*}
+e^{5x}\sin x
+=e^{5\pi/2}\Bigg[&1
++5\left(x-\frac{\pi}{2}\right)
++\frac{24}{2!}\left(x-\frac{\pi}{2}\right)^2
++\frac{110}{3!}\left(x-\frac{\pi}{2}\right)^3\\
+&+\frac{476}{4!}\left(x-\frac{\pi}{2}\right)^4
++\frac{1900}{5!}\left(x-\frac{\pi}{2}\right)^5
++\frac{6624}{6!}\left(x-\frac{\pi}{2}\right)^6
++\cdots\Bigg].
+\end{align*}
+Therefore,
+\[
+\boxed{
+\begin{aligned}
+e^{5x}\sin x
+=e^{5\pi/2}\Bigg[&1
++5\left(x-\frac{\pi}{2}\right)
++12\left(x-\frac{\pi}{2}\right)^2
++\frac{55}{3}\left(x-\frac{\pi}{2}\right)^3\\
+&+\frac{119}{6}\left(x-\frac{\pi}{2}\right)^4
++\frac{95}{6}\left(x-\frac{\pi}{2}\right)^5
++\frac{46}{5}\left(x-\frac{\pi}{2}\right)^6
++\cdots\Bigg].
+\end{aligned}
+}
+\]
+
+% \begin{notebox}[title=\textbf{Derivative Pattern}]
+% If
+% \[
+% f^{(n)}(x)=e^{5x}\bigl(A_n\sin x+B_n\cos x\bigr),
+% \]
+% then differentiation gives
+% \[
+% A_{n+1}=5A_n-B_n,
+% \qquad
+% B_{n+1}=A_n+5B_n,
+% \]
+% with $A_0=1$ and $B_0=0$. Hence
+% \[
+% f^{(n)}\left(\frac{\pi}{2}\right)=e^{5\pi/2}A_n,
+% \]
+% which generates all the coefficients of the Taylor series by derivatives.
+% \end{notebox}
+
+\begin{notebox}[title=\textbf{Taylor Series versus Taylor Polynomial}]
+A Taylor \emph{series} contains infinitely many terms, whereas a Taylor polynomial keeps only finitely many terms. For example, the fourth-degree Taylor polynomial for $f(x)=e^{5x}\sin x$ about $x=\dfrac{\pi}{2}$ is
+\[
+P_4(x)=e^{5\pi/2}\left[
+1+5\left(x-\frac{\pi}{2}\right)
++12\left(x-\frac{\pi}{2}\right)^2
++\frac{55}{3}\left(x-\frac{\pi}{2}\right)^3
++\frac{119}{6}\left(x-\frac{\pi}{2}\right)^4
+\right].
+\]
+It provides a convenient local approximation when $x$ is close to $\dfrac{\pi}{2}$.
+\end{notebox}
+
+% =================================================
+\section{Maclaurin Series}
+% =================================================
+
+\begin{definitionbox}[title=\textbf{Definition: Maclaurin Series}]
+A Taylor series centred at $a=0$ is called a \textbf{Maclaurin series}. Thus,
+\begin{align*}
+f(x)
+&=f(0)+f'(0)x+\frac{f''(0)}{2!}x^2
++\frac{f^{(3)}(0)}{3!}x^3+\cdots\\
+&=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n,
+\end{align*}
+provided the series converges to $f(x)$.
+\end{definitionbox}
+
+% =================================================
+\section{Maclaurin Series of $\dfrac{1}{1-x}$}
+% =================================================
+
+\begin{examplebox}[title=\textbf{Example 6}]
+Find the Maclaurin series expansion of
+\[
+f(x)=\frac{1}{1-x}.
+\]
+\end{examplebox}
+
+\answer We have
+\[
+f(x)=(1-x)^{-1}.
+\]
+Its derivatives are
+\begin{align*}
+f'(x)&=(1-x)^{-2},\\
+f''(x)&=2(1-x)^{-3},\\
+f^{(3)}(x)&=3!(1-x)^{-4},\\
+&\ \vdots\\
+f^{(n)}(x)&=n!(1-x)^{-(n+1)}.
+\end{align*}
+Therefore,
+\[
+f^{(n)}(0)=n!.
+\]
+Substituting into the Maclaurin formula gives
+\begin{align*}
+\frac{1}{1-x}
+&=\sum_{n=0}^{\infty}\frac{n!}{n!}x^n\\
+&=1+x+x^2+x^3+\cdots.
+\end{align*}
+Hence,
+\[
+\boxed{\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n}
+\qquad\text{for }|x|<1.
+\]
+
+\begin{notebox}[title=\textbf{Convergence Condition}]
+The expansion is the geometric series with common ratio $x$. It converges only when $|x|<1$. At $x=1$ it becomes $1+1+1+\cdots$, and at $x=-1$ it becomes $1-1+1-1+\cdots$; neither converges in the ordinary sense.
+\end{notebox}
+
+% =================================================
+\section{Additional Maclaurin Series Examples}
+% =================================================
+
+\begin{examplebox}[title=\textbf{Example 7: Maclaurin Series of $e^x$}]
+Find the Maclaurin series of $e^x$.
+\end{examplebox}
+
+\answer Since $f^{(n)}(x)=e^x$ for every $n$,
+\[
+f^{(n)}(0)=1.
+\]
+Hence,
+\[
+\boxed{
+e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\cdots
+=\sum_{n=0}^{\infty}\frac{x^n}{n!}
+}
+\]
+for every $x\in\R$.
+
+\begin{examplebox}[title=\textbf{Example 8: Maclaurin Series of $\sin x$ and $\cos x$}]
+Find the Maclaurin series of $\sin x$ and $\cos x$.
+\end{examplebox}
+
+\answer The derivatives of sine and cosine repeat after every four differentiations. At $x=0$, only alternating odd derivatives of $\sin x$ and alternating even derivatives of $\cos x$ are nonzero. Therefore,
+\[
+\boxed{
+\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots
+=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{(2n+1)!}
+}
+\]
+and
+\[
+\boxed{
+\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots
+=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n}}{(2n)!}
+}
+\]
+for every real $x$.
+
+\begin{examplebox}[title=\textbf{Example 9: Maclaurin Series of $\ln(1+x)$}]
+Find the Maclaurin series of
+\[
+f(x)=\ln(1+x).
+\]
+\end{examplebox}
+
+\answer From the Taylor expansion of $\ln x$ about $x=1$, replace $x-1$ by $x$. Thus,
+\[
+\boxed{
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots
+=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^n}{n}
+}
+\]
+for $-1<x\leq 1$. At $x=1$,
+\[
+\ln 2=1-\frac12+\frac13-\frac14+\cdots.
+\]
+
+% \begin{examplebox}[title=\textbf{Example 10: Maclaurin Series of $\tan^{-1}x$}]
+% Find the Maclaurin series of $\tan^{-1}x$.
+% \end{examplebox}
+
+% \answer For $|x|<1$,
+% \[
+% \frac{1}{1+x^2}=1-x^2+x^4-x^6+\cdots.
+% \]
+% Since
+% \[
+% \frac{d}{dx}\bigl(\tan^{-1}x\bigr)=\frac{1}{1+x^2},
+% \]
+% integrating term by term from $0$ to $x$ gives
+% \begin{align*}
+% \tan^{-1}x
+% &=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots\\
+% &=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1}.
+% \end{align*}
+% Hence,
+% \[
+% \boxed{
+% \tan^{-1}x=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1}
+% }
+% \]
+% for $-1\leq x\leq 1$. In particular,
+% \[
+% \frac{\pi}{4}=1-\frac13+\frac15-\frac17+\cdots.
+% \]
+
+\begin{examplebox}[title=\textbf{Example 10: Obtaining a New Series by Substitution}]
+Use the Maclaurin series of $e^x$ to find a series for $e^{x^2}$.
+\end{examplebox}
+
+\answer Starting from
+\[
+e^u=\sum_{n=0}^{\infty}\frac{u^n}{n!},
+\]
+put $u=x^2$. Then
+\[
+\boxed{
+e^{x^2}=1+x^2+\frac{x^4}{2!}+\frac{x^6}{3!}+\cdots
+=\sum_{n=0}^{\infty}\frac{x^{2n}}{n!}
+}
+\]
+for every real $x$.
+
+\subsection{Frequently used Maclaurin series}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.22\textwidth}p{0.52\textwidth}p{0.17\textwidth}}
+\toprule
+\textbf{Function} & \textbf{Maclaurin series} & \textbf{Validity} \\
+\midrule
+$e^x$ & $\displaystyle \sum_{n=0}^{\infty}\frac{x^n}{n!}$ & all $x$ \\
+$\sin x$ & $\displaystyle \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{(2n+1)!}$ & all $x$ \\
+$\cos x$ & $\displaystyle \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n}}{(2n)!}$ & all $x$ \\
+$\dfrac{1}{1-x}$ & $\displaystyle \sum_{n=0}^{\infty}x^n$ & $|x|<1$ \\
+$\ln(1+x)$ & $\displaystyle \sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^n}{n}$ & $-1<x\leq 1$ \\
+$\tan^{-1}x$ & $\displaystyle \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1}$ & $|x|\leq 1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notebox}[title=\textbf{Useful Operations on Power Series}]
+Within the interval of convergence, a power series may be differentiated, integrated, multiplied by a power of $x$, or used with a suitable substitution. These operations often produce new series without repeatedly calculating higher derivatives.
+\end{notebox}
+
+% =================================================
+\section{Summary}
+% =================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{0.31\textwidth}p{0.60\textwidth}}
+\toprule
+\textbf{Concept} & \textbf{Main criterion or formula} \\
+\midrule
+Concave up & $f'$ is increasing; when $f''$ exists, usually test $f''(x)>0$. \\
+Concave down & $f'$ is decreasing; when $f''$ exists, usually test $f''(x)<0$. \\
+Inflection point & The graph changes concavity at $x=a$ and $f$ is continuous there. \\
+Candidate values & Solve $f''(x)=0$ and include values where $f''$ is undefined. \\
+Taylor series about $a$ & $\displaystyle \sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n$. \\
+Taylor polynomial & $\displaystyle P_{n,a}(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k$. \\
+Maclaurin series & Taylor series with $a=0$: $\displaystyle \sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n$. \\
+Interval of convergence & The set of $x$-values for which the series converges; endpoints must be tested separately. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =================================================
+\section{Practice Problems}
+% =================================================
+
+\begin{practicebox}
+\begin{enumerate}[leftmargin=0.75cm,itemsep=4pt]
+  \item Determine the intervals of concavity and all inflection points of
+  \[
+  f(x)=x^4-4x^3.
+  \]
+
+  \item Find the intervals on which
+  \[
+  f(x)=\ln(x^2+1)
+  \]
+  is concave up or concave down.
+
+  \item Show that $x=0$ is not an inflection point of $f(x)=x^4$, although $f''(0)=0$.
+
+  \item Find the Taylor polynomial of degree $4$ for $f(x)=e^x$ about $x=1$.
+
+  \item Find the Taylor series of $\sin x$ about $x=\pi$.
+
+  \item Find the Taylor series of $\dfrac{1}{x}$ about $x=2$.
+
+  % \item Find the Maclaurin series of
+  % \[
+  % \frac{1}{1+x}
+  % \]
+  % and state its interval of convergence.
+
+  \item Use a known Maclaurin series to find a series for $xe^{x^2}$.
+
+  % \item Use term-by-term integration to obtain a power series for
+  % \[
+  % \int_0^x \frac{1}{1+t^4}\,dt.
+  % \]
+
+  % \item Find the first five nonzero terms of the Maclaurin series of
+  % \[
+  % \frac{\sin x}{x},
+  % \]
+  % taking its continuous extension at $x=0$.
+
+  \item Use the Maclaurin polynomial of degree $4$ for $e^x$ to approximate $e^{0.2}$.
+
+
+%-----------------------------------------------------
+
+\item Find the Taylor series for the following functions:
+\begin{enumerate}
+    \item $\sin x$, at $x_0=\dfrac{\pi}{2}$.
+    \item $\ln x$, at $x_0=2$.
+\end{enumerate}
+
+\item Expand $y=\ln x$ in powers of $x-2$ and $y=e^{ax}$ in powers of $x-1$.
+
+\item Find the Maclaurin series for the functions $e^{ax}$ and $\cos x$.
+
+\item Find the Maclaurin polynomials $p_1$, $p_2$, $p_3$, and $p_4$ for $e^x\cos x$.
+
+\item Expand $y=\ln(x+1)$ and $y=\dfrac{\sin x}{\cos x}$ in powers of $x$.
+\end{enumerate}
+
+\end{practicebox}
+
+%------------------------------------------------------
+
+\end{document}

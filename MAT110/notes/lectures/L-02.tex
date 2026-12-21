@@ -1,0 +1,989 @@
+\documentclass[12pt,a4paper]{article}
+% Overleaf ultra-fast edition: pre-rendered vector graphs prevent timeouts.
+\usepackage[margin=0.82in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{mathptmx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{fancyhdr,lastpage}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\pgfplotsset{compat=1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{2}
+
+\definecolor{bracblue}{HTML}{005A8B}
+\definecolor{defblue}{HTML}{EAF4FB}
+\definecolor{defborder}{HTML}{2878A5}
+\definecolor{examplegreen}{HTML}{EAF7EA}
+\definecolor{exampleborder}{HTML}{2E8B57}
+\definecolor{softgray}{HTML}{F4F5F7}
+\definecolor{accentred}{HTML}{A32020}
+\definecolor{graphpurple}{HTML}{6A3D9A}
+
+
+
+\usepackage[margin=0.82in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\graphicspath{{../../images/}}
+\usepackage[dvipsnames,table]{xcolor}
+% Load only the tcolorbox libraries used below.  This keeps compilation fast
+% on Overleaf while preserving the same appearance.
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{booktabs,array}
+\usepackage{fancyhdr,lastpage}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tcolorbox}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+% Vector graph assets are included in the project folder for fast compilation.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{2}
+
+\definecolor{bracblue}{HTML}{005A8B}
+\definecolor{defblue}{HTML}{EAF4FB}
+\definecolor{defborder}{HTML}{2878A5}
+\definecolor{examplegreen}{HTML}{EAF7EA}
+\definecolor{exampleborder}{HTML}{2E8B57}
+\definecolor{softgray}{HTML}{F4F5F7}
+\definecolor{accentred}{HTML}{A32020}
+\definecolor{graphpurple}{HTML}{6A3D9A}
+
+\newtcolorbox{definitionbox}[1][]{
+  enhanced,breakable,colback=defblue,colframe=defborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,colback=examplegreen,colframe=exampleborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+%-------------------------------------
+\newtcolorbox{homeworkbox}[1][]{
+  enhanced,breakable,colback=examplegreen,colframe=exampleborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+%-------------------------------------
+
+\newtcolorbox{solutionbox}{
+  enhanced,breakable,colback=white,colframe=black!35,
+  boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=Solution
+}
+\newtcolorbox{notebox}[1][Note]{
+  enhanced,breakable,colback=softgray,colframe=black!55,
+  boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=#1
+}
+\newcommand{\answer}[1]{\begin{equation*}\boxed{#1}\end{equation*}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small MAT110: Differential Calculus and Co-ordinate Geometry}
+\rhead{\small Lecture 02}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\pagenumbering{gobble}
+
+%--------------------------- Title page ---------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.25cm}
+{\color{bracblue}\rule{\textwidth}{1.5pt}}\\[1.0cm]
+{\color{bracblue}\Huge\bfseries MAT110}\\[0.3cm]
+{\Large Differential Calculus and Co-ordinate Geometry}\\[1.4cm]
+{\fontsize{28}{34}\selectfont\bfseries Lecture 02}\\[0.4cm]
+{\LARGE\color{bracblue}\bfseries The Squeeze Theorem, Limit at Infinity}\\[0.45cm]
+{\large Applications, Fundamental Trigonometric Limits, Oscillation, Limit at infinity}
+
+\vfill
+\begin{tcolorbox}[width=0.78\textwidth,colback=softgray,colframe=bracblue,
+arc=2mm,boxrule=0.8pt]
+\centering
+{\Large\bfseries Emon Hossain}\\[2mm]
+Lecturer in Mathematics\\
+Department of Mathematics and Physical Sciences\\
+BRAC University
+\end{tcolorbox}
+\vfill
+{\color{bracblue}\rule{\textwidth}{1.5pt}}
+\end{titlepage}
+
+%--------------------------- Contents ---------------------------
+\thispagestyle{empty}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+%----------------------------------
+\section{The Squeeze Theorem}
+
+\begin{definitionbox}[Squeeze Theorem\emph{(Theorem 1.6.4, H.Anton Book,
+page 123)}]
+Let $f$, $g$, and $h$ be functions satisfying
+\begin{equation*}
+g(x)\le f(x)\le h(x)
+\end{equation*}
+for every $x$ in some open interval $I$ containing the number $c$, with the
+possible exception that these inequalities need not hold at $x=c$.
+
+If $g(x)$ and $h(x)$ have the same limit as $x$ approaches $c$, say
+\begin{equation*}
+\lim_{x\to c}g(x)=\lim_{x\to c}h(x)=L,
+\end{equation*}
+then $f(x)$ also has this limit:
+\begin{equation*}
+\boxed{\lim_{x\to c}f(x)=L.}
+\end{equation*}
+\end{definitionbox}
+\subsection{Geometric Interpretation}
+The function $f$ is trapped between the lower function $g$ and the upper
+function $h$. As $x$ approaches $c$, both bounding functions approach the same
+number $L$. Consequently, $f(x)$ is forced to approach $L$.
+
+\begin{center}
+\includegraphics{figure-1.pdf}
+
+\small Both bounding graphs approach the point with height $L$ as $x\to c$.
+\end{center}
+
+For every $x\in I$ for which the inequalities hold,
+\begin{equation*}
+g(x)\le f(x)\le h(x).
+\end{equation*}
+Taking limits gives
+\begin{equation*}
+\lim_{x\to c}g(x)
+\le
+\lim_{x\to c}f(x)
+\le
+\lim_{x\to c}h(x).
+\end{equation*}
+Since the outer limits are both $L$,
+\begin{equation*}
+L\le\lim_{x\to c}f(x)\le L,
+\end{equation*}
+and therefore
+\begin{equation*}
+\lim_{x\to c}f(x)=L.
+\end{equation*}
+
+\section{Applications of the Squeeze Theorem}
+
+\subsection{Geometric Proof of \texorpdfstring{$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$}{lim sin x over x equals 1}}
+
+\begin{examplebox}[Example 01]
+Prove that
+\begin{equation*}
+\lim_{x\to0}\frac{\sin x}{x}=1.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+First suppose $0<x<\pi/2$. In the unit-circle diagram below, let
+\begin{equation*}
+A=(1,0),\qquad
+B=(\cos x,\sin x),\qquad
+C=(1,\tan x).
+\end{equation*}
+The central angle $\angle AOB$ is $x$ radians.
+
+\begin{center}
+\includegraphics{figure-3.pdf}
+\end{center}
+
+The three regions satisfy
+\begin{equation*}
+\operatorname{Area}(\triangle OAB)
+\le
+\operatorname{Area}(\text{sector }OAB)
+\le
+\operatorname{Area}(\triangle OAC).
+\end{equation*}
+Since the circle has radius $1$,
+\begin{equation*}
+\frac12\sin x
+\le
+\frac{x}{2}
+\le
+\frac12\tan x.
+\end{equation*}
+Multiplying by $2$ gives
+\begin{equation*}
+\sin x\le x\le\tan x.
+\end{equation*}
+For $0<x<\pi/2$, divide by $\sin x>0$:
+\begin{equation*}
+1\le\frac{x}{\sin x}\le\frac1{\cos x}.
+\end{equation*}
+Taking reciprocals reverses the order:
+\begin{equation*}
+\cos x\le\frac{\sin x}{x}\le1.
+\end{equation*}
+Since
+\begin{equation*}
+\lim_{x\to0}\cos x=1
+\qquad\text{and}\qquad
+\lim_{x\to0}1=1,
+\end{equation*}
+the Squeeze Theorem gives
+\answer{\displaystyle \lim_{x\to0}\frac{\sin x}{x}=1}
+The function $\sin x/x$ is even, so the same conclusion holds when $x$
+approaches $0$ from the left.
+\end{solutionbox}
+
+
+\begin{examplebox}[Example 02]
+Evaluate
+\begin{equation*}
+\lim_{x\to0}\frac{\tan x}{x}.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+Write
+\begin{align*}
+\lim_{x\to0}\frac{\tan x}{x}
+&=
+\lim_{x\to0}
+\left(
+\frac{\sin x}{x}\cdot\frac1{\cos x}
+\right)\\
+&=
+\left(\lim_{x\to0}\frac{\sin x}{x}\right)
+\left(\lim_{x\to0}\frac1{\cos x}\right)\\
+&=1\cdot1=1.
+\end{align*}
+\answer{\displaystyle \lim_{x\to0}\frac{\tan x}{x}=1}
+\end{solutionbox}
+
+\begin{examplebox}[Example 03]
+Evaluate
+\begin{equation*}
+\lim_{x\to0}\frac{\sin3x}{\sin5x}.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+Using the fundamental trigonometric limit,
+\begin{align*}
+\lim_{x\to0}\frac{\sin3x}{\sin5x}
+&=
+\lim_{x\to0}
+\left[
+\frac{\sin3x}{3x}
+\left(
+\frac{\sin5x}{5x}
+\right)^{-1}
+\frac35
+\right]\\
+&=
+1\cdot1\cdot\frac35
+=\frac35.
+\end{align*}
+\answer{\displaystyle \lim_{x\to0}\frac{\sin3x}{\sin5x}=\frac35}
+\end{solutionbox}
+%---------------------------
+
+\begin{examplebox}[Example 04]
+Use the Squeeze Theorem to find
+\begin{equation*}
+\lim_{x\to0}x\sin\left(\frac1x\right).
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+For every $x\ne0$,
+\begin{equation*}
+-1\le\sin\left(\frac1x\right)\le1.
+\end{equation*}
+Hence,
+\begin{equation*}
+\left|x\sin\left(\frac1x\right)\right|
+\le |x|.
+\end{equation*}
+Equivalently,
+\begin{equation*}
+-|x|
+\le
+x\sin\left(\frac1x\right)
+\le
+|x|.
+\end{equation*}
+Now
+\begin{equation*}
+\lim_{x\to0}(-|x|)=0
+\qquad\text{and}\qquad
+\lim_{x\to0}|x|=0.
+\end{equation*}
+Therefore, by the Squeeze Theorem,
+\begin{equation*}
+0
+\le
+\lim_{x\to0}x\sin\left(\frac1x\right)
+\le
+0,
+\end{equation*}
+and thus
+\answer{\displaystyle \lim_{x\to0}x\sin\left(\frac1x\right)=0}
+\end{solutionbox}
+
+\begin{center}
+\includegraphics{figure-2.pdf}
+
+\small The oscillating graph is trapped between $y=-|x|$ and $y=|x|$.
+\end{center}
+
+
+\begin{examplebox}[Example 05]
+Evaluate the limit using the Squeeze Theorem:
+\begin{equation*}
+\lim_{x\to0}x e^{\cos(1/x)}.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+We know that
+\begin{equation*}
+-1\le\cos\left(\frac1x\right)\le1.
+\end{equation*}
+Since the exponential function is increasing,
+\begin{equation*}
+e^{-1}
+\le
+e^{\cos(1/x)}
+\le
+e.
+\end{equation*}
+In particular,
+\begin{equation*}
+\left|x e^{\cos(1/x)}\right|
+\le e|x|.
+\end{equation*}
+Thus,
+\begin{equation*}
+-e|x|
+\le
+x e^{\cos(1/x)}
+\le
+e|x|.
+\end{equation*}
+Both outer expressions approach $0$ as $x\to0$. Therefore,
+\answer{\displaystyle \lim_{x\to0}x e^{\cos(1/x)}=0}
+\end{solutionbox}
+
+\begin{examplebox}[Example 06 (Oscillatory Functions Near the Origin)]
+Show that
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=12mm]
+\item $\displaystyle\lim_{x\to0}\sin\left(\frac1x\right)$ does not exist;
+\item $\displaystyle\lim_{x\to0}x\sin\left(\frac1x\right)$ exists.
+\end{enumerate}
+\end{examplebox}
+
+\begin{solutionbox}
+\textbf{(a)} As $x$ approaches $0$, the expression $1/x$ becomes unbounded,
+and $\sin(1/x)$ oscillates between $-1$ and $1$. More precisely, define
+\begin{equation*}
+x_n=\frac{1}{\frac{\pi}{2}+2\pi n},
+\qquad
+y_n=\frac{1}{\frac{3\pi}{2}+2\pi n}.
+\end{equation*}
+Then $x_n\to0$ and $y_n\to0$, but
+\begin{equation*}
+\sin\left(\frac1{x_n}\right)=1,
+\qquad
+\sin\left(\frac1{y_n}\right)=-1.
+\end{equation*}
+Because the function approaches different values along two sequences tending
+to $0$,
+\begin{equation*}
+\boxed{\displaystyle
+\lim_{x\to0}\sin\left(\frac1x\right)\text{ does not exist}.}
+\end{equation*}
+
+\textbf{(b)} Since
+\begin{equation*}
+-1\le\sin\left(\frac1x\right)\le1,
+\end{equation*}
+we have
+\begin{equation*}
+-|x|
+\le
+x\sin\left(\frac1x\right)
+\le
+|x|.
+\end{equation*}
+The two bounding functions tend to $0$. Therefore,
+\answer{\displaystyle \lim_{x\to0}x\sin\left(\frac1x\right)=0}
+\end{solutionbox}
+
+\begin{center}
+\includegraphics{figure-4.pdf}
+
+\small The first function keeps oscillating through the full interval
+$[-1,1]$, while multiplication by $x$ squeezes the second graph toward $0$.
+\end{center}
+
+
+
+\section{Rational Functions}
+
+\begin{definitionbox}[Definition: Rational Function]
+A rational function is a function that is the ratio of polynomials. A function
+$f(x)$ is a rational function if it can be written in the form
+\begin{equation*}
+f(x)=\frac{p(x)}{q(x)},
+\end{equation*}
+where $p(x)$ and $q(x)$ are polynomials such that $q(x)\ne0$.
+\end{definitionbox}
+
+For example,
+\begin{equation*}
+f(x)=\frac{x^2+x-2}{x^3+3x+8}
+\end{equation*}
+is a rational function.
+
+\begin{definitionbox}[Note from the Lecture]
+The numerator of a rational function can be a constant, but the denominator
+must not be a constant. Thus,
+\begin{equation*}
+f(x)=\frac{2}{5x^3+3x}
+\end{equation*}
+is a rational function, whereas the lecture notes classify
+\begin{equation*}
+f(x)=\frac{x^2+8x+3}{9}
+\end{equation*}
+as not being a rational function.
+\end{definitionbox}
+
+\section{Limits of Rational Functions as \texorpdfstring{$x\to\pm\infty$}{x tends to plus or minus infinity}}
+
+One technique for determining the end behavior of a rational function is to
+divide each term in the numerator and denominator by the highest power of $x$
+that occurs in the denominator.
+
+\begin{examplebox}[Example 06]
+Find
+\begin{equation*}
+\lim_{x\to\infty}\frac{3x+5}{6x-8}.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+Divide the numerator and denominator by $x$:
+\begin{align*}
+\lim_{x\to\infty}\frac{3x+5}{6x-8}
+&=\lim_{x\to\infty}
+\frac{x\left(3+\frac{5}{x}\right)}
+     {x\left(6-\frac{8}{x}\right)}\\
+&=\lim_{x\to\infty}
+\frac{3+\frac{5}{x}}{6-\frac{8}{x}}\\
+&=\frac{3+0}{6-0}
+=\frac12.
+\end{align*}
+\answer{\displaystyle \lim_{x\to\infty}\frac{3x+5}{6x-8}=\frac12}
+\end{solutionbox}
+
+\begin{homeworkbox}
+Find the following limits:
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=12mm]
+\item $\displaystyle \lim_{x\to-\infty}\frac{4x^2-x}{2x^3-5}$,
+\item $\displaystyle \lim_{x\to\infty}\frac{5x^3-2x^2+1}{1-3x}$.
+\end{enumerate}
+The answers recorded in the lecture are
+\begin{equation*}
+\text{a) }0,
+\qquad
+\text{b) }-\infty.
+\end{equation*}
+\end{homeworkbox}
+
+\begin{examplebox}[Example 07]
+Find
+\begin{equation*}
+\lim_{x\to+\infty}\frac{\sqrt{x^2+2}}{3x-6}.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+It is helpful to transform the powers of $x$ into powers of $1/x$. Divide the
+numerator and denominator by $|x|$ and use the fact that
+$|x|=\sqrt{x^2}$. Because $x\to+\infty$, we have $|x|=x$. Therefore,
+\begin{align*}
+\lim_{x\to+\infty}\frac{\sqrt{x^2+2}}{3x-6}
+&=\lim_{x\to+\infty}
+\frac{\dfrac{\sqrt{x^2+2}}{|x|}}
+     {\dfrac{3x-6}{|x|}}\\
+&=\lim_{x\to+\infty}
+\frac{\sqrt{\dfrac{x^2+2}{x^2}}}
+     {\dfrac{x\left(3-\frac6x\right)}{x}}\\
+&=\lim_{x\to+\infty}
+\frac{\sqrt{1+\frac{2}{x^2}}}{3-\frac6x}\\
+&=\frac{\sqrt{1+0}}{3-0}
+=\frac13.
+\end{align*}
+\answer{\displaystyle \lim_{x\to+\infty}\frac{\sqrt{x^2+2}}{3x-6}=\frac13}
+\end{solutionbox}
+
+%\subsection{An Indeterminate Form at Infinity}
+
+\begin{examplebox}[Example 08]
+Evaluate
+\begin{equation*}
+\lim_{x\to\infty}\left(\sqrt{x^6+5}-x^3\right).
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+The expression has the indeterminate form $\infty-\infty$. We rationalize it:
+\begin{align*}
+&\lim_{x\to\infty}\left(\sqrt{x^6+5}-x^3\right)\\
+&=\lim_{x\to\infty}
+\frac{\left(\sqrt{x^6+5}-x^3\right)
+\left(\sqrt{x^6+5}+x^3\right)}
+{\sqrt{x^6+5}+x^3}\\
+&=\lim_{x\to\infty}
+\frac{x^6+5-x^6}{\sqrt{x^6+5}+x^3}\\
+&=\lim_{x\to\infty}
+\frac{5}{\sqrt{x^6+5}+x^3}.
+\end{align*}
+
+Because $x>0$ as $x\to\infty$, we may factor $x^3$ from the square root:
+\begin{align*}
+\lim_{x\to\infty}
+\frac{5}{\sqrt{x^6+5}+x^3}
+&=\lim_{x\to\infty}
+\frac{5}{x^3\left(\sqrt{1+\frac{5}{x^6}}+1\right)}\\
+&=\left(\lim_{x\to\infty}\frac{1}{x^3}\right)
+\left(\lim_{x\to\infty}
+\frac{5}{\sqrt{1+\frac{5}{x^6}}+1}\right)\\
+&=0\cdot\frac{5}{2}=0.
+\end{align*}
+
+Therefore,
+\answer{\displaystyle
+\lim_{x\to\infty}\left(\sqrt{x^6+5}-x^3\right)=0}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.5cm,height=7.1cm,
+  axis lines=middle,
+  xmin=-1.65,xmax=4.25,
+  ymin=-0.6,ymax=8.3,
+  xlabel={$x$},ylabel={$y$},
+  xtick={-1,0,1,2,3,4},
+  ytick={0,2,4,6,8},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  samples=140,
+  legend style={at={(0.98,0.97)},anchor=north east,draw=none,fill=white},
+  clip=false
+]
+\addplot[very thick,graphpurple,domain=-1.5:4]
+  {5/(sqrt(x^6+5)+x^3)};
+\addlegendentry{$\sqrt{x^6+5}-x^3$}
+\addplot[densely dashed,accentred,domain=1.7:4.2] {0};
+\node[anchor=south,accentred] at (axis cs:3.25,0.18) {$y\to0$};
+\addplot[only marks,mark=*,mark size=2pt,graphpurple]
+  coordinates {(0,{sqrt(5)})};
+\end{axis}
+\end{tikzpicture}
+
+\small The graph approaches the $x$-axis from above as $x\to\infty$.
+\end{center}
+
+
+% \section{Indeterminate Forms}
+
+% \begin{definitionbox}[Definition: Indeterminate Form]
+% An indeterminate form is a mathematical expression whose value cannot be
+% determined directly. Some common indeterminate forms are
+% \begin{equation*}
+% \boxed{
+% \frac00,\qquad
+% \frac{\infty}{\infty},\qquad
+% 0\cdot\infty,\qquad
+% 0^0,\qquad
+% \infty^0,\qquad
+% 1^\infty.}
+% \end{equation*}
+% \end{definitionbox}
+
+% \subsection{Applying L'H\^opital's Rule}
+
+% To calculate a limit using L'H\^opital's Rule:
+% \begin{enumerate}[leftmargin=10mm,itemsep=6pt]
+% \item Check that the limit of $\dfrac{f(x)}{g(x)}$ has the indeterminate form
+% $\dfrac00$ or $\dfrac{\infty}{\infty}$.
+% \item Differentiate $f$ and $g$ separately.
+% \item Find the limit of $\dfrac{f'(x)}{g'(x)}$. If this limit is finite,
+% $+\infty$, or $-\infty$, then it is equal to the limit of
+% $\dfrac{f(x)}{g(x)}$.
+% \end{enumerate}
+
+% \begin{definitionbox}[L'H\^opital's Rule]
+% Under the hypotheses of L'H\^opital's Rule, if
+% \begin{equation*}
+% \lim_{x\to a}\frac{f(x)}{g(x)}
+% \end{equation*}
+% has the form $0/0$ or $\infty/\infty$, then
+% \begin{equation*}
+% \lim_{x\to a}\frac{f(x)}{g(x)}
+% =
+% \lim_{x\to a}\frac{f'(x)}{g'(x)},
+% \end{equation*}
+% provided the limit on the right exists as a finite or infinite limit.
+% \end{definitionbox}
+
+% \begin{examplebox}[Example 03]
+% Find
+% \begin{equation*}
+% \lim_{x\to0}\frac{\sin x}{x}.
+% \end{equation*}
+% \end{examplebox}
+
+% \begin{solutionbox}
+% Direct substitution gives the indeterminate form $0/0$. Differentiating the
+% numerator and denominator with respect to $x$ gives
+% \begin{align*}
+% \lim_{x\to0}\frac{\sin x}{x}
+% &=\lim_{x\to0}\frac{\cos x}{1}\\
+% &=\frac{\cos0}{1}=1.
+% \end{align*}
+% \answer{\displaystyle \lim_{x\to0}\frac{\sin x}{x}=1}
+% Similarly,
+% \begin{equation*}
+% \lim_{x\to0}\frac{\tan x}{x}=1.
+% \end{equation*}
+% \end{solutionbox}
+
+% \begin{examplebox}[Example 04]
+% Find
+% \begin{equation*}
+% \lim_{x\to+\infty}\frac{x}{e^x}.
+% \end{equation*}
+% \end{examplebox}
+
+% \begin{solutionbox}
+% The original limit has the form $\infty/\infty$. By L'H\^opital's Rule,
+% \begin{align*}
+% \lim_{x\to+\infty}\frac{x}{e^x}
+% &=\lim_{x\to+\infty}\frac{1}{e^x}\\
+% &=\frac{1}{e^\infty}
+% =\frac{1}{\infty}=0.
+% \end{align*}
+% \answer{\displaystyle \lim_{x\to+\infty}\frac{x}{e^x}=0}
+% \end{solutionbox}
+
+% \section{Indeterminate Exponential Forms}
+
+% Indeterminate forms of the types $0^0$, $\infty^0$, and $1^\infty$ can
+% sometimes be evaluated by first introducing a dependent variable. Let
+% \begin{equation*}
+% y=[f(x)]^{g(x)}.
+% \end{equation*}
+% Taking natural logarithms gives
+% \begin{equation*}
+% \ln y=g(x)\ln[f(x)].
+% \end{equation*}
+% After finding the limit of $\ln y$, exponentiate to obtain the limit of $y$.
+
+% \begin{examplebox}[Example 05]
+% Find
+% \begin{equation*}
+% \lim_{x\to0}(1+\sin x)^{1/x}.
+% \end{equation*}
+% \end{examplebox}
+
+% \begin{solutionbox}
+% Let
+% \begin{equation*}
+% y=(1+\sin x)^{1/x}.
+% \end{equation*}
+% Then
+% \begin{equation*}
+% \ln y=\frac{1}{x}\ln(1+\sin x),
+% \end{equation*}
+% and hence
+% \begin{equation*}
+% \lim_{x\to0}\ln y
+% =\lim_{x\to0}\frac{\ln(1+\sin x)}{x}.
+% \end{equation*}
+% This has the form $0/0$. Applying L'H\^opital's Rule,
+% \begin{align*}
+% \lim_{x\to0}\frac{\ln(1+\sin x)}{x}
+% &=\lim_{x\to0}\frac{\dfrac{\cos x}{1+\sin x}}{1}\\
+% &=\frac{\cos0}{1+\sin0}=1.
+% \end{align*}
+% Therefore,
+% \begin{equation*}
+% \lim_{x\to0}\ln y=1.
+% \end{equation*}
+% Exponentiating both sides gives
+% \begin{equation*}
+% \lim_{x\to0}y=e^1=e.
+% \end{equation*}
+% Thus,
+% \answer{\displaystyle \lim_{x\to0}(1+\sin x)^{1/x}=e}
+% \end{solutionbox}
+
+% \begin{homeworkbox}[Example 07]
+% Find
+% \begin{equation*}
+% \lim_{x\to\infty}\left(1+\frac{2}{7x}\right)^{3x+5}.
+% \end{equation*}
+% \end{homeworkbox}
+
+
+%----------------------------------------
+% \section{The Fundamental Trigonometric Limit}
+
+% \subsection{Geometric Proof of \texorpdfstring{$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$}{lim sin x over x equals 1}}
+
+% \begin{examplebox}[Example 3]
+% Prove that
+% \begin{equation*}
+% \lim_{x\to0}\frac{\sin x}{x}=1.
+% \end{equation*}
+% \end{examplebox}
+
+% \begin{solutionbox}
+% First suppose $0<x<\pi/2$. In the unit-circle diagram below, let
+% \begin{equation*}
+% A=(1,0),\qquad
+% B=(\cos x,\sin x),\qquad
+% C=(1,\tan x).
+% \end{equation*}
+% The central angle $\angle AOB$ is $x$ radians.
+
+% \begin{center}
+% \includegraphics{figure-3.pdf}
+% \end{center}
+
+% The three regions satisfy
+% \begin{equation*}
+% \operatorname{Area}(\triangle OAB)
+% \le
+% \operatorname{Area}(\text{sector }OAB)
+% \le
+% \operatorname{Area}(\triangle OAC).
+% \end{equation*}
+% Since the circle has radius $1$,
+% \begin{equation*}
+% \frac12\sin x
+% \le
+% \frac{x}{2}
+% \le
+% \frac12\tan x.
+% \end{equation*}
+% Multiplying by $2$ gives
+% \begin{equation*}
+% \sin x\le x\le\tan x.
+% \end{equation*}
+% For $0<x<\pi/2$, divide by $\sin x>0$:
+% \begin{equation*}
+% 1\le\frac{x}{\sin x}\le\frac1{\cos x}.
+% \end{equation*}
+% Taking reciprocals reverses the order:
+% \begin{equation*}
+% \cos x\le\frac{\sin x}{x}\le1.
+% \end{equation*}
+% Since
+% \begin{equation*}
+% \lim_{x\to0}\cos x=1
+% \qquad\text{and}\qquad
+% \lim_{x\to0}1=1,
+% \end{equation*}
+% the Squeeze Theorem gives
+% \answer{\displaystyle \lim_{x\to0}\frac{\sin x}{x}=1}
+% The function $\sin x/x$ is even, so the same conclusion holds when $x$
+% approaches $0$ from the left.
+% \end{solutionbox}
+
+% \subsection{Related Limits}
+
+% \begin{examplebox}[Example 4]
+% Evaluate
+% \begin{equation*}
+% \lim_{x\to0}\frac{\tan x}{x}.
+% \end{equation*}
+% \end{examplebox}
+
+% \begin{solutionbox}
+% Write
+% \begin{align*}
+% \lim_{x\to0}\frac{\tan x}{x}
+% &=
+% \lim_{x\to0}
+% \left(
+% \frac{\sin x}{x}\cdot\frac1{\cos x}
+% \right)\\
+% &=
+% \left(\lim_{x\to0}\frac{\sin x}{x}\right)
+% \left(\lim_{x\to0}\frac1{\cos x}\right)\\
+% &=1\cdot1=1.
+% \end{align*}
+% \answer{\displaystyle \lim_{x\to0}\frac{\tan x}{x}=1}
+% \end{solutionbox}
+
+% \begin{examplebox}[Example 5]
+% Evaluate
+% \begin{equation*}
+% \lim_{x\to0}\frac{\sin3x}{\sin5x}.
+% \end{equation*}
+% \end{examplebox}
+
+% \begin{solutionbox}
+% Using the fundamental trigonometric limit,
+% \begin{align*}
+% \lim_{x\to0}\frac{\sin3x}{\sin5x}
+% &=
+% \lim_{x\to0}
+% \left[
+% \frac{\sin3x}{3x}
+% \left(
+% \frac{\sin5x}{5x}
+% \right)^{-1}
+% \frac35
+% \right]\\
+% &=
+% 1\cdot1\cdot\frac35
+% =\frac35.
+% \end{align*}
+% \answer{\displaystyle \lim_{x\to0}\frac{\sin3x}{\sin5x}=\frac35}
+%\end{solutionbox}
+
+% \section{Application to Continuity}
+
+% \begin{examplebox}[Example 7]
+% Test the continuity at $x=0$ of
+% \begin{equation*}
+% f(x)=
+% \begin{cases}
+% x\cos\left(\dfrac1x\right), & x\ne0,\\[2mm]
+% 0, & x=0.
+% \end{cases}
+% \end{equation*}
+% \end{examplebox}
+
+% \begin{solutionbox}
+% A function is continuous at $x=0$ when $f(0)$ is defined,
+% $\lim_{x\to0}f(x)$ exists, and this limit equals $f(0)$.
+
+% \textbf{1. Function value.}
+% From the definition,
+% \begin{equation*}
+% f(0)=0.
+% \end{equation*}
+
+% \textbf{2. Limit at the origin: first method.}
+% For $x\ne0$,
+% \begin{equation*}
+% -1\le\cos\left(\frac1x\right)\le1.
+% \end{equation*}
+% Therefore,
+% \begin{equation*}
+% \left|x\cos\left(\frac1x\right)\right|\le|x|,
+% \end{equation*}
+% or equivalently,
+% \begin{equation*}
+% -|x|
+% \le
+% x\cos\left(\frac1x\right)
+% \le
+% |x|.
+% \end{equation*}
+% Since both outer functions approach $0$, the Squeeze Theorem gives
+% \begin{equation*}
+% \lim_{x\to0}x\cos\left(\frac1x\right)=0.
+% \end{equation*}
+
+% \textbf{3. Comparison with the function value.}
+% We have
+% \begin{equation*}
+% \lim_{x\to0}f(x)=0=f(0).
+% \end{equation*}
+% Hence,
+% \answer{f\text{ is continuous at }x=0}
+% \end{solutionbox}
+
+% \subsection{The Same Limit Using One-Sided Limits}
+
+% For $x>0$, multiplying
+% \begin{equation*}
+% -1\le\cos\left(\frac1x\right)\le1
+% \end{equation*}
+% by the positive number $x$ gives
+% \begin{equation*}
+% -x
+% \le
+% x\cos\left(\frac1x\right)
+% \le
+% x.
+% \end{equation*}
+% Therefore,
+% \begin{equation*}
+% 0
+% \le
+% \lim_{x\to0^+}x\cos\left(\frac1x\right)
+% \le
+% 0,
+% \end{equation*}
+% and
+% \begin{equation*}
+% \lim_{x\to0^+}x\cos\left(\frac1x\right)=0.
+% \end{equation*}
+
+% For $x<0$, multiplication reverses the inequalities:
+% \begin{equation*}
+% -x
+% \ge
+% x\cos\left(\frac1x\right)
+% \ge
+% x.
+% \end{equation*}
+% Thus,
+% \begin{equation*}
+% 0
+% \ge
+% \lim_{x\to0^-}x\cos\left(\frac1x\right)
+% \ge
+% 0,
+% \end{equation*}
+% and
+% \begin{equation*}
+% \lim_{x\to0^-}x\cos\left(\frac1x\right)=0.
+% \end{equation*}
+% The left-hand and right-hand limits agree, so
+% \begin{equation*}
+% \boxed{\displaystyle
+% \lim_{x\to0}x\cos\left(\frac1x\right)=0.}
+% \end{equation*}
+
+% \begin{center}
+% \includegraphics{figure-5.pdf}
+
+% \small Although the factor $\cos(1/x)$ oscillates infinitely often near
+% $0$, the product remains inside the shrinking envelope $-|x|\le f(x)\le|x|$.
+% \end{center}
+
+\end{document}
+

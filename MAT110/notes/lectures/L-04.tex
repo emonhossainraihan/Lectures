@@ -1,0 +1,783 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.82in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{mathptmx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{fancyhdr,lastpage}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,intersections,patterns,positioning}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{2}
+\raggedbottom
+
+% -----------------------------------------------------------------------------
+% Colour palette and reusable boxes
+% -----------------------------------------------------------------------------
+\definecolor{bracblue}{HTML}{005A8B}
+\definecolor{defblue}{HTML}{EAF4FB}
+\definecolor{defborder}{HTML}{2878A5}
+\definecolor{examplegreen}{HTML}{EAF7EA}
+\definecolor{exampleborder}{HTML}{2E8B57}
+\definecolor{softgray}{HTML}{F4F5F7}
+\definecolor{accentred}{HTML}{A32020}
+\definecolor{graphpurple}{HTML}{6A3D9A}
+\definecolor{graphorange}{HTML}{D2691E}
+
+\newtcolorbox{definitionbox}[1][Definition]{
+  enhanced,breakable,colback=defblue,colframe=defborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title={#1}
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,colback=examplegreen,colframe=exampleborder,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title={#1}
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced,breakable,colback=white,colframe=black!35,
+  boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title=Solution
+}
+
+\newtcolorbox{theorembox}[1][Theorem]{
+  enhanced,breakable,colback=defblue,colframe=bracblue,
+  boxrule=0.9pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title={#1}
+}
+
+\newtcolorbox{notebox}[1][Note]{
+  enhanced,breakable,colback=softgray,colframe=black!55,
+  boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title={#1}
+}
+
+\newtcolorbox{practicebox}[1][Practice]{
+  enhanced,breakable,colback=yellow!7,colframe=graphorange,
+  boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,title={#1}
+}
+
+\newcommand{\answer}[1]{\begin{equation*}\boxed{#1}\end{equation*}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\csch}{csch}
+
+% -----------------------------------------------------------------------------
+% Header and footer
+% -----------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small MAT110: Differential Calculus and Co-ordinate Geometry}
+\rhead{\small Lecture 04}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{pdfauthor={Emon Hossain}}
+
+\begin{document}
+\pagenumbering{gobble}
+
+% -----------------------------------------------------------------------------
+% Title page
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.25cm}
+{\color{bracblue}\rule{\textwidth}{1.5pt}}\\[1.0cm]
+{\color{bracblue}\Huge\bfseries MAT110}\\[0.3cm]
+{\Large Differential Calculus and Co-ordinate Geometry}\\[1.4cm]
+{\fontsize{28}{34}\selectfont\bfseries Lecture 04}\\[0.4cm]
+{\LARGE\color{bracblue}\bfseries Differentiability}\\[0.45cm]
+{\large Limit Definition, Non-differentiability, and Basic Rules}
+
+\vfill
+\begin{tcolorbox}[
+  width=0.78\textwidth,colback=softgray,colframe=bracblue,
+  arc=2mm,boxrule=0.8pt]
+\centering
+{\Large\bfseries Emon Hossain}\\[2mm]
+Lecturer in Mathematics\\
+Department of Mathematics and Physical Sciences\\
+BRAC University
+\end{tcolorbox}
+\vfill
+{\color{bracblue}\rule{\textwidth}{1.5pt}}
+\end{titlepage}
+
+% -----------------------------------------------------------------------------
+% Contents
+% -----------------------------------------------------------------------------
+\thispagestyle{empty}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% -----------------------------------------------------------------------------
+\section{Differentiability}
+
+\begin{definitionbox}[Differentiability at a Point]
+A function $f$ is said to be \emph{differentiable at $x=c$} if the limit
+\begin{equation}
+ f'(c)=\lim_{h\to0}\frac{f(c+h)-f(c)}{h}
+ \label{eq:derivative-at-c}
+\end{equation}
+exists as a finite real number.
+\end{definitionbox}
+
+The derivative of $f$ with respect to $x$ is the function
+\begin{equation}
+ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
+ \label{eq:derivative-function}
+\end{equation}
+The domain of $f'$ consists of all points $x$ in the domain of $f$ for which
+the limit in \eqref{eq:derivative-function} exists.
+
+\subsection{Geometric Meaning of the Derivative}
+
+For two points $P=(x,f(x))$ and $Q=(x+h,f(x+h))$ on the graph,
+\begin{equation*}
+ \Delta x=h,
+ \qquad
+ \Delta f=f(x+h)-f(x).
+\end{equation*}
+Thus the slope of the secant line through $P$ and $Q$ is
+\begin{equation*}
+ \frac{\Delta f}{\Delta x}
+ =\frac{f(x+h)-f(x)}{h}.
+\end{equation*}
+As $h\to0$, the point $Q$ approaches $P$ and the secant line approaches the
+tangent line. Therefore, $f'(x)$ is the slope of the tangent line at $P$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.0cm,>=Stealth]
+  \draw[->] (-0.4,0) -- (7.3,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,5.4) node[above] {$f(x)$};
+  \draw[very thick,bracblue,domain=-0.1:6.4,samples=120]
+    plot (\x,{0.055*(\x-1.0)*(\x-3.4)*(\x-5.3)+0.55*\x+1.15});
+  \coordinate (P) at (4.35,{0.055*(4.35-1.0)*(4.35-3.4)*(4.35-5.3)+0.55*4.35+1.15});
+  \coordinate (Q) at (5.55,{0.055*(5.55-1.0)*(5.55-3.4)*(5.55-5.3)+0.55*5.55+1.15});
+  \fill[accentred] (P) circle (2.2pt) node[below left] {$P=(x,f(x))$};
+  \fill[graphpurple] (Q) circle (2.2pt) node[above left] {$Q=(x+h,f(x+h))$};
+  \draw[graphpurple,thick] ($(P)!-1.15!(Q)$) -- ($(P)!1.55!(Q)$)
+    node[pos=0.92,above,sloped] {secant};
+  \draw[accentred,thick] ($(P)+(-2.0,-1.05)$) -- ($(P)+(2.1,1.10)$)
+    node[pos=0.92,below,sloped] {tangent};
+  \draw[densely dashed] (P) -- (P |- 0,0) node[below] {$x$};
+  \draw[densely dashed] (Q) -- (Q |- 0,0) node[below] {$x+h$};
+  \draw[<->,black!70] (P |- 0,0.55) -- (Q |- 0,0.55)
+    node[midway,fill=white,inner sep=1pt] {$\Delta x=h$};
+\end{tikzpicture}
+
+\small Figure 1: The limiting position of a secant line is the tangent line.
+\end{center}
+
+% -----------------------------------------------------------------------------
+\clearpage
+\section{Derivative from the Limit Definition}
+
+\begin{examplebox}[Example 1: Derivative of $\sin x$ at $x=\pi/2$]
+Use the limit definition to find the derivative of
+\begin{equation*}
+ f(x)=\sin x
+\end{equation*}
+at $x=\dfrac{\pi}{2}$.
+\end{examplebox}
+
+\begin{solutionbox}
+Using the definition,
+\begin{align*}
+f'(x)
+&=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\\
+&=\lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}\\
+&=\lim_{h\to0}
+  \frac{\sin x\cos h+\cos x\sin h-\sin x}{h}\\
+&=\lim_{h\to0}
+  \left[
+  \sin x\left(\frac{\cos h-1}{h}\right)
+  +\cos x\left(\frac{\sin h}{h}\right)
+  \right]\\
+&=\sin x\left(\lim_{h\to0}\frac{\cos h-1}{h}\right)
+ +\cos x\left(\lim_{h\to0}\frac{\sin h}{h}\right)\\
+&=\sin x(0)+\cos x(1)\\
+&=\cos x.
+\end{align*}
+Therefore,
+\begin{equation*}
+ f'\!\left(\frac{\pi}{2}\right)
+ =\cos\left(\frac{\pi}{2}\right)=0.
+\end{equation*}
+\answer{f'\!\left(\dfrac{\pi}{2}\right)=0}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.2cm,height=6.1cm,
+  axis lines=middle,
+  xmin=-0.45,xmax=3.65,
+  ymin=-0.35,ymax=1.55,
+  xlabel={$x$},ylabel={$y$},
+  xtick={0,1.570796,3.141593},
+  xticklabels={$0$,$\frac{\pi}{2}$,$\pi$},
+  ytick={0,0.5,1},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white},
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-0.35:3.5,samples=180]
+  {sin(deg(x))};
+\addlegendentry{$y=\sin x$}
+\addplot[thick,accentred,domain=0.15:3.2] {1};
+\addlegendentry{tangent $y=1$}
+\addplot[only marks,mark=*,mark size=2.5pt,accentred]
+  coordinates {(1.570796,1)};
+\node[anchor=south west] at (axis cs:1.62,1.04)
+  {$\left(\frac{\pi}{2},1\right)$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 2: The tangent to $y=\sin x$ at $x=\pi/2$ is horizontal.
+\end{center}
+
+\begin{practicebox}[Homework]
+Use the limit definition to find $f'(9)$ for $f(x)=\sqrt{x}$.
+\end{practicebox}
+
+% -----------------------------------------------------------------------------
+\section{Where a Function Is Not Differentiable}
+
+A finite derivative may fail to exist at a corner, at a cusp or vertical
+tangent, or at a point where the function is not continuous. The following
+examples illustrate the cases present in the lecture notes.
+
+\subsection{Corner Point}
+
+At a corner, the limiting slopes from the left and right are different.
+
+\begin{examplebox}[Example 2: The corner of $f(x)=|x|$]
+Prove that
+\begin{equation*}
+ f(x)=|x|
+\end{equation*}
+is not differentiable at $x=0$.
+\end{examplebox}
+
+\begin{solutionbox}
+From the limit definition,
+\begin{equation*}
+ f'(0)=\lim_{h\to0}\frac{f(0+h)-f(0)}{h}
+      =\lim_{h\to0}\frac{|h|}{h}.
+\end{equation*}
+The left-hand derivative is
+\begin{align*}
+f'_{-}(0)
+&=\lim_{h\to0^-}\frac{|h|}{h}
+ =\lim_{h\to0^-}\frac{-h}{h}
+ =-1.
+\end{align*}
+The right-hand derivative is
+\begin{align*}
+f'_{+}(0)
+&=\lim_{h\to0^+}\frac{|h|}{h}
+ =\lim_{h\to0^+}\frac{h}{h}
+ =1.
+\end{align*}
+Since $f'_{-}(0)\ne f'_{+}(0)$, the two-sided derivative does not exist.
+Hence,
+\answer{f(x)=|x|\text{ is not differentiable at }x=0}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.8cm,height=6.8cm,
+  axis lines=middle,
+  xmin=-3.4,xmax=3.4,
+  ymin=-0.55,ymax=3.45,
+  xlabel={$x$},ylabel={$y$},
+  xtick={-3,-2,-1,0,1,2,3},
+  ytick={0,1,2,3},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-3.2:3.2,samples=120] {abs(x)};
+\addplot[thick,densely dashed,graphpurple,domain=-2.8:0] {-x};
+\addplot[thick,densely dashed,accentred,domain=0:2.8] {x};
+\addplot[only marks,mark=*,mark size=2.6pt,black] coordinates {(0,0)};
+\node[graphpurple,anchor=south east] at (axis cs:-1.65,1.65)
+  {left slope $=-1$};
+\node[accentred,anchor=south west] at (axis cs:1.45,1.45)
+  {right slope $=1$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 3: Unequal one-sided slopes form a corner at the origin.
+\end{center}
+
+\subsection{Unbounded Behavior Near
+\texorpdfstring{$x=\pi/2$}{x=pi/2}}
+
+\begin{examplebox}[Example 3: $f(x)=\tan x$ at $x=\pi/2$]
+Show that
+\begin{equation*}
+ f(x)=\tan x
+\end{equation*}
+is not differentiable at $x=\dfrac{\pi}{2}$.
+\end{examplebox}
+
+\begin{solutionbox}
+The one-sided limits are
+\begin{align*}
+\lim_{x\to(\pi/2)^-}\tan x&=+\infty,\\
+\lim_{x\to(\pi/2)^+}\tan x&=-\infty.
+\end{align*}
+Thus the two-sided limit at $\pi/2$ does not exist. In fact, $\tan x$ is not
+defined and is not continuous at $x=\pi/2$. Therefore it cannot be
+differentiable there.
+\answer{\tan x\text{ is not differentiable at }x=\dfrac{\pi}{2}}
+\end{solutionbox}
+
+\begin{notebox}[Mathematical clarification]
+The line $x=\pi/2$ is a \emph{vertical asymptote}, not a vertical tangent,
+because $\tan x$ has no point on its graph at $x=\pi/2$. A true vertical
+tangent occurs at a point belonging to the graph where the secant slopes become
+unbounded.
+\end{notebox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.7cm,height=4.7cm,
+  axis lines=middle,
+  xmin=-0.25,xmax=3.38,
+  ymin=-6.2,ymax=6.2,
+  xlabel={$x$},ylabel={$y$},
+  xtick={0,1.570796,3.141593},
+  xticklabels={$0$,$\frac{\pi}{2}$,$\pi$},
+  ytick={-6,-4,-2,0,2,4,6},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  unbounded coords=jump,
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-0.15:1.515,samples=180]
+  {tan(deg(x))};
+\addplot[very thick,bracblue,domain=1.627:3.28,samples=180]
+  {tan(deg(x))};
+\addplot[accentred,thick,densely dashed]
+  coordinates {(1.570796,-6.2) (1.570796,6.2)};
+\node[accentred,anchor=south west,rotate=90]
+  at (axis cs:1.60,-5.6) {vertical asymptote $x=\pi/2$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 4: The branches of $y=\tan x$ diverge on opposite sides of
+$x=\pi/2$.
+\end{center}
+
+\subsection{Continuous but Not Differentiable}
+
+\begin{examplebox}[Example 4: A continuous piecewise function with a corner]
+Show that
+\begin{equation*}
+f(x)=
+\begin{cases}
+x^2+2, & x\le1,\\[1mm]
+x+2,   & x>1
+\end{cases}
+\end{equation*}
+is continuous but not differentiable at $x=1$.
+\end{examplebox}
+
+\begin{solutionbox}
+First, $f(1)=1^2+2=3$. Also,
+\begin{align*}
+\lim_{x\to1^-}f(x)&=\lim_{x\to1^-}(x^2+2)=3,\\
+\lim_{x\to1^+}f(x)&=\lim_{x\to1^+}(x+2)=3.
+\end{align*}
+Therefore,
+\begin{equation*}
+ \lim_{x\to1}f(x)=3=f(1),
+\end{equation*}
+so $f$ is continuous at $x=1$.
+
+Because the formula changes at $x=1$, compute the one-sided derivatives. For
+$h<0$, the quadratic branch applies:
+\begin{align*}
+f'_{-}(1)
+&=\lim_{h\to0^-}\frac{f(1+h)-f(1)}{h}\\
+&=\lim_{h\to0^-}\frac{(1+h)^2+2-3}{h}\\
+&=\lim_{h\to0^-}\frac{2h+h^2}{h}\\
+&=\lim_{h\to0^-}(2+h)=2.
+\end{align*}
+For $h>0$, the linear branch applies:
+\begin{align*}
+f'_{+}(1)
+&=\lim_{h\to0^+}\frac{f(1+h)-f(1)}{h}\\
+&=\lim_{h\to0^+}\frac{(1+h)+2-3}{h}\\
+&=\lim_{h\to0^+}\frac{h}{h}=1.
+\end{align*}
+Since $f'_{-}(1)\ne f'_{+}(1)$, $f'(1)$ does not exist. Hence,
+\answer{f\text{ is continuous but not differentiable at }x=1}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.0cm,height=7.0cm,
+  axis lines=middle,
+  xmin=-1.35,xmax=3.25,
+  ymin=-0.45,ymax=6.25,
+  xlabel={$x$},ylabel={$y$},
+  xtick={-1,0,1,2,3},
+  ytick={0,1,2,3,4,5,6},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white},
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-1.25:1,samples=120] {x^2+2};
+\addlegendentry{$x^2+2$ for $x\le1$}
+\addplot[very thick,accentred,domain=1.001:3.1,samples=80] {x+2};
+\addlegendentry{$x+2$ for $x>1$}
+\addplot[only marks,mark=*,mark size=2.8pt,black] coordinates {(1,3)};
+\addplot[graphpurple,thick,densely dashed,domain=0.2:1.8] {2*x+1};
+\addplot[graphorange,thick,densely dashed,domain=0.2:2.4] {x+2};
+\node[graphpurple,anchor=south east] at (axis cs:0.78,2.52)
+  {left slope $2$};
+\node[graphorange,anchor=south west] at (axis cs:1.25,3.25)
+  {right slope $1$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 5: Both branches meet at $(1,3)$, but their slopes are unequal.
+\end{center}
+
+% -----------------------------------------------------------------------------
+\section{Differentiability and Continuity}
+
+\begin{theorembox}[Differentiability Implies Continuity]
+If a function $f$ is differentiable at $x_0$, then $f$ is continuous at
+$x_0$.
+\end{theorembox}
+
+The converse is false: continuity at $x_0$ does not guarantee
+differentiability there. Example 4 is a direct counterexample: the function is
+continuous at $x=1$, but its one-sided derivatives are $2$ and $1$.
+
+\begin{notebox}[Logical relationship]
+\begin{equation*}
+\text{differentiable at }x_0
+\quad\Longrightarrow\quad
+\text{continuous at }x_0,
+\end{equation*}
+but the reverse implication need not hold.
+\end{notebox}
+
+% -----------------------------------------------------------------------------
+\section{Techniques and Rules of Differentiation}
+
+To differentiate more complicated functions efficiently, use known basic
+derivatives together with the algebraic rules below.
+
+\subsection{Useful Basic Derivatives}
+
+The standard formulas below are written directly in derivative notation. Each
+formula is valid on the stated domain, or on any interval on which both sides
+are defined.
+
+\begin{definitionbox}[Algebraic, Exponential, and Logarithmic Functions]
+For a constant $c$, a real exponent $n$, and a constant base $a>0$ with
+$a\ne1$,
+\begin{align*}
+\frac{\dd(c)}{\dd x}&=0,\\
+\frac{\dd(x)}{\dd x}&=1,\\
+\frac{\dd(x^n)}{\dd x}&=nx^{n-1},\\
+\frac{\dd(\sqrt{x})}{\dd x}&=\frac{1}{2\sqrt{x}},
+   &&x>0,\\
+\frac{\dd(1/x)}{\dd x}&=-\frac{1}{x^2},
+   &&x\ne0,\\
+\frac{\dd(|x|)}{\dd x}&=\frac{x}{|x|},
+   &&x\ne0,\\
+\frac{\dd(e^x)}{\dd x}&=e^x,\\
+\frac{\dd(a^x)}{\dd x}&=a^x\ln a,\\
+\frac{\dd(\ln x)}{\dd x}&=\frac{1}{x},
+   &&x>0,\\
+\frac{\dd(\ln|x|)}{\dd x}&=\frac{1}{x},
+   &&x\ne0,\\
+\frac{\dd(\log_a x)}{\dd x}&=\frac{1}{x\ln a},
+   &&x>0.
+\end{align*}
+\end{definitionbox}
+
+\begin{definitionbox}[Trigonometric Functions]
+\begin{align*}
+\frac{\dd(\sin x)}{\dd x}&=\cos x,\\
+\frac{\dd(\cos x)}{\dd x}&=-\sin x,\\
+\frac{\dd(\tan x)}{\dd x}&=\sec^2x,\\
+\frac{\dd(\cot x)}{\dd x}&=-\csc^2x,\\
+\frac{\dd(\sec x)}{\dd x}&=\sec x\tan x,\\
+\frac{\dd(\csc x)}{\dd x}&=-\csc x\cot x.
+\end{align*}
+\end{definitionbox}
+
+\begin{definitionbox}[Inverse Trigonometric Functions]
+Here $\operatorname{arccot}$ is taken in its usual decreasing principal
+branch.
+\begin{align*}
+\frac{\dd(\arcsin x)}{\dd x}
+  &=\frac{1}{\sqrt{1-x^2}},
+  &&|x|<1,\\
+\frac{\dd(\arccos x)}{\dd x}
+  &=-\frac{1}{\sqrt{1-x^2}},
+  &&|x|<1,\\
+\frac{\dd(\arctan x)}{\dd x}
+  &=\frac{1}{1+x^2},\\
+\frac{\dd(\operatorname{arccot}x)}{\dd x}
+  &=-\frac{1}{1+x^2},\\
+\frac{\dd(\operatorname{arcsec}x)}{\dd x}
+  &=\frac{1}{|x|\sqrt{x^2-1}},
+  &&|x|>1,\\
+\frac{\dd(\operatorname{arccsc}x)}{\dd x}
+  &=-\frac{1}{|x|\sqrt{x^2-1}},
+  &&|x|>1.
+\end{align*}
+\end{definitionbox}
+
+\begin{definitionbox}[Hyperbolic Functions]
+\begin{align*}
+\frac{\dd(\sinh x)}{\dd x}&=\cosh x,\\
+\frac{\dd(\cosh x)}{\dd x}&=\sinh x,\\
+\frac{\dd(\tanh x)}{\dd x}&=\sech^2x,\\
+\frac{\dd(\coth x)}{\dd x}&=-\csch^2x,
+  &&x\ne0,\\
+\frac{\dd(\sech x)}{\dd x}&=-\sech x\tanh x,\\
+\frac{\dd(\csch x)}{\dd x}&=-\csch x\coth x,
+  &&x\ne0.
+\end{align*}
+\end{definitionbox}
+
+\begin{definitionbox}[Inverse Hyperbolic Functions]
+\begin{align*}
+\frac{\dd(\operatorname{arsinh}x)}{\dd x}
+  &=\frac{1}{\sqrt{1+x^2}},\\
+\frac{\dd(\operatorname{arcosh}x)}{\dd x}
+  &=\frac{1}{\sqrt{x^2-1}},
+  &&x>1,\\
+\frac{\dd(\operatorname{artanh}x)}{\dd x}
+  &=\frac{1}{1-x^2},
+  &&|x|<1,\\
+\frac{\dd(\operatorname{arcoth}x)}{\dd x}
+  &=\frac{1}{1-x^2},
+  &&|x|>1,\\
+\frac{\dd(\operatorname{arsech}x)}{\dd x}
+  &=-\frac{1}{x\sqrt{1-x^2}},
+  &&0<x<1,\\
+\frac{\dd(\operatorname{arcsch}x)}{\dd x}
+  &=-\frac{1}{|x|\sqrt{1+x^2}},
+  &&x\ne0.
+\end{align*}
+\end{definitionbox}
+
+\begin{definitionbox}[Composite-Function Forms]
+If $u=u(x)$ is differentiable, the chain rule gives
+\begin{align*}
+\frac{\dd(u^n)}{\dd x}
+  &=nu^{n-1}\frac{\dd u}{\dd x},\\
+\frac{\dd(e^u)}{\dd x}
+  &=e^u\frac{\dd u}{\dd x},\\
+\frac{\dd(a^u)}{\dd x}
+  &=a^u\ln a\,\frac{\dd u}{\dd x},\\
+\frac{\dd(\ln|u|)}{\dd x}
+  &=\frac{1}{u}\frac{\dd u}{\dd x},\\
+\frac{\dd(\sin u)}{\dd x}
+  &=\cos u\,\frac{\dd u}{\dd x},\\
+\frac{\dd(\cos u)}{\dd x}
+  &=-\sin u\,\frac{\dd u}{\dd x},\\
+\frac{\dd(\tan u)}{\dd x}
+  &=\sec^2u\,\frac{\dd u}{\dd x}.
+\end{align*}
+For an invertible differentiable function $f$ with nonzero derivative,
+\begin{equation*}
+\frac{\dd(f^{-1}(x))}{\dd x}
+=\frac{1}{f'\!\left(f^{-1}(x)\right)}.
+\end{equation*}
+\end{definitionbox}
+
+\subsection{Sum, Product, and Quotient Rules}
+
+Let $A$ and $B$ be constants, and let $f$ and $g$ be differentiable.
+
+\begin{theorembox}[Sum Rule]
+\begin{equation*}
+\frac{\dd}{\dd x}\bigl(Af(x)+Bg(x)\bigr)
+=Af'(x)+Bg'(x).
+\end{equation*}
+\end{theorembox}
+
+\begin{theorembox}[Product Rule]
+\begin{equation*}
+\frac{\dd}{\dd x}\bigl(f(x)g(x)\bigr)
+=f(x)g'(x)+g(x)f'(x).
+\end{equation*}
+\end{theorembox}
+
+\begin{theorembox}[Quotient Rule]
+If $g(x)\ne0$, then
+\begin{equation*}
+\frac{\dd}{\dd x}\left(\frac{f(x)}{g(x)}\right)
+=\frac{g(x)f'(x)-f(x)g'(x)}{[g(x)]^2}.
+\end{equation*}
+\end{theorembox}
+
+% -----------------------------------------------------------------------------
+\section{Worked Examples Using Differentiation Rules}
+
+\subsection{Product Rule}
+
+\begin{examplebox}[Example 5]
+Evaluate $\dfrac{\dd y}{\dd x}$ using the product rule, where
+\begin{equation*}
+ y=(4x^2-1)(7x^3+x).
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+Applying the product rule,
+\begin{align*}
+\frac{\dd y}{\dd x}
+&=(4x^2-1)\frac{\dd}{\dd x}(7x^3+x)
+ +(7x^3+x)\frac{\dd}{\dd x}(4x^2-1)\\
+&=(4x^2-1)(21x^2+1)+(7x^3+x)(8x)\\
+&=(84x^4-17x^2-1)+(56x^4+8x^2)\\
+&=140x^4-9x^2-1.
+\end{align*}
+\answer{\displaystyle \frac{\dd y}{\dd x}=140x^4-9x^2-1}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.0cm,height=7.0cm,
+  axis lines=middle,
+  xmin=-1.08,xmax=1.08,
+  ymin=-31,ymax=31,
+  xlabel={$x$},ylabel={$y$},
+  xtick={-1,-0.5,0,0.5,1},
+  ytick={-30,-20,-10,0,10,20,30},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-1.04:1.04,samples=220]
+  {(4*x^2-1)*(7*x^3+x)};
+\node[anchor=south west,bracblue] at (axis cs:0.47,10.2)
+  {$y=(4x^2-1)(7x^3+x)$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 6: Graph of the product-rule example.
+\end{center}
+
+\subsection{Quotient Rule}
+
+\begin{examplebox}[Example 6]
+Evaluate $\dfrac{\dd y}{\dd x}$ using the quotient rule, where
+\begin{equation*}
+ y=\frac{x^3+2x^2-1}{x+5}.
+\end{equation*}
+\end{examplebox}
+
+\begin{solutionbox}
+For $x\ne-5$, the quotient rule gives
+\begin{align*}
+\frac{\dd y}{\dd x}
+&=\frac{(x+5)\dfrac{\dd}{\dd x}(x^3+2x^2-1)
+ -(x^3+2x^2-1)\dfrac{\dd}{\dd x}(x+5)}{(x+5)^2}\\
+&=\frac{(x+5)(3x^2+4x)-(x^3+2x^2-1)(1)}{(x+5)^2}\\
+&=\frac{2x^3+17x^2+20x+1}{(x+5)^2}.
+\end{align*}
+Therefore,
+\answer{\displaystyle
+\frac{\dd y}{\dd x}=\frac{2x^3+17x^2+20x+1}{(x+5)^2},\quad x\ne-5}
+\end{solutionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.4cm,height=7.2cm,
+  axis lines=middle,
+  xmin=-10.2,xmax=5.4,
+  ymin=-180,ymax=180,
+  xlabel={$x$},ylabel={$y$},
+  xtick={-10,-8,-6,-5,-4,-2,0,2,4},
+  ytick={-150,-100,-50,0,50,100,150},
+  grid=both,minor tick num=1,
+  grid style={gray!14},
+  unbounded coords=jump,
+  clip=false
+]
+\addplot[very thick,bracblue,domain=-10:-5.06,samples=260,
+  restrict y to domain=-180:180]
+  {(x^3+2*x^2-1)/(x+5)};
+\addplot[very thick,bracblue,domain=-4.94:5,samples=300,
+  restrict y to domain=-180:180]
+  {(x^3+2*x^2-1)/(x+5)};
+\addplot[accentred,thick,densely dashed]
+  coordinates {(-5,-180) (-5,180)};
+\node[accentred,anchor=south west,rotate=90]
+  at (axis cs:-4.82,-160) {$x=-5$};
+\node[anchor=south west,bracblue] at (axis cs:-1.2,70)
+  {$y=\dfrac{x^3+2x^2-1}{x+5}$};
+\end{axis}
+\end{tikzpicture}
+
+\small Figure 7: The denominator is zero at $x=-5$, producing a vertical
+asymptote.
+\end{center}
+
+% -----------------------------------------------------------------------------
+\section{Practice Set}
+
+The uploaded notes assign the following exercises from \emph{Calculus} by
+Howard Anton:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\centering\arraybackslash}m{0.23\textwidth}
+                >{\raggedright\arraybackslash}m{0.52\textwidth}}
+\toprule
+Section & Exercise numbers \\
+\midrule
+1.2 & 31, 37, 38, 39, 40 \\
+1.5 & 11--22, 29, 30 \\
+2.2 & 9, 14, 46, 47--50 \\
+2.3 & 1--24 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notebox}[Lecture summary]
+\footnotesize
+Derivatives are difference-quotient limits and tangent-line slopes. Corners,
+discontinuities, and unbounded slopes can prevent differentiability;
+differentiability implies continuity, but not conversely. Standard formulas and
+the sum, product, quotient, and chain rules streamline calculation.
+\end{notebox}
+
+\end{document}
